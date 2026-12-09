@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uma Secti que coordena a inovação, por missões</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Work+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#17171d;--card:#0f0d14;--line:#2c2838;--p1:#3F2A7A;--p2:#7A4DFF;--p3:#A58BFF;--p4:#CDBDFF;--w:#fff;--lg:#D6D2E0;--g:#8A859C}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--w);font-family:'Work Sans',system-ui,sans-serif;overflow:hidden}
+#hdr{position:fixed;top:0;left:0;right:0;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font:500 13px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--g);border-bottom:1px solid var(--line)}
+#hdr .hb{color:var(--p3)}
+#vp{position:fixed;left:0;right:0;top:44px;bottom:170px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#stage{width:1920px;height:1080px;flex:none;position:relative;background:var(--bg);transform-origin:center center}
+body.solo #hdr,body.solo #bar,body.solo #notes,body.solo #idx{display:none!important}
+body.solo #vp{top:0;bottom:0}
+#exit{position:fixed;right:14px;bottom:12px;display:none;background:none;border:1px solid var(--line);color:var(--g);font:12px 'IBM Plex Mono',monospace;padding:6px 10px;border-radius:8px;opacity:.35;cursor:pointer}
+body.solo #exit{display:block}#exit:hover{opacity:1}
+
+/* slide */
+.slide{position:absolute;inset:0;padding:110px 120px 90px;display:none;flex-direction:column}
+.slide.on{display:flex}
+.lab{font:500 22px 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--p3);margin-bottom:26px}
+.t{font-weight:300;font-size:68px;line-height:1.12;margin:0;letter-spacing:-.01em}
+.t span,.q span,.capa span{display:block}
+.t2{color:var(--p3)}
+.body{flex:1;position:relative;margin-top:50px;min-height:0;display:flex;flex-direction:column;gap:30px}
+.full{width:100%;height:100%;flex:1;min-height:0}
+.txt{font-size:32px;line-height:1.4;color:var(--lg);margin:0}
+.txt.sm{font-size:27px}
+.w{color:#fff!important}
+.cap{font-size:34px;color:var(--lg);margin:22px 0 0;line-height:1.35}
+.cap.hl{color:var(--p4);font-weight:600}
+.mono-l{display:block;font:500 19px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--p3);margin-bottom:14px}
+.monoline{font:500 24px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:var(--p4);margin:0;text-align:center}
+.cd{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:34px 38px;display:flex;flex-direction:column}
+.cd.hl{background:var(--p2);border-color:var(--p2)}
+.cd.hl .mono-l{color:#fff}
+.cd.wide{flex-direction:row;align-items:baseline;gap:28px}
+.h{display:block;font-weight:600;font-size:38px;line-height:1.2;margin-bottom:12px}
+.h2s{display:block;font-weight:600;font-size:31px;line-height:1.2;margin-bottom:10px}
+.pill{font:500 22px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--p2);border-radius:999px;padding:10px 22px;color:var(--p4)}
+.pill.hl{background:var(--p2);color:#fff}
+.tagx{font:500 22px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--bg);background:var(--p4);border-radius:8px;padding:4px 12px;margin-right:14px;vertical-align:4px}
+
+/* svg text */
+.sv-m{font:500 22px 'IBM Plex Mono',monospace;letter-spacing:.14em;fill:var(--g)}
+.sv-t{font:400 30px 'Work Sans',system-ui,sans-serif;fill:var(--lg)}
+.sv-h{font:600 36px 'Work Sans',system-ui,sans-serif;fill:#fff}
+.sv-s{font:400 26px 'Work Sans',system-ui,sans-serif;fill:var(--g)}
+.sv-q{font:400 46px Anton,Impact,sans-serif;fill:var(--p4)}
+.sv-big{font:400 64px Anton,Impact,sans-serif;fill:var(--p3)}
+
+/* reveal: automático, sem cliques */
+[data-f]{opacity:0;transform:translateY(24px);filter:blur(8px);transition:opacity .75s ease,transform .85s cubic-bezier(.2,.7,.2,1),filter .75s ease}
+[data-f][data-a=l]{transform:translateX(-80px)}
+[data-f][data-a=r]{transform:translateX(80px)}
+[data-f][data-a=s]{transform:scale(.84)}
+[data-f].in{opacity:1;transform:none;filter:none}
+svg [data-f],svg .mv{transform-box:fill-box}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s ease,opacity .2s}
+[data-f].draw{transform:none;filter:none}
+.draw.in{stroke-dashoffset:0}
+.mv{transition:transform 1.5s cubic-bezier(.55,0,.25,1)}
+.mv.moved{transform:translate(var(--tx),var(--ty))}
+[data-f].grow{transform:scaleX(0);transform-origin:left center;filter:none;transition:transform 1.6s cubic-bezier(.2,.7,.2,1),opacity .4s}
+[data-f].grow.in{transform:scaleX(1)}
+.slide.fast *{transition:none!important}
+.slide.fast .lab,.slide.fast .t span,.slide.fast .capa span{animation:none!important}
+@keyframes up{from{opacity:0;transform:translateY(36px);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+.slide.on .lab{animation:up .7s both}
+.slide.on .t span:nth-child(1),.slide.on .capa span:nth-child(1){animation:up .85s .12s both}
+.slide.on .t span:nth-child(2),.slide.on .capa span:nth-child(2){animation:up .85s .4s both}
+.slide.on .capa span:nth-child(3){animation:up .85s .68s both}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.22)}}
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes sweep{to{stroke-dashoffset:-48}}
+@keyframes ripple{0%{opacity:.7;transform:scale(.6)}100%{opacity:0;transform:scale(1.5)}}
+.spin{animation:spin 50s linear infinite;transform-box:fill-box;transform-origin:center}
+.pulse{animation:pulse 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.drift{animation:drift 5s ease-in-out infinite}
+.rip{animation:ripple 3.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.flowl{stroke-dasharray:10 14;animation:sweep 1.1s linear infinite}
+/* capa */
+.capa{font-weight:300;font-size:104px;line-height:1.05;margin:0;letter-spacing:-.02em}
+.capa-svg{position:absolute;right:120px;top:250px;width:620px;height:620px}
+/* opener */
+.open{flex:1;display:flex;align-items:center;gap:90px}
+.onum{font-family:Anton,Impact,sans-serif;font-size:300px;line-height:1;color:var(--p2)}
+.oname{font-weight:300;font-size:110px;line-height:1.05}
+.osub{font-size:40px;color:var(--lg);margin:24px 0 0}
+/* resposta */
+.g2c{display:grid;grid-template-columns:800px 1fr;gap:60px;align-items:center}
+.res{display:flex;flex-direction:column;gap:34px}
+.rn{font-family:Anton,Impact,sans-serif;font-size:64px;line-height:1}
+.rl{font-size:28px;color:var(--lg);margin:6px 0 10px}
+.bar{height:16px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--p2);border-radius:8px}
+/* numeros */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:50px}
+.nums b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:190px;line-height:1;color:#fff}
+.nums div:nth-child(2) b,.nums div:nth-child(3) b{color:var(--p3)}
+.nums span{display:block;font-size:30px;color:var(--lg);margin-top:16px;max-width:460px;line-height:1.35}
+/* eixos */
+.axes{display:grid;grid-template-columns:1fr 110px 1fr 110px 1fr;align-items:center;flex:1}
+.axes .cd{height:100%;max-height:470px;justify-content:center}
+.arr{width:110px;height:56px}
+/* org */
+.org{gap:0;align-items:center}
+.o-row{display:flex;justify-content:center;width:100%;gap:36px}
+.o-row.three{display:grid;grid-template-columns:420px 640px 420px;gap:56px;justify-content:center;align-items:center}
+.o-row.four{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.ob{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px 26px;text-align:center}
+.ob b{display:block;font-weight:600;font-size:29px;line-height:1.2}
+.ob span{display:block;font-size:23px;color:var(--g);margin-top:8px;line-height:1.3}
+.ob.hl{background:var(--p2);border-color:var(--p2)}
+.ob.dash{border-style:dashed;border-color:var(--p3);background:transparent}
+.o-line{width:3px;height:42px;background:var(--line)}
+.org .cap{margin-top:34px;text-align:center}
+/* governança */
+.gov{gap:24px}
+.gr{display:grid;grid-template-columns:230px 1fr 1fr;gap:24px;align-items:stretch}
+.gk{font:500 24px 'IBM Plex Mono',monospace;letter-spacing:.16em;color:var(--p3);align-self:center}
+.gr .cd{padding:24px 30px}.span2{grid-column:span 2}
+.steps2{display:flex;align-items:center;gap:22px;margin-top:10px}.steps2 .mono-l{margin:0 12px 0 0}.ar2{font-size:40px;color:var(--p3)}
+/* cadeia */
+.chain{display:grid;grid-template-columns:1fr 50px 1fr 50px 1fr 50px 1fr 50px 1fr;align-items:stretch}
+.chain .cd{padding:34px 28px;min-height:360px}.chain .h2s{font-size:34px}.chain .txt.sm{font-size:29px}
+.carr{display:flex;align-items:center;justify-content:center;font-size:44px;color:var(--p3)}
+.mech{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:20px}.mech .mono-l{margin:0 10px 0 0}
+/* missões */
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:28px;flex:1}
+.mc{justify-content:flex-start}
+.mc.pr{border:3px solid var(--p2)}
+/* dilema */
+.dil{display:grid;grid-template-columns:1fr 1fr;gap:56px;flex:1;padding-bottom:190px}
+.dil .cd{padding:30px 40px}
+.ill{width:100%;height:150px;margin-bottom:12px}
+.dil p{margin:0 0 10px}
+/* plano */
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.li{margin:0;padding-left:36px;font-size:31px;line-height:1.55;color:var(--lg)}
+.li.w{color:#fff}
+/* financiamento */
+.fin{display:grid;grid-template-columns:640px 1fr;gap:70px;align-items:center;align-content:center}
+.huge{font-family:Anton,Impact,sans-serif;font-size:150px;line-height:1;color:var(--p3);margin-bottom:20px}
+.paths{display:flex;flex-direction:column;gap:22px}
+.paths .cd{padding:24px 32px}
+.span{grid-column:1/-1}
+.qg{display:grid;grid-template-columns:1fr 1fr;gap:36px}.qg .cd{padding:44px 44px}.qg .h{font-size:44px;margin:0}
+/* levar */
+.take{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:30px}
+.take li{font-size:42px;line-height:1.25;display:flex;gap:30px;align-items:baseline}
+.ta{color:var(--p3);font-weight:600}
+/* fim */
+.endw{flex:1;display:flex;align-items:center;justify-content:space-between;gap:80px}
+.thanks{font-weight:300;font-size:150px;margin:0;line-height:1}
+.url{font:500 40px 'IBM Plex Mono',monospace;color:var(--p3);margin:18px 0 0;word-break:break-all}
+.qr{width:380px;height:380px;flex:none}
+
+/* barra cartográfica */
+#bar{position:fixed;left:0;right:0;bottom:0;height:170px;padding:20px 48px 16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px;font-family:'IBM Plex Mono',monospace}
+#scale{position:relative;height:96px}
+#track{position:absolute;left:0;right:0;top:4px;height:16px;border:1px solid var(--line)}
+#track .c{position:absolute;top:0;bottom:0}
+#track .c.a{background:#2a2636}#track .c.b{background:#0f0d14}
+#fill{position:absolute;left:0;top:0;bottom:0;background:var(--p2);transition:width .4s}
+.tk{position:absolute;top:24px;font-size:12px;color:var(--g);transform:translateX(-50%)}
+.tk.bk{color:var(--p4)}
+.bl{position:absolute;top:50px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--g);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px;border-left:2px solid var(--line)}
+.bl.cur{color:var(--p4);border-left-color:var(--p2)}
+#ctrl{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#ctrl button{background:none;border:1px solid var(--line);color:var(--lg);font:500 13px 'IBM Plex Mono',monospace;padding:6px 12px;border-radius:8px;cursor:pointer;min-height:34px}
+#ctrl button:hover{border-color:var(--p3)}
+#clock{font-size:15px;color:var(--lg);letter-spacing:.06em;cursor:pointer}
+#clock b{color:#fff;font-weight:500}
+/* notas */
+#notes{position:fixed;top:44px;right:0;bottom:170px;width:min(640px,46vw);background:var(--card);border-left:1px solid var(--line);overflow:auto;padding:22px 28px 30px;font-size:16px;line-height:1.55;color:var(--lg);display:none;z-index:5}
+body.nt #notes{display:block}
+#notes h4{font:500 13px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--p3);margin:18px 0 8px}
+#notes h3{margin:0;font-weight:600;font-size:19px;color:#fff}
+#notes b{color:#fff}
+#notes p{margin:0 0 10px}
+/* índice */
+#idx{position:fixed;inset:44px 0 170px 0;background:rgba(15,13,20,.97);overflow:auto;padding:30px 48px;display:none;z-index:6}
+body.ix #idx{display:block}
+#idx h4{font:500 13px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--p3);margin:22px 0 10px}
+#idx .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+#idx button{text-align:left;background:var(--bg);border:1px solid var(--line);color:var(--lg);border-radius:12px;padding:12px 14px;font:15px 'Work Sans',system-ui,sans-serif;cursor:pointer}
+#idx button span{display:block;font:500 12px 'IBM Plex Mono',monospace;color:var(--g);margin-bottom:4px}
+#idx button.cur{border-color:var(--p2);color:#fff}
+/* pitch */
+.nums.mid{gap:70px}.nums.mid b{font-size:108px}
+.ev3{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;align-items:stretch}
+.ev3 .cd{padding:40px 42px 48px;min-height:380px}.ev3 .txt.sm{font-size:32px}
+.big2{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:66px;line-height:1.05;margin:4px 0 18px;color:#fff}
+.cd:not(.hl) .big2{color:var(--p3)}
+.li.sm{font-size:30px;padding-left:30px}
+.cost{display:grid;grid-template-columns:720px 1fr;gap:80px;align-items:center}
+.nums.n2{grid-template-columns:1fr 1fr;gap:40px}
+.take.sm li{font-size:36px}
+.rkl{display:flex;flex-direction:column;gap:18px}
+.rkh,.rk{display:grid;grid-template-columns:620px 80px 1fr;align-items:center}
+.rkh span{font:500 20px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--g)}
+.rk{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:34px 38px}
+.rkr{font-size:34px;font-weight:600}.rka{font-size:40px;color:var(--p3);text-align:center}.rks{font-size:30px;color:var(--lg);line-height:1.3}
+.ask{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:26px}
+.ask li{display:flex;align-items:center;gap:36px;font-size:42px;line-height:1.2;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:26px 36px}
+.an{font-family:Anton,Impact,sans-serif;font-size:72px;color:var(--p2);width:60px;flex:none;text-align:center}
+/* v3 */
+.cnt{font-variant-numeric:tabular-nums}
+.sx{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;align-items:stretch}
+.sx .cd{padding:30px 26px;min-height:350px}
+.sn{font-family:Anton,Impact,sans-serif;font-size:76px;line-height:1;color:var(--p3);margin-bottom:14px}
+.cd.hl .sn{color:#fff}
+.sx .h2s{font-size:30px}.sx .txt.sm{font-size:25px}
+.ev4{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;align-items:stretch}
+.ev4 .cd{padding:34px 30px 40px;min-height:340px}.ev4 .txt.sm{font-size:27px}
+.tlw{position:relative;flex:1}
+.tlb{position:absolute;left:0;right:0;top:214px;height:10px;background:var(--line);border-radius:5px}
+.tlb i{display:block;height:100%;background:var(--p2);border-radius:5px}
+.tln{position:absolute;top:0;width:268px;margin-left:-134px;text-align:center}
+.tln .dot{position:absolute;left:50%;top:202px;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:var(--bg);border:6px solid var(--p2)}
+.tln.hl .dot{background:var(--p2);border-color:#fff}
+.tln .m{font:500 21px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--p3);height:44px}
+.tln .tx{font-size:30px;line-height:1.25;color:var(--lg);height:150px;margin-top:0;display:flex;align-items:flex-end;justify-content:center}
+.tln.hl .tx{color:#fff;font-weight:600}
+.tln .tx2{font-size:27px;line-height:1.3;color:var(--g);margin-top:96px}
+.tag2{display:inline-block;font:500 20px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--p4);border:2px solid var(--p2);border-radius:8px;padding:4px 12px}
+.now{display:grid;grid-template-columns:1fr 1fr;gap:34px 40px}
+.now .cd{flex-direction:row;align-items:center;gap:34px;padding:38px 42px;min-height:250px}
+.now .sn{margin:0;font-size:96px;width:90px;flex:none;text-align:center}
+.now .nt{font-size:42px;line-height:1.2;font-weight:600}.now .ns{display:block;font-size:31px;color:var(--lg);font-weight:400;margin-top:6px;line-height:1.3}
+.big3{font-family:Anton,Impact,sans-serif;font-size:210px;line-height:1;color:var(--p2);letter-spacing:.02em}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header id="hdr"><span>Inovação ES · proposta</span><span class="hb" id="hblock"></span><span id="hnum"></span></header>
+<div id="vp"><div id="stage">
+<section class="slide" data-b="prob" data-min="0.25" data-title="Capa" data-notes="Abra com a promessa, não com o contexto: &quot;Vou mostrar como o estado pode tirar mais resultado do que já investe em inovação, organizando a Secti por missões.&quot;&lt;br&gt;Diga que são cerca de 15 minutos e que terminam em quatro decisões.&lt;br&gt;As animações tocam sozinhas quando o slide entra; as setas só trocam de slide. Tecla R repete a animação.&lt;br&gt;&lt;b&gt;Ponte:&lt;/b&gt; &quot;Começo pelo ponto de partida.&quot;" data-content="&lt;p&gt;&lt;b&gt;Conceito:&lt;/b&gt; Proposta de valor: mais resultado com o que já existe. A Secti passa a orquestrar a inovação dentro e fora do governo, usando a compra pública como ponte.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Referências:&lt;/b&gt; Site da proposta; documento de trabalho da proposta para a Secti (2026).&lt;/p&gt;&lt;p&gt;&lt;b&gt;Cuidados:&lt;/b&gt; &quot;Mais resultado com o que já existe&quot; é a tese da proposta, não um resultado medido. Não citar número de pessoas.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Notas de pesquisa:&lt;/b&gt; Anunciar no começo que haverá um pedido no fim ajuda a plateia a ouvir o resto como argumento para uma decisão.&lt;/p&gt;">
+<div class="lab">Proposta para a Secti · Espírito Santo · 2026</div>
+<h1 class="capa"><span>Uma Secti que coordena</span><span>a inovação do estado,</span><span class="t2">por missões</span></h1>
+<p class="txt" data-f="1" style="max-width:880px;margin-top:44px">Mais resultado com o dinheiro, as equipes e os instrumentos que o estado já tem, no modelo de missões da OCDE.</p>
+<svg class="capa-svg" viewBox="0 0 640 640" aria-hidden="true"><g class="spin"><line x1="570" y1="320" x2="430" y2="320" stroke="#3F2A7A" stroke-width="4"/><circle class="pulse" style="animation-delay:0.0s" cx="570" cy="320" r="20" fill="#A58BFF"/><line x1="497" y1="497" x2="398" y2="398" stroke="#3F2A7A" stroke-width="4"/><circle class="pulse" style="animation-delay:0.3s" cx="497" cy="497" r="20" fill="#A58BFF"/><line x1="320" y1="570" x2="320" y2="430" stroke="#3F2A7A" stroke-width="4"/><circle class="pulse" style="animation-delay:0.6s" cx="320" cy="570" r="20" fill="#A58BFF"/><line x1="143" y1="497" x2="242" y2="398" stroke="#3F2A7A" stroke-width="4"/><circle class="pulse" style="animation-delay:0.9s" cx="143" cy="497" r="20" fill="#A58BFF"/><line x1="70" y1="320" x2="210" y2="320" stroke="#3F2A7A" stroke-width="4"/><circle class="pulse" style="animation-delay:1.2s" cx="70" cy="320" r="20" fill="#A58BFF"/><line x1="143" y1="143" x2="242" y2="242" stroke="#3F2A7A" stroke-width="4"/><circle class="pulse" style="animation-delay:1.5s" cx="143" cy="143" r="20" fill="#A58BFF"/><line x1="320" y1="70" x2="320" y2="210" stroke="#3F2A7A" stroke-width="4"/><circle class="pulse" style="animation-delay:1.8s" cx="320" cy="70" r="20" fill="#A58BFF"/><line x1="497" y1="143" x2="398" y2="242" stroke="#3F2A7A" stroke-width="4"/><circle class="pulse" style="animation-delay:2.1s" cx="497" cy="143" r="20" fill="#A58BFF"/></g><circle class="rip" cx="320" cy="320" r="100" fill="none" stroke="#7A4DFF" stroke-width="6"/><circle cx="320" cy="320" r="100" fill="none" stroke="#7A4DFF" stroke-width="10"/><circle class="pulse" cx="320" cy="320" r="34" fill="#7A4DFF"/></svg>
+</section>
+<section class="slide" data-b="prob" data-min="0.75" data-title="O problema central" data-notes="Os números entram sozinhos, um a um. Acompanhe a fala:&lt;br&gt;&quot;Dinheiro existe: em abril deste ano, o governo anunciou mais de 300 milhões para CT&amp;I e extensão a partir de 2026.&quot;&lt;br&gt;&quot;Mas a inovação está em três órgãos, cada um com suas metas, seu orçamento e sua equipe.&quot;&lt;br&gt;&quot;E nenhuma instância junta essas agendas.&quot;&lt;br&gt;Quando a faixa roxa aparecer, leia com ênfase: &quot;Esse é o problema que a proposta resolve.&quot;&lt;br&gt;&lt;b&gt;Ponte:&lt;/b&gt; &quot;E isso pesa mais agora, por causa do momento da economia.&quot;" data-content="&lt;p&gt;&lt;b&gt;Conceito:&lt;/b&gt; O gargalo é de coordenação e direção, não de recurso.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Referências:&lt;/b&gt; Governo do ES (28/04/2026), anúncio de investimento recorde em CT&amp;I e extensão (Funcitec e Funcitec/MCI). Documento de trabalho da proposta para a Secti (2026): falta de instância que consolide as agendas da Secti, SEGER e STD.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Cuidados:&lt;/b&gt; Confirmado: o anúncio e a divisão em três órgãos. Interpretação: &quot;não é falta de dinheiro nem de gente&quot; é a tese da proposta. O valor é &quot;a partir de 2026&quot;, não orçamento anual: não dizer &quot;por ano&quot;.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Notas de pesquisa:&lt;/b&gt; Orçamento final do Funcitec em 2025: R$ 192,9 milhões (relatório de gestão do Funcitec 2025; o relatório tem números que não fecham entre si).&lt;/p&gt;">
+<div class="lab">O problema</div>
+<h2 class="t"><span>O estado já investe em inovação,</span><span class="t2">mas sem uma direção comum</span></h2>
+<div class="body"><div class="nums mid">
+<div data-f="1" data-a="l"><b class="cnt " data-to="300" data-pre="R$ " data-suf=" mi+" data-dec="0">R$ 300 mi+</b><span>anunciados para CT&amp;I e extensão a partir de 2026 (abril de 2026)</span></div>
+<div data-f="2" data-a="s"><b class="cnt " data-to="3" data-pre="" data-suf=" órgãos" data-dec="0">3 órgãos</b><span>Secti, SEGER e STD, com metas, orçamento e equipe próprios</span></div>
+<div data-f="3" data-a="r"><b>0</b><span>instâncias que consolidem as três agendas</span></div>
+</div>
+<div class="cd hl wide" data-f="4" data-a="s"><span class="txt w">O que falta não é dinheiro nem gente. É direção e coordenação.</span></div></div>
+</section>
+<section class="slide" data-b="prob" data-min="0.75" data-title="Três portas" data-notes="Diga que é um exemplo ilustrativo, montado a partir das atribuições atuais.&lt;br&gt;&quot;Um órgão quer usar IA para triar processos.&quot; (o bloco roxo entra)&lt;br&gt;&quot;Hoje, a Secti cuida de CT&amp;I e ecossistema; a SEGER, com o LAB.ges, de inovação na gestão; a STD, de transformação digital.&quot; (as três portas)&lt;br&gt;&quot;O órgão bate nas três, ou em nenhuma.&quot; (os caminhos se desenham)&lt;br&gt;&quot;Não é problema de equipe, é de desenho.&quot;&lt;br&gt;&lt;b&gt;Ponte:&lt;/b&gt; &quot;E isso tem custo.&quot;" data-content="&lt;p&gt;&lt;b&gt;Conceito:&lt;/b&gt; Fragmentação: competências sobrepostas em compras de inovação, dados e serviços digitais.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Referências:&lt;/b&gt; Documento de trabalho da proposta para a Secti (2026); site, aba Problema. Di Giulio e Vecchi (2021), Public Policy and Administration.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Cuidados:&lt;/b&gt; Interpretação: o exemplo é hipotético. Não citar órgão ou gestor real. Não sugerir que as equipes trabalham mal.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Notas de pesquisa:&lt;/b&gt; As sobreposições do documento: compras de inovação, gestão de dados e serviços digitais.&lt;/p&gt;">
+<div class="lab">Exemplo</div>
+<h2 class="t"><span>Hoje, um órgão que quer usar IA</span><span class="t2">encontra três portas</span></h2>
+<div class="body"><svg viewBox="0 0 1680 560" class="full"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A58BFF"/></marker></defs>
+<g data-f="1" data-a="l"><rect x="40" y="210" width="360" height="140" rx="22" fill="#7A4DFF"/><text x="80" y="272" class="sv-h">Órgão estadual</text><text x="80" y="318" class="sv-s" style="fill:#fff">quer usar IA</text></g>
+<g data-f="2" data-a="r"><rect x="1100" y="10" width="560" height="140" rx="22" fill="#0f0d14" stroke="#2c2838" stroke-width="3"/><text x="1140" y="72" class="sv-h">Secti</text><text x="1140" y="118" class="sv-s">CT&amp;I, startups e ecossistema</text><rect x="1100" y="210" width="560" height="140" rx="22" fill="#0f0d14" stroke="#2c2838" stroke-width="3"/><text x="1140" y="272" class="sv-h">SEGER · LAB.ges</text><text x="1140" y="318" class="sv-s">inovação na gestão</text><rect x="1100" y="410" width="560" height="140" rx="22" fill="#0f0d14" stroke="#2c2838" stroke-width="3"/><text x="1140" y="472" class="sv-h">STD</text><text x="1140" y="518" class="sv-s">transformação digital</text></g><path class="draw" data-f="3" pathLength="1" d="M400,280 C700,280 800,80 1090,80" fill="none" stroke="#A58BFF" stroke-width="4" marker-end="url(#ah)"/><path class="draw" data-f="3" pathLength="1" d="M400,280 C700,280 800,280 1090,280" fill="none" stroke="#A58BFF" stroke-width="4" marker-end="url(#ah)"/><path class="draw" data-f="3" pathLength="1" d="M400,280 C700,280 800,480 1090,480" fill="none" stroke="#A58BFF" stroke-width="4" marker-end="url(#ah)"/><g data-f="3" data-a="n"><circle r="9" fill="#fff"><animateMotion dur="2.2s" begin="0.0s" repeatCount="indefinite" path="M400,280 C700,280 800,80 1090,80"/></circle><circle r="9" fill="#fff"><animateMotion dur="2.2s" begin="0.5s" repeatCount="indefinite" path="M400,280 C700,280 800,280 1090,280"/></circle><circle r="9" fill="#fff"><animateMotion dur="2.2s" begin="1.0s" repeatCount="indefinite" path="M400,280 C700,280 800,480 1090,480"/></circle></g>
+</svg></div>
+<p class="cap" data-f="4">Três agendas, três orçamentos. A integração depende de contatos pessoais.</p>
+</section>
+<section class="slide" data-b="prob" data-min="0.75" data-title="Economia e investimentos" data-notes="&quot;Mineração, siderurgia, petróleo e gás, celulose e portos fizeram o estado crescer.&quot; (a pilha aparece)&lt;br&gt;&quot;Pesquisadores da Ufes avaliam que esse modelo dá sinais de esgotamento.&quot; (a linha treme) Atribua a avaliação, não diga como fato.&lt;br&gt;&quot;Ao mesmo tempo, chegam grandes investimentos: a Vports, primeira autoridade portuária privatizada do país, o Porto Central e a ferrovia EF-118.&quot;&lt;br&gt;Frase final: &quot;A pergunta de governo é o que fica aqui. Sem direção, o investimento passa e o conhecimento, a tecnologia e o emprego qualificado vão embora com ele.&quot;&lt;br&gt;&lt;b&gt;Ponte:&lt;/b&gt; &quot;O custo disso é concreto.&quot;" data-content="&lt;p&gt;&lt;b&gt;Conceito:&lt;/b&gt; Janela de oportunidade: a base tradicional perde fôlego enquanto grandes investimentos chegam. A missão de logística portuária nasce daqui.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Referências:&lt;/b&gt; Caçador, S. B. (2024), tese na Ufes, e coluna em A Gazeta &quot;Como turbinar o crescimento econômico do Espírito Santo?&quot;. Folha Vitória, sobre a Vports. A Gazeta, &quot;Porto Central inicia nova obra para receber primeiro navio em 2028&quot;. Site, aba Missões.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Cuidados:&lt;/b&gt; Interpretação: &quot;sinais de esgotamento&quot; é avaliação do autor na coluna, não conclusão literal da tese. &quot;O conhecimento não fica&quot; é a tese da proposta. Não citar valores dos investimentos: não foram verificados.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Notas de pesquisa:&lt;/b&gt; O Porto Central tem memorando para produção de amônia verde, o que liga logística à transição energética (notícia de 2022/2023, confirmar).&lt;/p&gt;" data-gap=1100>
+<div class="lab">O momento</div>
+<h2 class="t"><span>A economia cresceu sobre uma base forte,</span><span class="t2">e grandes investimentos estão chegando</span></h2>
+<div class="body"><svg viewBox="0 0 1680 560" class="full"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A58BFF"/></marker></defs>
+<g data-f="1" data-a="l"><rect x="40" y="150" width="500" height="68" rx="10" fill="#3F2A7A"/><text x="70" y="195" class="sv-t">Mineração</text><rect x="40" y="228" width="500" height="68" rx="10" fill="#3F2A7A"/><text x="70" y="273" class="sv-t">Siderurgia</text><rect x="40" y="306" width="500" height="68" rx="10" fill="#3F2A7A"/><text x="70" y="351" class="sv-t">Petróleo e gás</text><rect x="40" y="384" width="500" height="68" rx="10" fill="#3F2A7A"/><text x="70" y="429" class="sv-t">Celulose</text><rect x="40" y="462" width="500" height="68" rx="10" fill="#3F2A7A"/><text x="70" y="507" class="sv-t">Portos</text><text x="40" y="110" class="sv-m">BASE DA ECONOMIA</text></g>
+<path class="draw" data-f="2" pathLength="1" d="M330,130 L300,210 L350,290 L305,370 L355,450 L315,545" fill="none" stroke="#fff" stroke-width="6"/>
+<text data-f="2" x="590" y="300" class="sv-m">SINAIS DE ESGOTAMENTO</text>
+<g data-f="3" data-a="r"><rect x="980" y="150" width="420" height="96" rx="20" fill="#0f0d14" stroke="#7A4DFF" stroke-width="3"/><text x="1010" y="210" class="sv-h">Vports</text><rect x="980" y="275" width="420" height="96" rx="20" fill="#0f0d14" stroke="#7A4DFF" stroke-width="3"/><text x="1010" y="335" class="sv-h">Porto Central</text><rect x="980" y="400" width="420" height="96" rx="20" fill="#0f0d14" stroke="#7A4DFF" stroke-width="3"/><text x="1010" y="460" class="sv-h">EF-118</text><text x="980" y="110" class="sv-m">INVESTIMENTOS EM CURSO</text></g>
+<path class="draw" data-f="4" pathLength="1" d="M1400,323 C1520,323 1560,323 1660,323" fill="none" stroke="#A58BFF" stroke-width="5" marker-end="url(#ah)"/>
+<circle r="9" fill="#fff"><animateMotion dur="2s" repeatCount="indefinite" path="M1400,323 C1520,323 1560,323 1660,323"/></circle>
+</svg></div>
+<p class="cap hl" data-f="5">Sem direção, o investimento passa pelo estado e o conhecimento não fica.</p>
+</section>
+<section class="slide" data-b="prob" data-min="0.5" data-title="Custo de não agir" data-notes="&quot;Em 2025, o estado ficou em 11º no pilar de inovação do CLP e em 12º em serviços digitais na ABEP-TIC. Há espaço para subir.&quot;&lt;br&gt;Depois, as três consequências, uma a uma: &quot;Protótipos que não viram serviço porque ninguém no governo compra; três órgãos investindo nas mesmas coisas; e uma política que não aprende, porque não mede.&quot;&lt;br&gt;&lt;b&gt;Ponte:&lt;/b&gt; &quot;A proposta ataca exatamente esses três pontos. Primeiro, a ideia central: o que é uma missão.&quot;" data-content="&lt;p&gt;&lt;b&gt;Conceito:&lt;/b&gt; Custo da inação: perda de resultado, duplicação de esforço e falta de aprendizado.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Referências:&lt;/b&gt; Rankings CLP e ABEP-TIC de 2025, conforme o documento de trabalho da proposta (2026).&lt;/p&gt;&lt;p&gt;&lt;b&gt;Cuidados:&lt;/b&gt; Não verificado diretamente nos rankings originais: conferir antes de apresentar. As três consequências estão no documento e no site, aba Problema.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Notas de pesquisa:&lt;/b&gt; O CLP publica o Ranking de Competitividade dos Estados; a ABEP-TIC publica o índice de oferta de serviços públicos digitais.&lt;/p&gt;" data-gap=900>
+<div class="lab">O custo de não agir · situação em 2025</div>
+<h2 class="t"><span>Sem coordenação, bons protótipos</span><span class="t2">não viram serviço</span></h2>
+<div class="body cost">
+<div class="nums n2"><div data-f="1" data-a="l"><b class="cnt " data-to="11" data-pre="" data-suf="º" data-dec="0">11º</b><span>no pilar de inovação do ranking do CLP</span></div><div data-f="2" data-a="l"><b class="cnt " data-to="12" data-pre="" data-suf="º" data-dec="0">12º</b><span>em serviços públicos digitais, ABEP-TIC</span></div></div>
+<ul class="take sm"><li data-f="3" data-a="r"><span class="ta">→</span>Soluções param no protótipo, sem comprador público</li><li data-f="4" data-a="r"><span class="ta">→</span>Esforço repetido em dados, compras e serviços digitais</li><li data-f="5" data-a="r"><span class="ta">→</span>Sem linha de base, a política não sabe o que funciona</li></ul>
+</div>
+</section>
+<section class="slide" data-b="sol" data-min="1" data-title="O que é uma missão" data-notes="Esse é o conceito que sustenta a proposta; vale ir com calma.&lt;br&gt;À esquerda: &quot;Hoje, órgãos, empresas, universidades e o fomento fazem coisas boas, mas cada um puxa para um lado.&quot; (as setas se espalham)&lt;br&gt;À direita: &quot;Missão é pôr os mesmos atores para puxar para a mesma meta, com prazo.&quot; (as setas convergem)&lt;br&gt;Faixa roxa: &quot;Missão é um problema público, uma meta, um prazo e uma regra de saída. Se não avança, sai da carteira. Isso evita programa que dura para sempre.&quot;&lt;br&gt;&lt;b&gt;Ponte:&lt;/b&gt; &quot;Mas como as missões operam na prática? Com dois eixos.&quot;" data-content="&lt;p&gt;&lt;b&gt;Conceito:&lt;/b&gt; Política de inovação orientada por missões (mission-oriented innovation policy, MOIP), no modelo sistematizado pela OCDE, na modalidade de programa ecossistêmico, com a Secti como orquestradora. Diga em voz alta que é o modelo da OCDE.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Referências:&lt;/b&gt; Mazzucato, M. (2018). Mission-oriented innovation policies: challenges and opportunities. Industrial and Corporate Change. OCDE (2024), Designing effective governance to enable mission success, STI Policy Papers 168. OCDE (2025), caso do Impact Innovation Programme da Suécia.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Cuidados:&lt;/b&gt; A regra de saída é recomendação da proposta, ainda não aprovada. A figura é uma simplificação didática: não representa fluxos reais entre os atores.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Notas de pesquisa:&lt;/b&gt; Lições suecas: mapear antes de abrir chamadas; metas específicas; revisar a teoria de mudança a cada seis meses; separar execução e avaliação.&lt;/p&gt;" data-gap=1100>
+<div class="lab">Modelo da OCDE · <i lang="en">mission-oriented innovation policy</i></div>
+<h2 class="t"><span>Missão é pôr todos para puxar</span><span class="t2">na mesma direção</span></h2>
+<div class="body"><svg viewBox="0 0 1680 460" class="full"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A58BFF"/></marker></defs><defs><marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A859C"/></marker></defs>
+<g data-f="1" data-a="l"><text x="0" y="36" class="sv-m">SEM MISSÃO · CADA UM POR SI</text><rect x="0" y="70" width="300" height="64" rx="14" fill="#0f0d14" stroke="#2c2838" stroke-width="3"/><text x="150" y="112" class="sv-t" text-anchor="middle" style="font-size:26px">Órgãos públicos</text><rect x="0" y="170" width="300" height="64" rx="14" fill="#0f0d14" stroke="#2c2838" stroke-width="3"/><text x="150" y="212" class="sv-t" text-anchor="middle" style="font-size:26px">Empresas e startups</text><rect x="0" y="270" width="300" height="64" rx="14" fill="#0f0d14" stroke="#2c2838" stroke-width="3"/><text x="150" y="312" class="sv-t" text-anchor="middle" style="font-size:26px">Universidades e ICTs</text><rect x="0" y="370" width="300" height="64" rx="14" fill="#0f0d14" stroke="#2c2838" stroke-width="3"/><text x="150" y="412" class="sv-t" text-anchor="middle" style="font-size:26px">Fapes e fomento</text></g><path class="draw" data-f="2" pathLength="1" d="M300,102 C440,102 560,30 720,30" fill="none" stroke="#8A859C" stroke-width="4" marker-end="url(#ahg)"/><path class="draw" data-f="2" pathLength="1" d="M300,202 C440,202 560,190 760,190" fill="none" stroke="#8A859C" stroke-width="4" marker-end="url(#ahg)"/><path class="draw" data-f="2" pathLength="1" d="M300,302 C440,302 560,330 640,330" fill="none" stroke="#8A859C" stroke-width="4" marker-end="url(#ahg)"/><path class="draw" data-f="2" pathLength="1" d="M300,402 C440,402 560,420 730,420" fill="none" stroke="#8A859C" stroke-width="4" marker-end="url(#ahg)"/>
+<g data-f="3" data-a="r"><text x="940" y="36" class="sv-m" style="fill:#A58BFF">COM MISSÃO · UMA META COMUM</text><rect x="940" y="70" width="300" height="64" rx="14" fill="#0f0d14" stroke="#7A4DFF" stroke-width="3"/><text x="1090" y="112" class="sv-t" text-anchor="middle" style="font-size:26px">Órgãos públicos</text><rect x="940" y="170" width="300" height="64" rx="14" fill="#0f0d14" stroke="#7A4DFF" stroke-width="3"/><text x="1090" y="212" class="sv-t" text-anchor="middle" style="font-size:26px">Empresas e startups</text><rect x="940" y="270" width="300" height="64" rx="14" fill="#0f0d14" stroke="#7A4DFF" stroke-width="3"/><text x="1090" y="312" class="sv-t" text-anchor="middle" style="font-size:26px">Universidades e ICTs</text><rect x="940" y="370" width="300" height="64" rx="14" fill="#0f0d14" stroke="#7A4DFF" stroke-width="3"/><text x="1090" y="412" class="sv-t" text-anchor="middle" style="font-size:26px">Fapes e fomento</text></g><path class="draw" data-f="4" pathLength="1" d="M1240,102 C1340,102 1400,250 1488,250" fill="none" stroke="#A58BFF" stroke-width="4" marker-end="url(#ah)"/><path class="draw" data-f="4" pathLength="1" d="M1240,202 C1340,202 1400,250 1488,250" fill="none" stroke="#A58BFF" stroke-width="4" marker-end="url(#ah)"/><path class="draw" data-f="4" pathLength="1" d="M1240,302 C1340,302 1400,250 1488,250" fill="none" stroke="#A58BFF" stroke-width="4" marker-end="url(#ah)"/><path class="draw" data-f="4" pathLength="1" d="M1240,402 C1340,402 1400,250 1488,250" fill="none" stroke="#A58BFF" stroke-width="4" marker-end="url(#ah)"/>
+<g data-f="4"><circle class="rip" cx="1570" cy="250" r="82" fill="none" stroke="#7A4DFF" stroke-width="5"/><circle cx="1570" cy="250" r="82" fill="none" stroke="#7A4DFF" stroke-width="8"/><circle class="pulse" cx="1570" cy="250" r="34" fill="#7A4DFF"/><text x="1570" y="395" class="sv-m" text-anchor="middle" style="fill:#fff">META · PRAZO</text></g>
+</svg>
+<div class="cd hl wide" data-f="5" data-a="s"><span class="mono-l">Missão =</span><span class="txt w">um problema público, uma meta, um prazo e uma regra de saída. Se não avança, sai da carteira.</span></div></div>
+</section>
+<section class="slide" data-b="sol" data-min="0.75" data-title="Dois eixos e a compra pública" data-notes="&quot;Para dentro, o governo resolve os próprios problemas: serviços e gestão. É onde entra o LAB.ges.&quot; (card da esquerda)&lt;br&gt;&quot;Para fora, empresas, startups e universidades desenvolvem soluções.&quot; (card da direita)&lt;br&gt;&quot;O elo é a compra. Quando o governo compra uma solução nova, o problema dele vira mercado para quem inova no estado.&quot; (card central, com os pontos correndo pelas setas)&lt;br&gt;&quot;E os instrumentos já estão na lei. Não precisa inventar nada.&quot;&lt;br&gt;&lt;b&gt;Ponte:&lt;/b&gt; &quot;Vou mostrar como essa compra funciona, passo a passo.&quot;" data-content="&lt;p&gt;&lt;b&gt;Conceito:&lt;/b&gt; Compras públicas de inovação como elo entre demanda (governo) e oferta (ecossistema).&lt;/p&gt;&lt;p&gt;&lt;b&gt;Referências:&lt;/b&gt; CPSI: Lei Complementar 182/2021. Encomenda tecnológica: art. 20 da Lei 10.973/2004. Diálogo competitivo: Lei 14.133/2021.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Cuidados:&lt;/b&gt; As definições legais devem ser revisadas pela área jurídica antes de uso oficial.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Notas de pesquisa:&lt;/b&gt; Living labs e sandbox regulatório também entram como instrumentos de teste.&lt;/p&gt;" data-gap=1000>
+<div class="lab">Como opera</div>
+<h2 class="t"><span>Dois eixos ligados por um elo:</span><span class="t2">o governo compra inovação</span></h2>
+<div class="body"><div class="axes">
+<div class="cd" data-f="1" data-a="l"><span class="mono-l">Eixo interno</span><b class="h">Para dentro do governo</b><span class="txt">O governo tem problemas: serviços e gestão. Traz o LAB.ges.</span></div>
+<svg viewBox="0 0 120 60" class="arr"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A58BFF"/></marker></defs><path class="draw" data-f="3" pathLength="1" d="M8,30 L104,30" stroke="#A58BFF" stroke-width="5" fill="none" marker-end="url(#ah)"/><circle r="6" fill="#fff"><animateMotion dur="1.6s" repeatCount="indefinite" path="M8,30 L104,30"/></circle></svg>
+<div class="cd hl" data-f="3" data-a="s"><span class="mono-l w">O elo</span><b class="h">Compra pública de inovação</b><span class="txt w">O problema do governo vira mercado para quem inova.</span></div>
+<svg viewBox="0 0 120 60" class="arr"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A58BFF"/></marker></defs><path class="draw" data-f="3" pathLength="1" d="M8,30 L104,30" stroke="#A58BFF" stroke-width="5" fill="none" marker-end="url(#ah)"/><circle r="6" fill="#fff"><animateMotion dur="1.6s" repeatCount="indefinite" path="M8,30 L104,30"/></circle></svg>
+<div class="cd" data-f="2" data-a="r"><span class="mono-l">Eixo externo</span><b class="h">Para fora, no ecossistema</b><span class="txt">O ecossistema tem soluções: empresas, startups e universidades.</span></div>
+</div>
+<p class="monoline" data-f="4">INSTRUMENTOS JÁ PREVISTOS EM LEI: CPSI · ENCOMENDA TECNOLÓGICA · DIÁLOGO COMPETITIVO</p></div>
+</section>
+<section class="slide" data-b="sol" data-min="1.25" data-title="Como a compra pública de inovação funciona" data-notes="Esse slide explica o que muita gente não sabe: como o governo compra o que ainda é novo.&lt;br&gt;Passo 1: &quot;O órgão descreve o problema, não a tecnologia.&quot;&lt;br&gt;Passo 2: &quot;Abre um desafio público. Empresas e startups propõem soluções, e o critério é o potencial da solução, não só o menor preço.&quot;&lt;br&gt;Passo 3: &quot;O governo paga um contrato de teste, de até 12 meses, prorrogável por mais 12. É o CPSI, do Marco Legal das Startups.&quot;&lt;br&gt;Passo 4: &quot;Se a solução funcionou, o governo pode contratar o fornecimento sem nova licitação.&quot;&lt;br&gt;Passo 5: &quot;Outros órgãos podem aproveitar, e a solução vira serviço.&quot;&lt;br&gt;Linha de baixo: a encomenda tecnológica cobre o caso em que a solução ainda precisa ser pesquisada.&lt;br&gt;Frase de venda: &quot;O risco do teste é pequeno e controlado, e a empresa ganha um cliente de referência.&quot;&lt;br&gt;&lt;b&gt;Ponte:&lt;/b&gt; &quot;Vejamos como isso fica numa missão concreta.&quot;" data-content="&lt;p&gt;&lt;b&gt;Conceito:&lt;/b&gt; Ciclo de compra pública de inovação: problema, desafio, teste pago, contratação e reaproveitamento.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Referências:&lt;/b&gt; Lei Complementar 182/2021 (Marco Legal das Startups), arts. 12 a 15: licitação especial, CPSI com vigência de 12 meses prorrogável por mais 12 e contrato de fornecimento posterior. Lei 10.973/2004, art. 20, e Decreto 9.283/2018, arts. 27 a 32 (encomenda tecnológica). Lei 14.133/2021.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Cuidados:&lt;/b&gt; Descrição simplificada. A aplicação do CPSI e da encomenda aos órgãos estaduais, e eventual regulamentação do estado, devem ser confirmadas com a PGE. O Espírito Santo também tem a LC 929/2019, de contrato de fomento para teste de solução inovadora. O passo 5 é objetivo da proposta, não regra da lei.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Notas de pesquisa:&lt;/b&gt; Fontes lidas pelos resumos e trechos (modelos da AGU, apresentações e livros da Enap). Há pouca experiência brasileira com encomenda tecnológica.&lt;/p&gt;" data-gap=1000>
+<div class="lab">Na prática</div>
+<h2 class="t"><span>O governo vira o primeiro cliente</span><span class="t2">de quem tem uma solução nova</span></h2>
+<div class="body"><div class="sx"><div class="cd" data-f="1" data-a="l"><span class="sn">1</span><b class="h2s">O órgão descreve o problema</b><span class="txt sm">Diz o resultado que quer, sem escolher a tecnologia.</span></div><div class="cd" data-f="2" data-a="n"><span class="sn">2</span><b class="h2s">Abre um desafio público</b><span class="txt sm">Empresas e startups propõem soluções. Vale o potencial da solução, não só o menor preço.</span></div><div class="cd" data-f="3" data-a="n"><span class="sn">3</span><b class="h2s">Paga para testar</b><span class="txt sm">Contrato de teste (CPSI) de até 12 meses, prorrogável por mais 12.</span></div><div class="cd hl" data-f="4" data-a="n"><span class="sn">4</span><b class="h2s">Se funcionar, compra</b><span class="txt sm w">O contrato de fornecimento pode vir sem nova licitação.</span></div><div class="cd" data-f="5" data-a="n"><span class="sn">5</span><b class="h2s">Outros órgãos aproveitam</b><span class="txt sm">A solução vira serviço, e a empresa ganha mercado.</span></div></div>
+<p class="txt sm" data-f="6">Quando a solução ainda não existe e envolve risco técnico, há outro caminho: a <span class="w">encomenda tecnológica</span>, em que o governo contrata a pesquisa e o desenvolvimento.</p>
+<p class="cap hl" style="margin-top:0" data-f="7">O risco do teste é do governo, de forma pequena e controlada. A empresa ganha um cliente de referência.</p></div>
+</section>
+<section class="slide" data-b="sol" data-min="1.25" data-title="Exemplo de missão ponta a ponta" data-notes="Deixe claro que é um exemplo ilustrativo: não é um órgão real, e os prazos são os da proposta.&lt;br&gt;A linha do tempo se desenha sozinha, e cada marco aparece em seguida.&lt;br&gt;&quot;No mês zero, um órgão tem uma fila de processos para triar.&quot; &quot;No mês 3, abre-se um desafio público com uma meta: reduzir o tempo de triagem.&quot; &quot;No mês 6, soluções são testadas no próprio órgão, com contrato de teste.&quot; &quot;No mês 12, o resultado é medido contra a linha de base.&quot; &quot;No mês 18, a decisão: escalar, ajustar ou encerrar. A regra de saída foi definida antes.&quot; &quot;Depois, outros órgãos podem adotar, a empresa ganha mercado e o conhecimento fica no estado.&quot;&lt;br&gt;Feche: &quot;No fim, o estado decide com dado, e não com aposta.&quot;&lt;br&gt;&lt;b&gt;Ponte:&lt;/b&gt; &quot;Quem ganha com isso?&quot;" data-content="&lt;p&gt;&lt;b&gt;Conceito:&lt;/b&gt; Missão de IA como piloto: do problema público ao serviço, com marcos e regra de saída.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Referências:&lt;/b&gt; Site, aba Missões e aba Plano (decisão sobre o piloto de IA no mês 18). Lei Complementar 182/2021 (CPSI).&lt;/p&gt;&lt;p&gt;&lt;b&gt;Cuidados:&lt;/b&gt; Exemplo ilustrativo: não citar órgão real nem prometer resultado. Os marcos intermediários (mês 3, 6 e 12) são uma sugestão para ilustrar; só o mês 18 vem do documento da proposta.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Notas de pesquisa:&lt;/b&gt; A linha de base é o ponto de comparação medido antes do teste: sem ela não dá para saber se a solução ajudou.&lt;/p&gt;" data-gap=800>
+<div class="lab">Exemplo ilustrativo · uma missão de IA</div>
+<h2 class="t"><span>Do problema ao serviço,</span><span class="t2">em 18 meses</span></h2>
+<div class="body"><div class="tlw"><div class="tlb"><i class="grow" data-f="1" style="width:100%"></i></div><div class="tln" style="left:140px" data-f="2" data-a="n"><div class="m">Mês 0</div><div class="tx">Um órgão tem fila de processos para triar</div><span class="dot"></span><div class="tx2">Problema público claro</div></div><div class="tln" style="left:420px" data-f="3" data-a="n"><div class="m">Mês 3</div><div class="tx">Desafio público aberto</div><span class="dot"></span><div class="tx2">Meta: reduzir o tempo de triagem</div></div><div class="tln" style="left:700px" data-f="4" data-a="n"><div class="m">Mês 6</div><div class="tx">Soluções testadas no órgão</div><span class="dot"></span><div class="tx2">Contrato de teste (CPSI)</div></div><div class="tln" style="left:980px" data-f="5" data-a="n"><div class="m">Mês 12</div><div class="tx">Resultado medido</div><span class="dot"></span><div class="tx2">Comparado com a linha de base</div></div><div class="tln hl" style="left:1260px" data-f="6" data-a="n"><div class="m">Mês 18</div><div class="tx">Decisão: escalar, ajustar ou encerrar</div><span class="dot"></span><div class="tx2">Regra de saída, definida antes</div></div><div class="tln" style="left:1540px" data-f="7" data-a="n"><div class="m">Depois</div><div class="tx">Outros órgãos adotam</div><span class="dot"></span><div class="tx2">Empresa ganha mercado; o conhecimento fica no estado</div></div></div>
+<p class="cap hl" style="margin-top:0" data-f="8">No fim, o estado decide com dado, e não com aposta.</p></div>
+</section>
+<section class="slide" data-b="sol" data-min="0.75" data-title="Quem ganha" data-notes="Um ganho por vez, sem pressa. Diga que são objetivos, não resultados já medidos.&lt;br&gt;&quot;O cidadão tem serviços testados antes de virarem rotina.&quot; &quot;Os órgãos ganham uma porta: um lugar para levar o problema.&quot; &quot;As empresas ganham um cliente que compra o que ainda é novo, e isso serve de referência para vender e captar.&quot; &quot;E o estado fica com o conhecimento, a tecnologia e o emprego qualificado, que hoje passam por aqui.&quot;&lt;br&gt;&quot;A Secti passa a ser o ponto de encontro entre os quatro.&quot;&lt;br&gt;&lt;b&gt;Ponte:&lt;/b&gt; &quot;Para isso, a estrutura é esta.&quot;" data-content="&lt;p&gt;&lt;b&gt;Conceito:&lt;/b&gt; Benefícios esperados para quatro públicos: cidadão, órgãos públicos, empresas e o estado.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Referências:&lt;/b&gt; Site, abas Proposta e Por que funciona. Evidência sobre compras públicas na evidência 2.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Cuidados:&lt;/b&gt; São objetivos da proposta, não resultados medidos. Evitar prometer números. &quot;Selo&quot; para empresas pequenas vem de estudos internacionais (evidência 2).&lt;/p&gt;&lt;p&gt;&lt;b&gt;Notas de pesquisa:&lt;/b&gt; Cidadão: efeito indireto, via serviços públicos. Não prometer prazos.&lt;/p&gt;" data-gap=900>
+<div class="lab">O que a proposta busca</div>
+<h2 class="t"><span>Quatro ganhos,</span><span class="t2">um mesmo movimento</span></h2>
+<div class="body"><div class="ev4"><div class="cd" data-f="1" data-a="n"><span class="mono-l">Cidadão</span><b class="big2" style="font-size:54px">Serviço melhor</b><span class="txt sm">Soluções testadas antes de virarem rotina do governo.</span></div><div class="cd" data-f="2" data-a="n"><span class="mono-l">Órgãos públicos</span><b class="big2" style="font-size:54px">Uma porta</b><span class="txt sm">Um lugar para levar o problema e ver quem já resolveu.</span></div><div class="cd" data-f="3" data-a="n"><span class="mono-l">Empresas e startups</span><b class="big2" style="font-size:54px">Um cliente</b><span class="txt sm">O governo compra o que ainda é novo e serve de referência para vender e captar.</span></div><div class="cd hl" data-f="4" data-a="n"><span class="mono-l w">O estado</span><b class="big2" style="font-size:54px">O que fica</b><span class="txt sm w">Conhecimento, tecnologia e emprego qualificado ficam aqui.</span></div></div>
+<p class="cap" data-f="5">A Secti passa a ser o ponto de encontro entre os quatro.</p></div>
+</section>
+<section class="slide" data-b="sol" data-min="1" data-title="A solução: estrutura" data-notes="&quot;A solução é uma Subsecretaria de Missões e Inovação na Secti, com o Secretário presidindo um Comitê de Missões.&quot; (topo)&lt;br&gt;&quot;Uma assessoria cuida da avaliação, separada de quem executa.&quot;&lt;br&gt;&quot;Quatro gerências, cada uma responsável por uma etapa: escolher e acompanhar missões, decidir com dados, inovar dentro do governo, com o LAB.ges, e mobilizar o ecossistema.&quot;&lt;br&gt;&quot;A STD não muda de lugar: vira parceira por acordo.&quot;&lt;br&gt;&quot;E não começa contratando: começa com as equipes que já existem.&quot;&lt;br&gt;&lt;b&gt;Ponte:&lt;/b&gt; &quot;Por que acreditar que isso funciona? Três evidências.&quot;" data-content="&lt;p&gt;&lt;b&gt;Conceito:&lt;/b&gt; Uma estrutura única de decisão e execução, com avaliação separada.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Referências:&lt;/b&gt; Site, aba Organograma. OCDE (2024), Designing effective governance to enable mission success, STI Policy Papers 168.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Cuidados:&lt;/b&gt; Não dizer números de equipe. A posição da STD ainda está em aberto (subsecretaria de TIC e gestão ou órgão atual). A vinda do LAB.ges depende de acordo com a SEGER.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Notas de pesquisa:&lt;/b&gt; O Comitê de Missões reporta ao Concitec. Ritmo sugerido: reunião mensal de gerentes e trimestral do Comitê.&lt;/p&gt;" data-gap=900>
+<div class="lab">Quem faz acontecer</div>
+<h2 class="t"><span>Uma subsecretaria, um comitê,</span><span class="t2">uma carteira de missões</span></h2>
+<div class="body org">
+<div class="o-row"><div class="ob" data-f="1"><b>Secretário da Secti</b><span>preside o Comitê de Missões</span></div></div>
+<div class="o-line" data-f="1"></div>
+<div class="o-row three"><div class="ob dash" data-f="2" data-a="l"><b>Assessoria</b><span>avaliação interna e Comitê</span></div><div class="ob hl" data-f="1"><b>Subsecretaria de Missões e Inovação</b></div><div class="ob dash" data-f="4" data-a="r"><b>STD · parceira por acordo</b><span>infraestrutura de dados e serviços digitais</span></div></div>
+<div class="o-line" data-f="3"></div>
+<div class="o-row four" data-f="3">
+<div class="ob"><b>Missões</b><span>carteira, metas e prazos</span></div>
+<div class="ob"><b>Inteligência e Dados</b><span>onde apostar e como medir</span></div>
+<div class="ob"><b>Inovação no Governo</b><span>traz o LAB.ges; compras e pilotos</span></div>
+<div class="ob"><b>Ecossistema e Desenvolvimento Tecnológico</b><span>empresas, startups, universidades</span></div>
+</div>
+<p class="cap" data-f="5">Começa enxuta, com equipes que já existem.</p></div>
+</section>
+<section class="slide" data-b="evid" data-min="1" data-title="Evidência 1: complementaridade" data-notes="&quot;Depois da reunificação alemã, inventores do Leste se mudaram para o Oeste.&quot; (as duas peças aparecem)&lt;br&gt;&quot;Ganharam as regiões cujo conhecimento se encaixava no deles.&quot; (as peças se encaixam)&lt;br&gt;&quot;Nessas regiões, a renda média subiu entre 1,3% e 1,5%, e em algumas ocupações, entre 27% e 29%.&quot; (barras)&lt;br&gt;&quot;A lição para nós: não adianta apostar no que está longe da nossa base. As missões partem de um mapa do que o estado já sabe fazer.&quot;&lt;br&gt;&lt;b&gt;Ponte:&lt;/b&gt; &quot;A segunda evidência é sobre compras.&quot;" data-content="&lt;p&gt;&lt;b&gt;Conceito:&lt;/b&gt; Complementaridade de conhecimento: conhecimento externo gera renda onde há base local que se encaixa.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Referências:&lt;/b&gt; Önder, A. S.; Schweitzer, S.; Tcaci, O. (2024). Innovation and Regional Development: The Impact of Patenting on Labor Market Outcomes. Portsmouth Business School, Working Paper 2024-07 (resumo e introdução lidos). Boschma (2017); Françoso, Boschma e Vonortas (2023), sobre o Brasil.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Cuidados:&lt;/b&gt; Confirmado: números do resumo do artigo. Não verificado: quais ocupações tiveram os 27% a 29%. É working paper, não revisado por pares. A evidência brasileira sobre proximidade é correlacional. Os ganhos tendem a se concentrar nos mais qualificados (Oliveira et al., 2024).&lt;/p&gt;&lt;p&gt;&lt;b&gt;Notas de pesquisa:&lt;/b&gt; O artigo mede complementaridade pelas patentes feitas em parceria entre Leste e Oeste antes da reunificação; o desemprego não mudou; o canal foi a migração de inventores.&lt;/p&gt;" data-gap=1100>
+<div class="lab">Evidência 1 · Alemanha, após a reunificação de 1990</div>
+<h2 class="t"><span>Conhecimento de fora só rende</span><span class="t2">onde há base para recebê-lo</span></h2>
+<div class="body g2c">
+<svg viewBox="0 0 800 440" class="full"><g data-f="1" data-a="l"><g transform="translate(40,40)"><path d="M0,0 H300 V110 A40,40 0 1,1 300,190 V300 H0 Z" fill="#3F2A7A"/><text x="150" y="350" class="sv-t" text-anchor="middle">conhecimento local</text></g></g>
+<g class="mv" data-m="2" style="--tx:-100px;--ty:0px"><g data-f="1" data-a="r"><g transform="translate(480,40)"><path d="M0,0 H300 V300 H0 V190 A40,40 0 1,0 0,110 Z" fill="#7A4DFF"/><text x="150" y="350" class="sv-t" text-anchor="middle">conhecimento de fora</text></g></g></g></svg>
+<div class="res">
+<p class="txt sm" data-f="1">Depois da reunificação, inventores do Leste foram trabalhar no Oeste. Ganharam as regiões cujo conhecimento se encaixava no deles.</p>
+<div class="rr" data-f="3"><div class="rn">+1,3% a 1,5%</div><div class="rl">renda média nas regiões com conhecimento complementar</div><div class="bar"><i class="grow" data-f="3" style="width:4.7%"></i></div></div>
+<div class="rr" data-f="4"><div class="rn">+27% a 29%</div><div class="rl">renda em algumas ocupações</div><div class="bar"><i class="grow" data-f="4" style="width:94%"></i></div></div>
+</div></div>
+<p class="cap hl" data-f="5">Por isso as missões partem do que o estado já sabe fazer, medido com dados.</p>
+</section>
+<section class="slide" data-b="evid" data-min="1" data-title="Evidência 2: compras públicas" data-notes="&quot;Na Itália, fornecedores da agência espacial aumentaram cerca de 10% os pedidos de patente em relação a empresas parecidas.&quot; (o número sobe)&lt;br&gt;&quot;No Peru, o caso mais próximo de nós, compras públicas só fizeram diferença quando exigiam soluções novas. Por isso o desenho importa.&quot;&lt;br&gt;&quot;E o efeito é maior quando compra e fomento andam juntos. A compra ainda funciona como selo: empresas pequenas conseguem crédito mais fácil.&quot;&lt;br&gt;&quot;Hoje o estado apoia quase só pela oferta. Falta a outra metade.&quot;&lt;br&gt;&lt;b&gt;Ponte:&lt;/b&gt; &quot;A terceira evidência é sobre como organizar o governo.&quot;" data-content="&lt;p&gt;&lt;b&gt;Conceito:&lt;/b&gt; Política pelo lado da demanda: o governo como comprador de soluções novas.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Referências:&lt;/b&gt; Castelnovo, P. et al. (2022), Technovation (Itália, desenho quase experimental). Crespi, G. et al. (2022), Peru. Caravella, S. et al. (2020), Economics of Innovation and New Technology; Radičić, D. (2019), Science and Public Policy (compra e fomento juntos). Dai, X. et al. (2020), Technovation (efeito de certificação).&lt;/p&gt;&lt;p&gt;&lt;b&gt;Cuidados:&lt;/b&gt; A evidência vem de fora do Brasil; efeitos dependem do desenho e do contexto. &quot;Cerca de 10%&quot; é aproximação do resultado do estudo italiano, conforme o site. &quot;Quase só pela oferta&quot; é leitura do documento da proposta.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Notas de pesquisa:&lt;/b&gt; Parte das referências foi lida pelo resumo.&lt;/p&gt;" data-gap=1100>
+<div class="lab">Evidência 2 · demanda pública</div>
+<h2 class="t"><span>Quando o governo compra inovação,</span><span class="t2">as empresas inovam mais</span></h2>
+<div class="body"><div class="ev3">
+<div class="cd" data-f="1" data-a="l"><span class="mono-l">Itália</span><b class="cnt big2" data-to="10" data-pre="+" data-suf="%" data-dec="0">+10%</b><span class="txt sm">em pedidos de patente de fornecedores da agência espacial, comparados a empresas parecidas</span></div>
+<div class="cd" data-f="2" data-a="n"><span class="mono-l">Peru</span><b class="big2">Só com solução nova</b><span class="txt sm">compras públicas só aumentaram a inovação quando exigiam soluções novas</span></div>
+<div class="cd hl" data-f="3" data-a="r"><span class="mono-l w">Vários países</span><b class="big2">Compra + fomento</b><span class="txt sm w">o efeito é maior quando os dois atuam juntos, e a compra serve de selo para empresas pequenas conseguirem crédito</span></div>
+</div>
+<p class="cap" data-f="4">Hoje o estado apoia quase só pelo lado da oferta, com bolsas e editais.</p></div>
+</section>
+<section class="slide" data-b="evid" data-min="0.75" data-title="Evidência 3: governança" data-notes="Slide opcional.&lt;br&gt;&quot;A OCDE aponta os silos como o maior obstáculo às missões. É exatamente o nosso problema.&quot; (primeiro card)&lt;br&gt;&quot;Uma revisão de mais de mil estudos conclui que esse tipo de política funciona quando é ajustada e corrigida, e que o resultado depende da capacidade de governar.&quot;&lt;br&gt;&quot;A Suécia tem um programa de missões com um orquestrador, como o que propomos.&quot;&lt;br&gt;&lt;b&gt;Ponte:&lt;/b&gt; &quot;Juntando tudo, a lógica é esta.&quot;" data-content="&lt;p&gt;&lt;b&gt;Conceito:&lt;/b&gt; Capacidade de governança como condição de sucesso da política orientada por missões.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Referências:&lt;/b&gt; OCDE (2024), Designing effective governance to enable mission success, STI Policy Papers 168. Mohammadi, M. et al. (2026), Journal of Economic Policy Reform. OCDE (2025), Impact Innovation Programme (Suécia), citado no documento da proposta. Juhász, Lane e Rodrik (2023).&lt;/p&gt;&lt;p&gt;&lt;b&gt;Cuidados:&lt;/b&gt; O documento da OCDE sobre a Suécia está citado no documento da proposta; não encontrei o link original.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Notas de pesquisa:&lt;/b&gt; Lições suecas no slide sobre missões.&lt;/p&gt;" data-opt data-gap=1100>
+<div class="lab">Evidência 3 · governança</div>
+<h2 class="t"><span>Política seletiva funciona</span><span class="t2">quando há coordenação e aprendizado</span></h2>
+<div class="body"><div class="ev3">
+<div class="cd" data-f="1" data-a="l"><span class="mono-l">OCDE</span><b class="big2">Silos</b><span class="txt sm">são o principal obstáculo à governança de missões</span></div>
+<div class="cd" data-f="2" data-a="n"><span class="mono-l">Revisão de mais de mil estudos</span><b class="big2">Governança</b><span class="txt sm">políticas seletivas funcionam quando são ajustadas ao contexto e corrigidas ao longo do tempo</span></div>
+<div class="cd hl" data-f="3" data-a="r"><span class="mono-l w">Suécia</span><b class="big2">Orquestrador</b><span class="txt sm w">programa de missões em que um órgão coordena os demais, como nesta proposta</span></div>
+</div></div>
+</section>
+<section class="slide" data-b="evid" data-min="0.75" data-title="Teoria de mudança" data-notes="Slide opcional, para plateia técnica.&lt;br&gt;&quot;A estrutura dá um lugar para decidir. Ela cria capacidades que hoje estão espalhadas: dados, critérios, compra e avaliação. Com elas, os instrumentos chegam onde devem. Em 12 a 24 meses, pilotos contratados e serviços melhores. Até 2035, uma economia mais complexa e mais renda.&quot;&lt;br&gt;&quot;Quatro mudanças sustentam isso: coordenação, direção, demanda pública e aprendizagem. Cada uma tem a evidência que acabei de mostrar.&quot;&lt;br&gt;&lt;b&gt;Ponte:&lt;/b&gt; &quot;Na prática, isso começa por missões concretas.&quot;" data-content="&lt;p&gt;&lt;b&gt;Conceito:&lt;/b&gt; Teoria de mudança da proposta.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Referências:&lt;/b&gt; Site, aba Por que funciona; Rodrik (2004); Breznitz et al. (2025), Annual Review of Political Science.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Cuidados:&lt;/b&gt; É teoria, não garantia. Premissas: mandato formal, orçamento ligado às missões, perfis-chave, órgãos compradores dispostos, continuidade.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Notas de pesquisa:&lt;/b&gt; Os impactos até 2035 coincidem com o horizonte do PCTI-ES.&lt;/p&gt;" data-opt data-gap=900>
+<div class="lab">A lógica</div>
+<h2 class="t"><span>Da estrutura ao impacto,</span><span class="t2">cada passo sustenta o seguinte</span></h2>
+<div class="body"><div class="chain"><div class="cd" data-f="1" data-a="l"><b class="h2s">Estrutura</b><span class="txt sm">subsecretaria, Comitê, carteira</span></div><span class="carr" data-f="2">→</span><div class="cd" data-f="2" data-a="l"><b class="h2s">Capacidades</b><span class="txt sm">dados, critérios, compra, avaliação</span></div><span class="carr" data-f="3">→</span><div class="cd" data-f="3" data-a="l"><b class="h2s">Instrumentos</b><span class="txt sm">missões, fomento por maturidade, compras</span></div><span class="carr" data-f="4">→</span><div class="cd" data-f="4" data-a="l"><b class="h2s">Resultados</b><span class="txt sm">pilotos e serviços melhores · 12 a 24 meses</span></div><span class="carr" data-f="5">→</span><div class="cd hl" data-f="5" data-a="l"><b class="h2s">Impactos</b><span class="txt sm w">economia mais complexa, mais renda · até 2035</span></div></div>
+<div class="mech" data-f="6"><span class="mono-l">Muda</span><span class="pill">Coordenação</span><span class="pill">Direção com evidência</span><span class="pill">Demanda pública</span><span class="pill">Aprendizagem</span></div></div>
+</section>
+<section class="slide" data-b="entrega" data-min="1" data-title="Missões" data-notes="&quot;A primeira missão é IA, como piloto: o governo como primeiro comprador e usuário, com decisão em 18 meses.&quot; (card roxo)&lt;br&gt;&quot;A segunda é logística portuária, uma grande frente deste governo: fazer os investimentos em Vports, Porto Central e EF-118 deixarem tecnologia e emprego qualificado aqui.&quot;&lt;br&gt;&quot;Há outras quatro frentes possíveis, onde o estado já tem base. Entram se passarem pelos critérios e pelos dados.&quot; (os quatro cards entram juntos)&lt;br&gt;&lt;b&gt;Ponte:&lt;/b&gt; &quot;E como saber se está dando certo?&quot;" data-content="&lt;p&gt;&lt;b&gt;Conceito:&lt;/b&gt; Carteira de missões em estágios diferentes.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Referências:&lt;/b&gt; Site, aba Missões: Vports (Folha Vitória); amônia verde no Porto Central; ICEPi (Sesa) e iNova-Saúde; ES Inteligente com 24 municípios (Governo do ES, 2024); conilon, 75% a 78% da produção nacional (Incaper).&lt;/p&gt;&lt;p&gt;&lt;b&gt;Cuidados:&lt;/b&gt; São exemplos, não missões aprovadas. Notícias sobre amônia e hidrogênio verde são de 2022 e 2023: confirmar. Nenhuma meta numérica antes da linha de base.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Notas de pesquisa:&lt;/b&gt; Critérios de entrada: problema público claro, base no estado, comprador público, parceiros e possibilidade de medir.&lt;/p&gt;" data-gap=1100>
+<div class="lab">O que entrega</div>
+<h2 class="t"><span>Começa por IA e logística portuária,</span><span class="t2">com outras quatro frentes possíveis</span></h2>
+<div class="body"><div class="mgrid"><div class="cd mc hl" data-f="1" data-a="n"><span class="mono-l w">Piloto · 18 meses</span><b class="h2s">IA no governo e nas empresas</b><span class="txt sm w">O governo como primeiro comprador e usuário.</span></div><div class="cd mc pr" data-f="2" data-a="n"><span class="mono-l">Candidata prioritária</span><b class="h2s">Logística portuária e comércio exterior</b><span class="txt sm">Fazer Vports, Porto Central e a EF-118 deixarem tecnologia no estado.</span></div><div class="cd mc " data-f="3" data-a="n"><span class="mono-l">Candidata</span><b class="h2s">Transição energética</b><span class="txt sm">Memorando para amônia verde no Porto Central.</span></div><div class="cd mc " data-f="3" data-a="n"><span class="mono-l">Candidata</span><b class="h2s">Saúde com tecnologia</b><span class="txt sm">ICEPi e o programa iNova-Saúde.</span></div><div class="cd mc " data-f="3" data-a="n"><span class="mono-l">Candidata</span><b class="h2s">Cidades inteligentes e mobilidade</b><span class="txt sm">ES Inteligente, com 24 municípios.</span></div><div class="cd mc " data-f="3" data-a="n"><span class="mono-l">Hipótese</span><b class="h2s">Valor no agro</b><span class="txt sm">Maior produtor de conilon do país.</span></div></div></div>
+</section>
+<section class="slide" data-b="entrega" data-min="0.75" data-title="Sinais de resultado" data-notes="&quot;Em 6 meses, o Comitê está decidindo, os programas herdados foram revisados e há uma lista curta de onde apostar.&quot;&lt;br&gt;&quot;Em 12 meses, compras de inovação em execução, a partir dos 3 a 4 CPSI previstos para este ano, a primeira turma de servidores formada e uma chamada de IA aplicada.&quot;&lt;br&gt;&quot;Em 18 meses, a decisão sobre o piloto de IA: escalar, ajustar ou encerrar. E a avaliação externa contratada.&quot;&lt;br&gt;&quot;Tudo isso pode ser cobrado.&quot;&lt;br&gt;&lt;b&gt;Ponte:&lt;/b&gt; &quot;E quanto custa começar?&quot;" data-content="&lt;p&gt;&lt;b&gt;Conceito:&lt;/b&gt; Marcos verificáveis que tornam a proposta cobrável.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Referências:&lt;/b&gt; Site, aba Por que funciona (Como saber cedo se está funcionando).&lt;/p&gt;&lt;p&gt;&lt;b&gt;Cuidados:&lt;/b&gt; Marcos são propostas, não compromissos aprovados. Dependem de mandato formal e orçamento.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Notas de pesquisa:&lt;/b&gt; Os indicadores de longo prazo (complexidade econômica, renda por ocupação, rankings) estão na aba Riscos do site.&lt;/p&gt;" data-gap=1200>
+<div class="lab">Resultados que dá para cobrar</div>
+<h2 class="t"><span>Sinais concretos em 6, 12 e 18 meses</span><span class="t2">para saber se está funcionando</span></h2>
+<div class="body"><div class="ev3"><div class="cd" data-f="1" data-a="l"><b class="big2">6 meses</b><ul class="li sm"><li>Comitê decidindo com regularidade</li><li>Programas herdados revisados</li><li>Lista curta de áreas aprovada</li></ul></div><div class="cd" data-f="2" data-a="l"><b class="big2">12 meses</b><ul class="li sm"><li>Compras de inovação em execução, a partir dos CPSI previstos</li><li>Primeira turma de servidores formada</li><li>Chamada de IA aplicada publicada</li></ul></div><div class="cd hl" data-f="3" data-a="l"><b class="big2">18 meses</b><ul class="li sm w"><li>Decisão sobre o piloto de IA</li><li>Protótipos validados com órgãos</li><li>Avaliação externa contratada</li></ul></div></div></div>
+</section>
+<section class="slide" data-b="custo" data-min="0.75" data-title="Custo de entrada" data-notes="&quot;Equipes: a base já existe, com o LAB.ges e as equipes da Secti. Não começa aumentando quadro.&quot;&lt;br&gt;&quot;Recursos: o Funcitec e o Funcitec/MCI já financiam CT&amp;I. A proposta dá direção a esse dinheiro.&quot;&lt;br&gt;&quot;Instrumentos: já estão na lei e na Fapes.&quot;&lt;br&gt;&quot;Só cresce se as missões crescerem e mostrarem resultado.&quot;&lt;br&gt;Se perguntarem sobre equipe técnica: projetos com bolsas, como o IJSN faz com a Fapes, são um caminho para tarefas com produto e prazo, mas a operação da política fica com servidores.&lt;br&gt;&lt;b&gt;Ponte:&lt;/b&gt; &quot;Os riscos também são conhecidos.&quot;" data-content="&lt;p&gt;&lt;b&gt;Conceito:&lt;/b&gt; Baixo custo de entrada: reorganizar antes de expandir.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Referências:&lt;/b&gt; Site, abas Plano e Financiamento. Governo do ES (28/04/2026), anúncio de investimento em CT&amp;I. Resolução CCAF/Fapes 323/2023 (bolsas em projetos de governo).&lt;/p&gt;&lt;p&gt;&lt;b&gt;Cuidados:&lt;/b&gt; Interpretação: &quot;sem aumento de quadro no início&quot; é a premissa da proposta; perfis como compras públicas de inovação e dados podem precisar de reforço depois. Bolsa não substitui servidor (TCU, Acórdão 2731/2008).&lt;/p&gt;&lt;p&gt;&lt;b&gt;Notas de pesquisa:&lt;/b&gt; Caminhos de financiamento: projetos de governo com bolsas, Funcitec/MCI (pelo menos metade para subvenção a empresas) e editais da Fapes.&lt;/p&gt;" data-gap=1100>
+<div class="lab">O que custa</div>
+<h2 class="t"><span>Começa com o que o estado já tem</span><span class="t2">e cresce com resultado</span></h2>
+<div class="body"><div class="ev3">
+<div class="cd" data-f="1" data-a="l"><span class="mono-l">Equipes que já existem</span><b class="big2">LAB.ges e Secti</b><span class="txt sm">formam a base, sem aumento de quadro no início</span></div>
+<div class="cd" data-f="2" data-a="n"><span class="mono-l">Recursos que já existem</span><b class="big2">Funcitec</b><span class="txt sm">e Funcitec/MCI já financiam CT&amp;I; o que muda é a direção</span></div>
+<div class="cd" data-f="3" data-a="r"><span class="mono-l">Instrumentos que já existem</span><b class="big2">Lei e Fapes</b><span class="txt sm">compras de inovação previstas em lei e editais da Fapes</span></div>
+</div>
+<p class="cap" data-f="4">A estrutura só cresce quando a carteira de missões cresce.</p></div>
+</section>
+<section class="slide" data-b="custo" data-min="0.75" data-title="Riscos e salvaguardas" data-notes="Fale do risco e da resposta na mesma frase, uma linha por vez.&lt;br&gt;&quot;O maior risco é a política virar apoio a quem já é forte. A resposta é publicar os critérios antes e reservar parte da carteira para apostas novas.&quot;&lt;br&gt;&quot;Os silos podem voltar. Por isso comitê e carteira únicos.&quot;&lt;br&gt;&quot;Programas que não acabam nunca. Cada missão tem meta e regra de saída.&quot;&lt;br&gt;&quot;A troca de gestão. As metas ficam no PPA e no PCTI-ES.&quot;&lt;br&gt;&lt;b&gt;Ponte:&lt;/b&gt; &quot;Há ainda uma frente para mais adiante.&quot;" data-content="&lt;p&gt;&lt;b&gt;Conceito:&lt;/b&gt; Riscos de captura, silos, apoio sem fim e descontinuidade, com salvaguardas.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Referências:&lt;/b&gt; Breznitz, Ornston e Samford (2018), Industrial and Corporate Change, sobre risco de captura em agências de inovação. OCDE (2024), STI Policy Papers 168. Site, aba Riscos.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Cuidados:&lt;/b&gt; As salvaguardas são propostas; dependem de decreto e regimento.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Notas de pesquisa:&lt;/b&gt; Outro risco no site: ganhos concentrados nos mais qualificados; salvaguarda é qualificação para ocupações próximas.&lt;/p&gt;" data-gap=1100>
+<div class="lab">Riscos</div>
+<h2 class="t"><span>Os riscos são conhecidos</span><span class="t2">e cada um tem salvaguarda</span></h2>
+<div class="body"><div class="rkl"><div class="rkh"><span>Risco</span><span></span><span>Salvaguarda</span></div><div class="rk" data-f="1" data-a="l"><span class="rkr">Captura pelos setores dominantes</span><span class="rka">→</span><span class="rks">Critérios publicados antes e parcela da carteira para apostas novas</span></div><div class="rk" data-f="2" data-a="l"><span class="rkr">Os silos voltam</span><span class="rka">→</span><span class="rks">Comitê e carteira únicos; compras públicas como elo</span></div><div class="rk" data-f="3" data-a="l"><span class="rkr">Apoio sem fim</span><span class="rka">→</span><span class="rks">Metas, revisão periódica e regra de saída</span></div><div class="rk" data-f="4" data-a="l"><span class="rkr">Troca de gestão</span><span class="rka">→</span><span class="rks">Metas no PPA e no PCTI-ES; decisões formais do Concitec</span></div></div></div>
+</section>
+<section class="slide" data-b="custo" data-min="0.75" data-title="Curto e médio prazo" data-notes="Slide opcional.&lt;br&gt;&quot;No curto prazo, formalizar, saber o que existe e juntar os dados. No médio prazo, decidir onde apostar, aprovar a missão de IA e colocar as missões no PPA.&quot;&lt;br&gt;&lt;b&gt;Ponte:&lt;/b&gt; &quot;E há uma frente para mais adiante.&quot;" data-content="&lt;p&gt;&lt;b&gt;Conceito:&lt;/b&gt; Sequência: mandato, inventário e dados antes das decisões.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Referências:&lt;/b&gt; Site, aba Plano.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Cuidados:&lt;/b&gt; Sem datas fixas, de propósito. Conferir o calendário do PPA do novo governo.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Notas de pesquisa:&lt;/b&gt; Só dados públicos e agregados, conforme a LGPD.&lt;/p&gt;" data-opt data-gap=1200>
+<div class="lab">Plano</div>
+<h2 class="t"><span>No curto prazo, arrumar a casa;</span><span class="t2">no médio prazo, decidir</span></h2>
+<div class="body"><div class="two2">
+<div class="cd chev" data-f="1" data-a="l"><span class="mono-l">Curto prazo</span><ul class="li"><li>Decreto da subsecretaria e do Comitê</li><li>Inventário dos programas herdados</li><li>Dados e acordo com o IJSN</li><li>Mapa dos recursos disponíveis</li></ul></div>
+<div class="cd chev hl" data-f="2" data-a="r"><span class="mono-l w">Médio prazo</span><ul class="li w"><li>Mapa de oportunidades e lista curta</li><li>Missão de IA aprovada pelo Comitê</li><li>Missões no PPA</li><li>Primeira compra de inovação em preparação</li></ul></div>
+</div></div>
+</section>
+<section class="slide" data-b="pedido" data-min="0.75" data-title="Por que agora" data-notes="Esse é o slide da urgência. Uma razão por vez.&lt;br&gt;&quot;Primeiro, o PPA: as missões precisam entrar no orçamento que está sendo montado.&quot; (confirme o calendário antes)&lt;br&gt;&quot;Segundo, o dinheiro já foi anunciado: mais de 300 milhões para CT&amp;I e extensão a partir de 2026.&quot;&lt;br&gt;&quot;Terceiro, os investimentos estão chegando: Vports, Porto Central e a ferrovia.&quot;&lt;br&gt;&quot;Quarto, os instrumentos já existem: CPSI, encomenda tecnológica e Funcitec. E há de 3 a 4 CPSI previstos para este ano.&quot; (diga que é previsão, ainda a confirmar)&lt;br&gt;Frase final: &quot;Esperar significa perder a janela do orçamento.&quot;&lt;br&gt;&lt;b&gt;Ponte:&lt;/b&gt; &quot;Para aproveitar a janela, precisamos de quatro decisões.&quot;" data-content="&lt;p&gt;&lt;b&gt;Conceito:&lt;/b&gt; Janela de oportunidade: orçamento, recursos, investimentos e instrumentos coincidem.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Referências:&lt;/b&gt; Site, aba Financiamento (Orçamento e PPA). Governo do ES (28/04/2026). Site, aba Missões.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Cuidados:&lt;/b&gt; Confirmar o calendário do PPA do novo governo antes de afirmar que o orçamento &quot;está sendo montado&quot;. &quot;Perder a janela&quot; é argumento da proposta, não fato: o PPA pode ser revisado depois.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Notas de pesquisa:&lt;/b&gt; Pontos de pressão: o PPA é a principal janela para programas ganharem recurso.&lt;/p&gt;" data-gap=1200>
+<div class="lab">A janela</div>
+<h2 class="t"><span>Quatro razões</span><span class="t2">para decidir agora</span></h2>
+<div class="body"><div class="now"><div class="cd" data-f="1" data-a="r"><span class="sn">1</span><span class="nt">Novo governo, novo PPA<span class="ns">As missões precisam entrar no orçamento que está sendo montado.</span></span></div><div class="cd" data-f="2" data-a="r"><span class="sn">2</span><span class="nt">Dinheiro anunciado<span class="ns">R$ 300 mi+ para CT&amp;I e extensão a partir de 2026.</span></span></div><div class="cd" data-f="3" data-a="r"><span class="sn">3</span><span class="nt">Investimentos chegando<span class="ns">Vports, Porto Central e EF-118 pedem resposta agora.</span></span></div><div class="cd" data-f="4" data-a="r"><span class="sn">4</span><span class="nt">Instrumentos prontos<span class="ns">CPSI, encomenda e Funcitec já existem; de 3 a 4 CPSI previstos para este ano, a confirmar.</span></span></div></div>
+<p class="cap hl" data-f="5">Esperar significa perder a janela do orçamento.</p></div>
+</section>
+<section class="slide" data-b="pedido" data-min="0.75" data-title="O pedido" data-notes="Fale devagar, uma decisão por linha.&lt;br&gt;&quot;Criar a subsecretaria e o Comitê de Missões, por decreto.&quot;&lt;br&gt;&quot;Trazer o LAB.ges, por acordo com a SEGER, e formalizar a parceria com a STD.&quot;&lt;br&gt;&quot;Aprovar a missão de IA como piloto, com decisão em 18 meses.&quot;&lt;br&gt;&quot;E inscrever as missões no PPA, que é a janela de orçamento deste governo.&quot;&lt;br&gt;Feche: &quot;Com isso, em seis meses já dá para cobrar os primeiros sinais.&quot;&lt;br&gt;&lt;b&gt;Ponte:&lt;/b&gt; &quot;Tudo está detalhado no site.&quot;" data-content="&lt;p&gt;&lt;b&gt;Conceito:&lt;/b&gt; Pedido de decisão: os quatro atos que destravam a proposta.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Referências:&lt;/b&gt; Site, abas Plano e Organograma.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Cuidados:&lt;/b&gt; O PPA do novo governo é elaborado no primeiro ano de mandato: confirmar o calendário estadual. Os acordos com SEGER e STD ainda não foram negociados.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Notas de pesquisa:&lt;/b&gt; Sem o decreto, a integração volta a depender de contatos pessoais (premissa da teoria de mudança).&lt;/p&gt;" data-gap=1400>
+<div class="lab">A decisão</div>
+<h2 class="t"><span>Quatro decisões</span><span class="t2">para começar</span></h2>
+<div class="body"><ol class="ask"><li data-f="1" data-a="l"><span class="an">1</span><span>Criar a subsecretaria e o Comitê de Missões por decreto</span></li><li data-f="2" data-a="l"><span class="an">2</span><span>Trazer o LAB.ges, por acordo com a SEGER, e firmar acordo com a STD</span></li><li data-f="3" data-a="l"><span class="an">3</span><span>Aprovar a missão de IA como piloto, com decisão em 18 meses</span></li><li data-f="4" data-a="l"><span class="an">4</span><span>Inscrever as missões no PPA</span></li></ol></div>
+</section>
+<section class="slide" data-b="pedido" data-min="0.25" data-title="Agradecemos" data-notes="Agradeça e abra para conversa. Mostre o QR code para quem quiser abrir o site.&lt;br&gt;Lembre: o link só abre para quem tiver acesso ao site. Compartilhe antes." data-content="&lt;p&gt;&lt;b&gt;Conceito:&lt;/b&gt; Fechamento.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Referências:&lt;/b&gt; Site da proposta.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Cuidados:&lt;/b&gt; Site privado por padrão: compartilhar antes. Sem nomes ou contatos sem autorização (LGPD).&lt;/p&gt;&lt;p&gt;&lt;b&gt;Notas de pesquisa:&lt;/b&gt; O QR code aponta para o endereço da tela.&lt;/p&gt;" data-gap=900>
+<div class="lab">A proposta completa</div>
+<div class="endw"><div><h2 class="thanks">Agradecemos</h2>
+<p class="txt" data-f="1" style="margin-top:40px">Conceitos, organograma, missões, financiamento e referências:</p>
+<p class="url" data-f="2">brenosholanda-bot.github.io/estrategia-inovacao-es/</p></div><div data-f="3" data-a="s"><svg class="qr" xmlns="http://www.w3.org/2000/svg" width="330" height="330" class="segno"><path transform="scale(10)" class="qrline" stroke="#fff" d="M0 0.5h7m6 0h1m2 0h1m1 0h2m2 0h2m2 0h7m-33 1h1m5 0h1m3 0h1m1 0h4m1 0h2m1 0h2m4 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m4 0h3m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h2m1 0h1m4 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h5m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h2m5 0h1m4 0h1m5 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h2m3 0h1m5 0h3m-24 1h1m1 0h5m2 0h1m3 0h5m4 0h1m1 0h1m1 0h5m-31 1h3m1 0h1m9 0h1m1 0h1m1 0h4m1 0h1m2 0h2m1 0h2m1 0h1m-32 1h6m1 0h5m2 0h2m1 0h1m2 0h1m2 0h2m2 0h1m1 0h2m-31 1h4m2 0h1m1 0h2m1 0h1m1 0h2m4 0h4m4 0h3m1 0h1m-30 1h2m1 0h1m4 0h1m5 0h1m5 0h3m2 0h2m1 0h2m-32 1h2m1 0h1m6 0h1m1 0h3m2 0h3m2 0h1m1 0h2m4 0h2m-33 1h2m2 0h3m2 0h1m2 0h2m1 0h4m2 0h1m3 0h2m1 0h4m-30 1h1m5 0h1m1 0h3m1 0h1m1 0h1m1 0h4m3 0h3m1 0h2m-31 1h4m2 0h2m1 0h3m1 0h1m3 0h1m4 0h1m1 0h2m1 0h2m3 0h1m-32 1h2m1 0h1m2 0h4m2 0h1m2 0h5m2 0h1m2 0h2m1 0h2m1 0h1m-33 1h8m3 0h1m3 0h3m3 0h2m4 0h2m1 0h1m-31 1h1m3 0h1m9 0h1m1 0h1m2 0h4m3 0h5m1 0h1m-30 1h1m1 0h2m3 0h2m2 0h2m1 0h4m1 0h1m1 0h2m2 0h2m-30 1h2m3 0h1m1 0h4m1 0h2m3 0h4m2 0h1m2 0h1m2 0h1m2 0h1m-33 1h1m3 0h1m1 0h1m2 0h1m3 0h1m1 0h3m2 0h1m1 0h1m1 0h1m4 0h1m1 0h1m-32 1h1m1 0h1m2 0h1m1 0h1m1 0h2m8 0h4m3 0h1m3 0h3m-33 1h1m2 0h1m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h5m3 0h1m-25 1h1m1 0h1m1 0h2m2 0h2m1 0h2m3 0h1m3 0h1m1 0h1m1 0h1m-33 1h7m6 0h1m1 0h1m4 0h2m1 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h3m5 0h1m4 0h4m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m1 0h2m4 0h1m1 0h6m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h3m4 0h1m2 0h2m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h2m1 0h2m4 0h2m1 0h4m1 0h1m-30 1h1m5 0h1m2 0h3m2 0h3m1 0h4m1 0h1m4 0h3m-31 1h7m1 0h2m1 0h1m2 0h2m1 0h3m2 0h4m1 0h1m3 0h1"/></svg></div></div>
+</section>
+</div></div>
+<aside id="notes" aria-label="Notas"></aside>
+<div id="idx" aria-label="Índice de slides"></div>
+<footer id="bar"><div id="scale"><div id="track"><div id="fill"></div></div></div>
+<div id="ctrl"><div><button id="bp" aria-label="Voltar">‹</button> <button id="bn" aria-label="Avançar">›</button> <button id="brep" title="Repetir animação (R)">Repetir</button> <button id="bnotes">Notas</button> <button id="bidx">Índice</button> <button id="bsolo">Só o slide</button> <button id="bfs">Tela cheia</button></div><div id="clock" title="Clique para zerar"><b id="cel">00:00</b> de <span id="ctot"></span></div></div></footer>
+<button id="exit">voltar à navegação</button>
+<script>
+(()=>{
+const BLOCKS=[["prob", "O problema"], ["sol", "A solução"], ["evid", "Por que funciona"], ["entrega", "O que entrega"], ["custo", "O que custa"], ["pedido", "A decisão"]];const BN=Object.fromEntries(BLOCKS);
+const params=new URLSearchParams(location.search);
+if(params.has('so-essenciais'))document.querySelectorAll('.slide[data-opt]').forEach(s=>s.remove());
+const S=[...document.querySelectorAll('.slide')];const N=S.length;
+const keysOf=s=>[...new Set([...s.querySelectorAll('[data-f]')].map(e=>+e.dataset.f).concat([...s.querySelectorAll('[data-m]')].map(e=>+e.dataset.m)))].sort((a,b)=>a-b);
+const KEYS=S.map(keysOf);const ST=KEYS.map(k=>k.length?k[k.length-1]:0);const MIN=S.map(s=>+s.dataset.min||0);
+const TOT=MIN.reduce((a,b)=>a+b,0);
+const BASE=+params.get('base')||650, GAP=+params.get('gap')||1050;
+let i=0,st=0,t0=null,timers=[];
+const stage=document.getElementById('stage'),vp=document.getElementById('vp');
+const fit=()=>{const r=vp.getBoundingClientRect();stage.style.transform=`scale(${Math.min(r.width/1920,r.height/1080)})`};
+window.addEventListener('resize',fit);
+// escala cartográfica
+const track=document.getElementById('track'),scale=document.getElementById('scale');
+const pct=m=>(m/TOT*100)+'%';
+for(let m=0;m<Math.ceil(TOT);m++){const c=document.createElement('div');c.className='c '+(m%2?'b':'a');c.style.left=pct(m);c.style.width=pct(Math.min(1,TOT-m));track.insertBefore(c,track.firstChild)}
+const bstart={};let acc=0;S.forEach((s,k)=>{const b=s.dataset.b;if(!(b in bstart))bstart[b]=acc;acc+=MIN[k]});
+const bkeys=Object.keys(bstart);const bend={};bkeys.forEach((b,k)=>bend[b]=k<bkeys.length-1?bstart[bkeys[k+1]]:TOT);
+const bmarks=new Set(Object.values(bstart).map(v=>Math.round(v*10)/10));
+for(let m=0;m<=TOT+1e-9;m++){const t=document.createElement('span');t.className='tk'+(bmarks.has(m)?' bk':'');t.style.left=pct(m);t.textContent=m;scale.appendChild(t)}
+const bls={};bkeys.forEach(b=>{const d=document.createElement('div');d.className='bl';d.style.left=pct(bstart[b]);d.style.width=pct(bend[b]-bstart[b]);d.textContent=BN[b]||b;d.title=BN[b]||b;scale.appendChild(d);bls[b]=d});
+const fmt=s=>{s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+document.getElementById('ctot').textContent=fmt(TOT*60);
+setInterval(()=>{if(t0)document.getElementById('cel').textContent=fmt((Date.now()-t0)/1000)},500);
+document.getElementById('clock').onclick=()=>{t0=null;document.getElementById('cel').textContent='00:00'};
+// contadores
+const fmtN=(e,v)=>(e.dataset.pre||'')+v.toLocaleString('pt-BR',{minimumFractionDigits:+e.dataset.dec||0,maximumFractionDigits:+e.dataset.dec||0})+(e.dataset.suf||'');
+const cntReset=s=>s.querySelectorAll('.cnt').forEach(e=>{e._cu=false;e.textContent=fmtN(e,0)});
+const cntRun=(e,fast)=>{if(e._cu)return;e._cu=true;const to=parseFloat(e.dataset.to);if(fast||!to){e.textContent=fmtN(e,to);return}const a=performance.now(),D=1500;const step=t=>{const p=Math.min(1,(t-a)/D);e.textContent=fmtN(e,to*(1-Math.pow(1-p,3)));if(p<1&&e._cu)requestAnimationFrame(step)};requestAnimationFrame(step)};
+// notas e índice
+const notes=document.getElementById('notes'),idx=document.getElementById('idx');
+const buildIdx=()=>{let h='';bkeys.forEach(b=>{h+=`<h4>${BN[b]||b}</h4><div class="g">`;S.forEach((s,k)=>{if(s.dataset.b===b)h+=`<button data-k="${k}" class="${k===i?'cur':''}"><span>${k+1} · ${MIN[k]} min</span>${s.dataset.title}</button>`});h+='</div>'});idx.innerHTML=h;idx.querySelectorAll('button').forEach(x=>x.onclick=()=>{go(+x.dataset.k,false);document.body.classList.remove('ix')})};
+const setFill=()=>{const before=MIN.slice(0,i).reduce((a,b)=>a+b,0);const frac=ST[i]?st/ST[i]:1;document.getElementById('fill').style.width=pct(before+MIN[i]*frac)};
+function applyStep(s,k,fast){
+ s.querySelectorAll('[data-f]').forEach(e=>{if(+e.dataset.f<=k&&!e.classList.contains('in')){e.classList.add('in');if(e.classList.contains('cnt'))cntRun(e,fast);e.querySelectorAll('.cnt').forEach(c=>cntRun(c,fast))}});
+ s.querySelectorAll('[data-m]').forEach(e=>e.classList.toggle('moved',+e.dataset.m<=k));
+ st=k;setFill();
+}
+// instant=true: mostra tudo já pronto (ao voltar); false: toca as animações sozinhas, sem cliques
+function go(k,instant){
+ i=Math.max(0,Math.min(N-1,k));timers.forEach(clearTimeout);timers=[];st=0;
+ S.forEach((s,j)=>{s.classList.toggle('on',j===i);if(j!==i){s.classList.remove('fast')}});
+ const s=S[i];
+ s.querySelectorAll('[data-f]').forEach(e=>e.classList.remove('in'));
+ s.querySelectorAll('[data-m]').forEach(e=>e.classList.remove('moved'));
+ cntReset(s);
+ s.classList.toggle('fast',!!instant);
+ if(instant){applyStep(s,ST[i],true)}
+ else{const gap=+s.dataset.gap||GAP;KEYS[i].forEach((kk,n)=>timers.push(setTimeout(()=>applyStep(s,kk,false),BASE+n*gap)))}
+ const sc=S[i];
+ Object.entries(bls).forEach(([b,d])=>d.classList.toggle('cur',b===sc.dataset.b));
+ document.getElementById('hblock').textContent=BN[sc.dataset.b]||'';
+ document.getElementById('hnum').textContent=(i+1)+' / '+N;
+ notes.innerHTML=`<h3>${i+1}. ${sc.dataset.title}</h3><h4>O que dizer</h4><p>${sc.dataset.notes}</p><h4>Conteúdo e fontes</h4>${sc.dataset.content}`;
+ if(document.body.classList.contains('ix'))buildIdx();
+ setFill();history.replaceState(null,'','#'+(i+1)+(params.has('so-essenciais')?'':''));
+}
+function next(){if(!t0)t0=Date.now();if(i<N-1)go(i+1,false)}
+function prev(){if(i>0)go(i-1,true)}
+const solo=on=>document.body.classList.toggle('solo',on);
+document.addEventListener('keydown',e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
+ if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(k)){e.preventDefault();next()}
+ else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
+ else if(k==='Home')go(0,false);else if(k==='End')go(N-1,false);
+ else if(k==='r'||k==='R')go(i,false);
+ else if(k==='n'||k==='N')document.body.classList.toggle('nt');
+ else if(k==='g'||k==='G'){document.body.classList.toggle('ix');buildIdx()}
+ else if(k==='f'||k==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()}
+ else if(k==='h'||k==='H')solo(!document.body.classList.contains('solo'));
+ else if(k==='Escape'){solo(false);document.body.classList.remove('ix')}
+});
+document.getElementById('bn').onclick=next;document.getElementById('brep').onclick=()=>go(i,false);document.getElementById('bp').onclick=prev;
+document.getElementById('bnotes').onclick=()=>document.body.classList.toggle('nt');
+document.getElementById('bidx').onclick=()=>{document.body.classList.toggle('ix');buildIdx()};
+document.getElementById('bsolo').onclick=()=>solo(true);document.getElementById('exit').onclick=()=>solo(false);
+document.getElementById('bfs').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};
+document.addEventListener('fullscreenchange',()=>setTimeout(fit,60));
+let tx=null;vp.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+vp.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)(dx<0?next:prev)();tx=null});
+window.addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1),10);if(n>=1&&n<=N&&n-1!==i)go(n-1,false)});
+const n0=parseInt(location.hash.slice(1),10);
+fit();go(n0>=1&&n0<=N?n0-1:0,false);
+})();
+</script>
+</body>
+</html>

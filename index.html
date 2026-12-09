@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estratégia de inovação ES</title>
+<meta name="claude:search" content="Site de proposta de política estadual de ciência, tecnologia e inovação orientada por missões, com dois eixos (inovação no governo e no ecossistema). Tem páginas de início, por que funciona (teoria de mudança), evidências, plano de gestão de curto e médio prazo, organograma interativo com a equipe por fase, financiamento (Funcitec, Funcitec/MCI, bolsas de projetos de governo pela Fapes, e cláusulas de propriedade intelectual dos primeiros CPSI), exemplos de missões, riscos, indicadores e referências. Visual de relatório de governo, limpo, com navegação por abas e seletor de fases.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: proposta de política pública para gestores, lida em várias sessões
+   IDEA um pequeno site institucional de governo, com abas por assunto e um organograma que se monta por fase
+   PICTURE o organograma interativo: cada pessoa é um cartão que acende na fase em que entra
+   COLOUR branco, tinta #101418, ardósia para estrutura, amarelo só para "entra agora"
+   TYPE Manrope 800 para títulos + Manrope para texto
+   LAYOUT barra de abas no topo; cada página abre com título-conclusão e a peça principal; no celular tudo empilha */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#4b5865,#a9b4bf);--line:light-dark(#d9dee3,#2c3640);--panel:light-dark(#f3f5f7,#182029);--slate:light-dark(#3d5468,#8fa9c0);--slate2:light-dark(#dfe7ee,#243342);--key:#ffd84a;--keyink:#101418;--onslate:light-dark(#ffffff,#101418)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(26px,3.6vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}.alt{background:var(--panel)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.2vw,46px);max-width:22ch;margin-bottom:14px}h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:12px}h3{font-size:17.5px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:72ch}a{color:var(--slate)}sup a{text-decoration:none;font-weight:700;font-size:12px}
+.lead{font-size:18px;max-width:66ch}.note{font-size:13.5px;color:var(--mute)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}th{font-weight:700;background:var(--panel)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700;flex:none;max-width:42%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{font-weight:800;font-size:15px;white-space:nowrap}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+.tabs a{flex:none;text-decoration:none;color:var(--mute);font-weight:700;font-size:14.5px;padding:10px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center}
+.tabs a:hover{color:var(--ink);background:var(--panel)}
+.tabs a[aria-current=page]{color:var(--ink);background:var(--slate2)}
+.view{display:none}.view.on{display:block}
+.next{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;border-top:1px solid var(--line);padding-top:16px}
+.next a{font-weight:700;text-decoration:none}
+</style>
+<header class="top"><div class="in">
+<span class="brand">Inovação ES · proposta</span>
+<nav class="tabs" aria-label="Páginas">
+<a href="#inicio">Início</a><a href="#problema">Problema</a><a href="#proposta">Proposta e conceitos</a><a href="#porque">Por que funciona</a><a href="#organograma">Organograma</a><a href="#missoes">Missões</a><a href="#plano">Plano</a><a href="#financiamento">Financiamento</a><a href="#evidencias">Evidências</a><a href="#riscos">Riscos</a><a href="#referencias">Referências</a>
+</nav></div></header>
+
+<style>
+.psr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 8px}
+.psr-c{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.psr-c:hover{border-color:var(--slate)}.psr-c b{font-size:18px;line-height:1.25}.psr-c span{font-size:14.5px;color:var(--mute)}
+.psr-k{font-size:13px!important;font-weight:800;color:var(--slate)!important}
+.psr-l{margin-top:auto;font-weight:700;color:var(--slate)!important}
+.psr-c.hot2{border:2px solid var(--key)}
+@media(max-width:760px){.psr{grid-template-columns:minmax(0,1fr)}}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:12px;margin:22px 0 28px}
+.k{border-top:2px solid var(--ink);padding-top:10px}.k b{display:block;font-size:clamp(26px,3.2vw,36px);font-weight:800;line-height:1.1;white-space:nowrap}.k span{color:var(--mute);font-size:14.5px}
+.k.hot b{background:var(--key);color:var(--keyink);display:inline-block;padding:0 10px;border-radius:4px}
+.arch{display:grid;gap:10px;max-width:1040px}
+.arch .gov{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.ab{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg)}
+.ab b{display:block;font-size:16px}.ab span{font-size:14.5px;color:var(--mute)}
+.ab.dash{border-style:dashed}
+.ab.mis{background:var(--slate);border-color:var(--slate);color:var(--onslate);text-align:center}.ab.mis span{color:inherit;opacity:.85}
+.axes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,11em) minmax(0,1fr);gap:10px;align-items:stretch}
+.ab ul{margin:6px 0 0;padding-left:18px;font-size:14.5px}
+.link{border:2px solid var(--key);border-radius:10px;padding:12px;display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:14px}
+.link b{font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.card{display:block;border:1px solid var(--line);border-radius:10px;padding:16px;text-decoration:none;color:var(--ink);min-height:44px}
+.card:hover{border-color:var(--slate)}.card b{display:block;font-size:16.5px}.card span{font-size:14.5px;color:var(--mute)}
+@media(max-width:760px){.axes,.arch .gov{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section class="view" id="v-inicio" data-view="inicio">
+<div class="band"><div class="wrap">
+<h1>Uma Secti que coordena a inovação dentro e fora do governo, por missões</h1>
+<p class="lead" style="margin-top:-6px">Segue o modelo de política de inovação orientada por missões da OCDE (<i lang="en">mission-oriented innovation policy</i>), já aplicado, por exemplo, na Suécia.<sup><a id="c-22-3" href="#ref-22">22</a>, <a id="c-37-2" href="#ref-37">37</a></sup></p>
+<div class="psr">
+<a class="psr-c" href="#problema"><span class="psr-k">Problema</span><b>Inovação dividida em três órgãos, sem agenda comum</b><span>CT&amp;I, transformação digital e inovação na gestão planejam separadas, e a economia depende de atividades que dão sinais de esgotamento.</span><span class="psr-l">Entender o problema →</span></a>
+<a class="psr-c" href="#proposta"><span class="psr-k">Solução</span><b>Uma subsecretaria na Secti que coordena tudo por missões, no modelo da OCDE</b><span>Inovação dentro do governo e no ecossistema, ligadas por compras públicas e escolhidas com base em evidência. Traz o LAB.ges; a STD fica como parceira.</span><span class="psr-l">Ver a proposta →</span></a>
+<a class="psr-c hot2" href="#porque"><span class="psr-k">Entrega esperada</span><b>Decisões no curto prazo, pilotos em 18 meses</b><span>Mapa de oportunidades e missões aprovadas no curto prazo; primeiros pilotos e decisão sobre a missão de IA em 18 meses; economia mais complexa e serviços digitais melhores até 2035.</span><span class="psr-l">Por que funciona →</span></a>
+</div>
+<p class="note">Termos técnicos sublinhados abrem uma explicação curta. A aba Proposta e conceitos reúne todos.</p>
+<div class="keys">
+<div class="k hot"><b>Curto prazo</b><span>mapa de oportunidades e primeiras missões aprovadas</span></div>
+<div class="k"><b>2 eixos</b><span>para dentro do governo e para fora, no ecossistema</span></div>
+<div class="k"><b>1 piloto</b><span>missão de IA, com avaliação em 18 meses</span></div>
+<div class="k"><b>6 missões</b><span>possíveis, entre piloto, candidatas e hipóteses</span></div>
+</div>
+<h2>Como a arquitetura funciona</h2>
+<div class="arch" role="group" aria-label="Arquitetura do modelo">
+<div class="gov">
+<div class="ab dash"><b>Comitê de Missões</b><span>Presidido pelo dirigente da Secti, com a Fapes. Decide prioridades, orçamento e passagem de fase. Reporta-se ao Concitec.</span></div>
+<div class="ab dash"><b>Avaliação em dois passos</b><span>Começa na assessoria do Subsecretário, separada de quem executa. Depois passa a ser externa e independente, como recomenda a OCDE.</span></div>
+</div>
+<div class="ab mis"><b>Missões</b><span>Objetivos com metas e prazo que atravessam os dois eixos. Começa com IA.</span></div>
+<div class="axes">
+<div class="ab"><b>Eixo interno: para dentro do governo</b><span>Inovação na gestão e compras públicas de inovação. Traz o LAB.ges; a STD segue como parceira, numa subsecretaria de TIC e gestão ou no órgão atual.</span><ul><li>Encomenda tecnológica e CPSI</li><li>Living labs e sandbox regulatório</li><li>Formação de servidores</li></ul></div>
+<div class="link"><b>Compras públicas de inovação</b>A demanda do governo vira oferta para o ecossistema</div>
+<div class="ab"><b>Eixo externo: para fora, no ecossistema</b><span>Desenvolvimento tecnológico, organizado pela maturidade da solução (TRL 1 a 9). A Fapes executa o fomento.</span><ul><li>Empreendedorismo e desenvolvimento</li><li>Ecossistema e mobilização</li><li>Internacionalização</li></ul></div>
+</div>
+<div class="ab"><b>Plataforma de dados e IA, com inteligência estratégica</b><span>Atende aos dois eixos e produz o mapa de oportunidades que indica onde o ES tem base para apostar.</span></div>
+</div>
+</div></div>
+<div class="band alt"><div class="wrap">
+<h2>Por onde começar a leitura</h2>
+<div class="cards">
+<a class="card" href="#problema"><b>O problema</b><span>O que trava a inovação hoje, dentro e fora do governo.</span></a>
+<a class="card" href="#proposta"><b>Proposta e conceitos</b><span>O que é uma missão, TRL, CPSI e os demais termos.</span></a>
+<a class="card" href="#porque"><b>Por que funciona</b><span>Como a estrutura leva a resultados, com evidências e respostas às objeções.</span></a>
+<a class="card" href="#organograma"><b>Organograma e equipe</b><span>Como as áreas trabalham juntas e quem entra em cada fase.</span></a>
+<a class="card" href="#missoes"><b>Missões</b><span>Seis missões possíveis, com o que o estado já tem em cada área.</span></a>
+<a class="card" href="#plano"><b>Plano</b><span>O que fazer no curto e no médio prazo.</span></a>
+<a class="card" href="#financiamento"><b>Financiamento</b><span>Caminhos que já existem e pontos a considerar, incluindo projetos com bolsas.</span></a>
+<a class="card" href="#evidencias"><b>Evidências</b><span>Por que diversificar a partir do que o estado já sabe fazer.</span></a>
+</div>
+</div></div>
+</section>
+
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr));gap:12px}
+.pc{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg);font-size:15px}
+.pc b{display:block;font-size:16px;margin-bottom:4px}
+.kpi2{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px;margin:18px 0 6px}
+.kpi2 div{border-top:2px solid var(--ink);padding-top:8px}.kpi2 b{display:block;font-size:34px;font-weight:800;line-height:1.1}.kpi2 span{color:var(--mute);font-size:14.5px}
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.mods div{border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14.5px}.mods b{display:block;font-size:16px}
+.mods .us{border:2px solid var(--slate)}
+.glo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20em),1fr));gap:10px}
+.glo article{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg);font-size:15px}
+.glo h3{font-size:16px;margin-bottom:4px}
+.glo .ex{color:var(--mute);font-size:14px;margin-top:6px}
+.gsec{margin:26px 0 10px}
+@media(max-width:760px){.mods{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-problema" data-view="problema">
+<div class="band"><div class="wrap">
+<h1>Três órgãos, nenhuma agenda comum, e uma economia que precisa diversificar</h1>
+<p class="lead">O problema tem dois lados. Por dentro do governo, a inovação está dividida entre órgãos que não planejam juntos. Por fora, a economia capixaba depende de atividades de base que dão sinais de esgotamento.</p>
+<div class="kpi2">
+<div><b>3 órgãos</b><span>Secti, SEGER e STD, cada um com metas, orçamento e equipe próprios</span></div>
+<div><b>11º</b><span>no pilar de inovação do ranking de competitividade do CLP, 2025</span></div>
+<div><b>12º</b><span>em serviços públicos digitais na ABEP-TIC, 2025</span></div>
+</div>
+<p class="note">Fonte dos números: documento de proposta do modelo integrado para a Secti.<sup><a id="c-35-1" href="#ref-35">35</a></sup></p>
+</div></div>
+<div class="band alt"><div class="wrap">
+<h2>Por dentro do governo: cinco problemas de coordenação</h2>
+<div class="pgrid">
+<div class="pc"><b>Sem planejamento comum</b>Secti, SEGER e STD não têm instância que consolide suas agendas.</div>
+<div class="pc"><b>Sobreposição de competências</b>Os três atuam em compras de inovação, gestão de dados e serviços digitais.</div>
+<div class="pc"><b>Integração por contatos pessoais</b>Não há fluxo formal de decisão entre os órgãos.</div>
+<div class="pc"><b>Responsabilidade difusa</b>O PCTI-ES atribui à Secti só a coordenação geral; SEGER e STD não respondem operacionalmente pelas metas de transformação digital.</div>
+<div class="pc"><b>Base legal defasada</b>A Lei Complementar 642/2012, base estadual de inovação, está prevista para revisão.</div>
+</div>
+<div class="scroll" style="margin-top:18px"><table class="stack">
+<thead><tr><th>Órgão hoje</th><th>O que faz</th><th>Onde esbarra nos outros</th></tr></thead>
+<tbody>
+<tr><td>Secti (Superintendência de Inovação Tecnológica)</td><td>Startups, ecossistema, internacionalização e atração de investimento</td><td>Inserção da inovação no governo</td></tr>
+<tr><td>Secti e Fapes</td><td>Editais, bolsas e programas de pesquisa</td><td>Compra de inovação</td></tr>
+<tr><td>SEGER (Subsecretaria de Inovação na Gestão, com o LAB.ges)</td><td>Projetos de inovação nos órgãos</td><td>Serviços digitais e desenvolvimento de soluções</td></tr>
+<tr><td>STD (Subsecretaria de Transformação Digital)</td><td>Desenvolvimento tecnológico e inovação do governo</td><td>Dados e serviços digitais</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:10px">A literatura sobre governos subnacionais registra o mesmo padrão: fragmentação entre departamentos atrapalha a digitalização de serviços.<sup><a id="c-36-1" href="#ref-36">36</a></sup> É evidência preliminar, de outros contextos.</p>
+</div></div>
+<div class="band"><div class="wrap">
+<h2>Por fora: a economia precisa de novas fontes de crescimento</h2>
+<div class="pgrid">
+<div class="pc"><b>Modelo baseado em commodities</b>Mineração, siderurgia, petróleo e gás, celulose e portos sustentaram o crescimento, mas o modelo dá sinais de esgotamento.<sup><a id="c-20-1" href="#ref-20">20</a>, <a id="c-23-1" href="#ref-23">23</a></sup></div>
+<div class="pc"><b>Pouca inovação visível</b>Em economias emergentes, patentes são raras e concentradas, e medem mal o conhecimento das regiões.<sup><a id="c-5-1" href="#ref-5">5</a>, <a id="c-6-1" href="#ref-6">6</a></sup></div>
+<div class="pc"><b>Conhecimento de fora só rende com base local</b>Regiões ganham com conhecimento externo quando têm conhecimento complementar para combinar com ele.<sup><a id="c-1-1" href="#ref-1">1</a>, <a id="c-3-1" href="#ref-3">3</a></sup></div>
+<div class="pc"><b>Ganhos concentrados</b>Inovação tende a aumentar a desigualdade salarial, inclusive em regiões brasileiras.<sup><a id="c-10-1" href="#ref-10">10</a></sup></div>
+</div>
+<h2 style="margin-top:30px">O que acontece se nada mudar</h2>
+<ul class="finds">
+<li><b>As soluções param no protótipo.</b> Sem compradores públicos, a cadeia de inovação tende a estagnar antes de chegar à operação.<sup><a id="c-35-2" href="#ref-35">35</a></sup></li>
+<li><b>Os esforços continuam pulverizados.</b> Três órgãos investem em dados, compras e serviços digitais sem uma carteira comum.</li>
+<li><b>A política não aprende.</b> Sem linha de base nem avaliação, não há como saber o que funciona e o que deve ser encerrado.</li>
+</ul>
+<div class="next"><a href="#inicio">← Início</a><a href="#proposta">A proposta →</a></div>
+</div></div>
+</section>
+
+<section class="view" id="v-proposta" data-view="proposta">
+<div class="band"><div class="wrap">
+<h1>A proposta em conceitos: o que é, como opera e o que cada termo significa</h1>
+<p class="lead">Em uma frase: a Secti passa a orquestrar a inovação do estado por missões, dentro do governo e no ecossistema, usando o poder de compra do Estado como ponte entre os dois e decidindo com base em evidência.</p>
+<h2>Que tipo de política é esta</h2>
+<p>A OCDE descreve três modalidades de política orientada por missões (em inglês, <i lang="en">mission-oriented innovation policy</i>, ou MOIP). Esta proposta é a terceira: a Secti não executa tudo, mas coordena um conjunto de atores em torno de cada missão.<sup><a id="c-37-1" href="#ref-37">37</a></sup></p>
+<div class="mods">
+<div><b>Quadro estratégico amplo</b>Conduzido pelo centro de governo, define grandes prioridades nacionais ou estaduais.</div>
+<div><b>Programa de desafio</b>Conduzido por uma agência setorial, com um problema e um orçamento próprios.</div>
+<div class="us"><b>Programa ecossistêmico (esta proposta)</b>Um orquestrador coordena órgãos, empresas, universidades e sociedade em torno de missões. Referência: o Impact Innovation Programme, da Suécia.</div>
+</div>
+<p class="note" style="margin-top:10px">Do caso sueco vêm quatro lições: mapear o sistema antes de abrir chamadas; metas específicas e com prazo; revisar a teoria de mudança periodicamente; separar quem executa de quem avalia.</p>
+<div id="glo"></div>
+<div class="next"><a href="#problema">← O problema</a><a href="#porque">Por que funciona →</a></div>
+</div></div>
+</section>
+
+
+<style>
+.toc5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0 8px}
+.toc5 .c{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg);position:relative}
+.toc5 .c h3{font-size:15.5px;margin-bottom:6px}.toc5 .c ul{margin:0;padding-left:16px;font-size:14px}
+.toc5 .c.last{border:2px solid var(--slate)}
+.toc5 .c:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:12px;font-weight:800;color:var(--mute);background:var(--bg);padding:0 1px}
+.mech{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mk{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--bg)}
+.mk h3{font-size:17.5px}.mk dl{margin:8px 0 0;display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 12px;font-size:14.5px}.mk dt{font-weight:700;color:var(--mute)}.mk dd{margin:0}
+.ifs{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px}
+.ifs div{border-left:3px solid var(--key);padding:4px 0 4px 12px;font-size:14.5px}.ifs b{display:block;font-size:15.5px}
+.early{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.early div{border:1px solid var(--line);border-radius:10px;padding:14px 16px}.early b{display:block;font-size:20px;font-weight:800}
+.early ul{margin:6px 0 0;padding-left:18px;font-size:14.5px}
+.qa details{border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin-bottom:8px;border-top:1px solid var(--line)}
+.qa summary{font-weight:700;font-size:15.5px;min-height:36px;display:flex;align-items:center}
+.qa p{margin:8px 0 4px;font-size:15px}
+@media(max-width:900px){.toc5{grid-template-columns:minmax(0,1fr)}.toc5 .c:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-15px}.mech,.early{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-porque" data-view="porque">
+<div class="band"><div class="wrap">
+<h1>A estrutura entrega resultado porque muda quatro coisas que hoje travam a inovação no estado</h1>
+<p class="lead">Hoje, CT&amp;I, transformação digital e inovação na gestão estão em três órgãos com metas, orçamentos e equipes próprios, e a integração depende de contatos pessoais. O estado aparece em 11º no pilar de inovação do ranking do CLP e em 12º no de serviços públicos digitais da ABEP-TIC, ambos de 2025.<sup><a id="c-35-3" href="#ref-35">35</a></sup> A proposta não acrescenta programas: muda coordenação, direção, demanda e aprendizagem.</p>
+<h2>Da estrutura ao impacto</h2>
+<div class="toc5" role="group" aria-label="Teoria de mudança">
+<div class="c"><h3>Estrutura</h3><ul><li>Uma subsecretaria</li><li>Um Comitê de Missões</li><li>Uma carteira</li><li>Avaliação separada</li></ul></div>
+<div class="c"><h3>Capacidades</h3><ul><li>Entender com dados</li><li>Decidir com critérios</li><li>Conectar o ecossistema</li><li>Comprar inovação</li><li>Aprender com avaliação</li></ul></div>
+<div class="c"><h3>Instrumentos</h3><ul><li>Missões com metas</li><li>Fomento por TRL</li><li>CPSI e encomenda</li><li>Living labs e sandbox</li><li>Formação de servidores</li></ul></div>
+<div class="c"><h3>Resultados em 12 a 24 meses</h3><ul><li>Pilotos contratados</li><li>Soluções que avançam de TRL</li><li>Serviços públicos melhores</li><li>Menos sobreposição</li></ul></div>
+<div class="c last"><h3>Impactos até 2035</h3><ul><li>Economia mais complexa</li><li>Renda nas ocupações das missões</li><li>Melhora nos rankings de inovação e serviços digitais</li></ul></div>
+</div>
+<p class="note">Cada passo depende do anterior. Sem estrutura única, as capacidades ficam dispersas; sem capacidades, os instrumentos não chegam aos resultados.</p>
+</div></div>
+
+<div class="band alt"><div class="wrap">
+<h2>Os quatro mecanismos e o que a evidência diz</h2>
+<div class="mech">
+<article class="mk"><h3>1. Coordenação</h3><dl><dt>Hoje</dt><dd>Três órgãos com agendas próprias e sobreposição em compras, dados e serviços digitais</dd><dt>Muda</dt><dd>Um comitê decide prioridades e orçamento; uma carteira reúne as missões</dd><dt>Evidência</dt><dd>A OCDE aponta os silos como o principal obstáculo à governança de missões.<sup><a id="c-17-1" href="#ref-17">17</a></sup> Uma revisão de mais de mil estudos conclui que políticas seletivas funcionam quando são iterativas e adaptadas ao contexto, e que o resultado depende da capacidade de governança.<sup><a id="c-33-1" href="#ref-33">33</a></sup></dd></dl></article>
+<article class="mk"><h3>2. Direção baseada em evidência</h3><dl><dt>Hoje</dt><dd>Editais e programas dispersos, sem critério comum de prioridade</dd><dt>Muda</dt><dd>Missões escolhidas pelo mapa de oportunidades e validadas com os atores</dd><dt>Evidência</dt><dd>Regiões se diversificam em atividades próximas às que já têm, inclusive no Brasil,<sup><a id="c-2-1" href="#ref-2">2</a>, <a id="c-5-2" href="#ref-5">5</a></sup> e isso pesa mais onde a capacidade de inovar é menor.<sup><a id="c-4-1" href="#ref-4">4</a></sup> Rodrik descreve a boa política industrial como uma colaboração estratégica para descobrir, com o setor privado, onde estão os obstáculos.<sup><a id="c-26-1" href="#ref-26">26</a></sup></dd></dl></article>
+<article class="mk"><h3>3. Demanda pública</h3><dl><dt>Hoje</dt><dd>Apoio quase só pelo lado da oferta (bolsas e editais)</dd><dt>Muda</dt><dd>O governo compra soluções novas para os próprios problemas</dd><dt>Evidência</dt><dd>Fornecedores da agência espacial italiana aumentaram cerca de 10% os pedidos de patente em relação a um grupo de comparação.<sup><a id="c-28-1" href="#ref-28">28</a></sup> No Peru, compras públicas só tiveram efeito sobre inovação quando exigiam soluções novas.<sup><a id="c-29-1" href="#ref-29">29</a></sup> O efeito é maior quando compras e fomento atuam juntos,<sup><a id="c-30-1" href="#ref-30">30</a>, <a id="c-31-1" href="#ref-31">31</a></sup> e a compra também funciona como selo para empresas pequenas e jovens conseguirem financiamento.<sup><a id="c-32-1" href="#ref-32">32</a></sup></dd></dl></article>
+<article class="mk"><h3>4. Aprendizagem e disciplina</h3><dl><dt>Hoje</dt><dd>Programas sem metas claras nem regra de saída</dd><dt>Muda</dt><dd>Metas, avaliação e decisão de escalar, ajustar ou encerrar</dd><dt>Evidência</dt><dd>A nova geração de estudos causais oferece uma visão mais positiva da política industrial, ligada à qualidade da governança.<sup><a id="c-27-1" href="#ref-27">27</a></sup> A capacidade do Estado de colaborar com o setor privado e de cobrar desempenho é um dos três domínios que definem o sucesso.<sup><a id="c-34-1" href="#ref-34">34</a></sup></dd></dl></article>
+</div>
+<p class="note" style="margin-top:12px">Limite: a evidência sobre compras públicas vem sobretudo de outros países. O caso do Peru é o mais próximo da realidade brasileira, e os efeitos dependem do desenho e do contexto.</p>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2>O que precisa ser verdade para dar certo</h2>
+<div class="ifs">
+<div><b>Mandato formal</b>Decreto de estrutura e Comitê instituído. Sem isso, a integração volta a depender de contatos pessoais.</div>
+<div><b>Orçamento ligado às missões</b>Missões no PPA e no orçamento, liberado por marco de execução.</div>
+<div><b>Perfis-chave contratados</b>Compras públicas de inovação, dados e avaliação são os gargalos mais prováveis.</div>
+<div><b>Órgãos compradores dispostos</b>Sem comprador público, as soluções param no protótipo.</div>
+<div><b>Continuidade</b>Metas registradas em instrumentos formais e prestação de contas pública.</div>
+</div>
+<h2 style="margin-top:30px">Como saber cedo se está funcionando</h2>
+<div class="early">
+<div><b>6 meses</b><ul><li>Comitê decidindo com regularidade</li><li>Carteira herdada revisada</li><li>Lista curta aprovada</li></ul></div>
+<div><b>12 meses</b><ul><li>Compras públicas de inovação em execução, a partir dos CPSI previstos para este ano</li><li>Primeira turma de servidores formada</li><li>Chamada de IA aplicada publicada</li></ul></div>
+<div><b>18 meses</b><ul><li>Decisão sobre o piloto de IA</li><li>Pilotos em TRL 4 a 6</li><li>Avaliação externa contratada</li></ul></div>
+</div>
+</div></div>
+
+<div class="band alt"><div class="wrap qa">
+<h2>Objeções comuns e respostas</h2>
+<details><summary>Mais estrutura não é mais burocracia?</summary><p>A estrutura começa enxuta, aproveitando equipes que já existem, e substitui arranjos dispersos por uma carteira única. Só cresce quando a carteira de missões cresce.</p></details>
+<details><summary>Por que não apenas aumentar o fomento?</summary><p>Fomento atua pelo lado da oferta. Sem compradores públicos e sem direção, as soluções tendem a parar no protótipo. A evidência indica efeito maior quando compras e fomento atuam juntos.<sup><a id="c-30-2" href="#ref-30">30</a></sup></p></details>
+<details><summary>Missões não viram só slogan?</summary><p>Cada missão tem critérios de entrada, metas medidas a partir de uma linha de base, prazo e regra de encerramento. O piloto de IA tem decisão marcada para o mês 18.</p></details>
+<details><summary>Isso não é o governo escolhendo vencedores?</summary><p>A escolha parte de dados sobre a base do estado e passa por oficinas abertas. O governo escolhe problemas e áreas, não empresas, e corta o que não funciona.<sup><a id="c-26-2" href="#ref-26">26</a></sup></p></details>
+<details><summary>E se a próxima gestão mudar tudo?</summary><p>Decreto, metas no orçamento, Comitê formal e prestação de contas pública tornam o desmonte mais custoso e visível. Nenhum desenho elimina esse risco.</p></details>
+<div class="next"><a href="#proposta">← Proposta e conceitos</a><a href="#organograma">Organograma e equipe →</a></div>
+</div></div>
+</section>
+
+
+<style>
+.oc{display:grid;gap:0;max-width:1100px;margin:18px 0 8px}
+.ocb{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg);font-size:14.5px}
+.ocb b{display:block;font-size:15.5px}.ocb span{color:var(--mute)}
+.oc .sec{justify-self:center;text-align:center;min-width:16em}
+.vl{width:2px;height:18px;background:var(--slate);justify-self:center}
+.subs{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;align-items:start}
+.ocb.ours{border:2px solid var(--slate)}.ocb.ours b{font-size:17px}
+.ocb.std{border-style:dashed}
+.ocb .tag{margin-top:6px}
+.ass{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;margin-top:10px}
+.ass .ocb{border-style:dashed}
+.ass .hint{font-size:13.5px;color:var(--mute)}
+.gers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.gers .ocb{background:var(--panel)}
+.gers .ocb .who{display:block;margin-top:8px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.gcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gc{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--bg)}
+.gc h3{font-size:17.5px}.gc .why{color:var(--mute);font-size:14.5px;margin-bottom:8px}
+.gc dl{margin:0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 12px;font-size:14.5px}
+.gc dt{font-weight:700;color:var(--mute)}.gc dd{margin:0}
+.lvls{display:grid;gap:10px;max-width:1040px}
+.lv{display:grid;grid-template-columns:8em minmax(0,1fr);gap:12px;align-items:stretch}
+.lv>.h{font-weight:800;font-size:18px;display:flex;align-items:center}
+.lv .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px}
+.lv.d .ocb{border-color:var(--slate);border-width:2px}
+.phase{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{font:inherit;font-weight:700;font-size:14.5px;border:0;background:none;color:var(--mute);padding:9px 14px;border-radius:8px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--slate);color:var(--onslate)}
+.seg button:focus-visible,.tabs a:focus-visible,.card:focus-visible{outline:3px solid var(--key);outline-offset:2px}
+.total{font-weight:800;font-size:18px;margin-left:6px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13.5px;color:var(--mute);margin-bottom:16px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.l1{background:var(--key)}.l2{background:var(--slate)}.l3{border:2px dashed var(--slate)}
+.unit{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg)}
+.unit header{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:8px}
+.unit h3{margin:0;font-size:16.5px}.unit .cnt{font-weight:800;white-space:nowrap;font-size:15px}
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.role{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:2px 10px;align-items:start;padding:8px 9px;border-radius:8px;margin-bottom:5px;font-size:14.5px;border:1px solid transparent;transition:opacity .25s}
+.role .dot{width:12px;height:12px;border-radius:3px;margin-top:5px}
+.role .nm{font-weight:700}.role .pf{grid-column:2/4;font-size:13.5px;color:var(--mute)}
+.role .ph{font-size:12px;font-weight:700;color:var(--mute);white-space:nowrap}
+.role.p1 .dot{background:var(--key)}.role.p2 .dot{background:var(--slate)}.role.p3 .dot{border:2px dashed var(--slate)}
+.role.off{opacity:.4}.role.off .dot{background:none;border:2px dashed var(--line)}
+.role.new{border-color:var(--line);background:var(--panel)}
+.flow2{display:grid;gap:6px;max-width:1060px;margin:18px 0 6px}
+.fs{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg);display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) minmax(0,13em);gap:6px 18px;align-items:start;font-size:15px}
+.fs .n{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 6px;border-radius:999px;background:var(--slate);color:var(--onslate);font-weight:800;font-size:13.5px;margin-right:8px}
+.fs .v{font-weight:800;font-size:17px}
+.fs .out{font-size:14.5px;font-weight:700}.fs .out span{display:block;font-size:12.5px;font-weight:700;color:var(--mute)}
+.fs.join{border:2px solid var(--key)}
+.fork{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fork .fs{grid-template-columns:minmax(0,1fr)}
+.arr{text-align:center;color:var(--mute);font-size:18px;line-height:1.1;font-weight:700}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}.jump a{font-size:14px;font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 12px;min-height:36px}
+@media(max-width:760px){.subs,.ass,.gcards,.grid4,.grid2,.fork{grid-template-columns:minmax(0,1fr)}.fs{grid-template-columns:minmax(0,1fr)}.lv{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.gers{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-organograma" data-view="organograma">
+<div class="band"><div class="wrap">
+<h1>Uma subsecretaria com assessoria e quatro gerências; a STD fica ao lado, como parceira</h1>
+<p class="lead">A Secti ganha uma subsecretaria dedicada a missões e inovação. Dela, só vem de fora o LAB.ges. A transformação digital (STD) fica numa subsecretaria de TIC e gestão, ou no órgão onde está hoje, e trabalha com a nova estrutura por acordo.</p>
+<nav class="jump" aria-label="Nesta página"><a href="#oc-org">Organograma</a><a href="#oc-ger">O que cada gerência faz</a><a href="#oc-gov">Quem decide</a><a href="#oc-eq">Cargos e perfis por fase</a><a href="#oc-flu">Como uma missão anda</a></nav>
+<div class="oc" id="oc-org" role="group" aria-label="Organograma">
+<div class="ocb sec"><b>Secretário da Secti</b><span>Preside o Comitê de Missões</span></div>
+<div class="vl" aria-hidden="true"></div>
+<div class="subs">
+<div class="ocb ours"><b>Subsecretaria de Missões e Inovação</b><span>Esta proposta. Coordena os dois eixos: inovação para dentro do governo e para fora, no ecossistema.</span>
+<div class="ass"><div class="ocb"><b>Assessoria do Subsecretário</b><span>Planejamento, avaliação, jurídico e articulação</span></div><div class="hint">Apoia o Subsecretário diretamente e não comanda as gerências.</div></div>
+<div class="gers">
+<div class="ocb"><b>Gerência de Missões</b><span>Transforma prioridades em missões e acompanha a carteira</span><span class="who">Atravessa os dois eixos</span></div>
+<div class="ocb"><b>Gerência de Inteligência e Dados</b><span>Mostra onde o ES tem base e mede os resultados</span><span class="who">Serve aos dois eixos</span></div>
+<div class="ocb"><b>Gerência de Inovação no Governo</b><span>LAB.ges, compras públicas de inovação e testes nos órgãos</span><span class="who">Eixo interno</span></div>
+<div class="ocb"><b>Gerência de Ecossistema e Desenvolvimento Tecnológico</b><span>Startups, hubs, universidades e internacionalização</span><span class="who">Eixo externo</span></div>
+</div>
+</div>
+<div class="ocb std"><b>Transformação digital (STD)</b><span>Numa subsecretaria de TIC e gestão, ou no órgão atual, como a CGE.</span><br><span class="tag">parceira por acordo</span><span style="display:block;margin-top:6px;font-size:13.5px">Infraestrutura, serviços digitais e inclusão digital</span><span style="display:block;margin-top:10px;font-size:13.5px">Um acordo define três interfaces: a infraestrutura da plataforma de dados e IA, os serviços digitais usados nos pilotos e os dados dos órgãos. É nesses pontos que hoje há sobreposição.</span></div>
+</div>
+</div>
+</div></div>
+
+<div class="band alt" id="oc-ger"><div class="wrap">
+<h2>O que cada gerência faz</h2>
+<div class="gcards">
+<article class="gc"><h3>Assessoria do Subsecretário</h3><p class="why">Para que existe: preparar as decisões e verificar se as missões funcionam, sem executar instrumentos.</p><dl><dt>Faz</dt><dd>Notas técnicas para o Comitê; monitoramento e avaliação; apoio jurídico; articulação com outras secretarias</dd><dt>Entrega</dt><dd>Pautas do Comitê e relatórios de avaliação</dd><dt>Trabalha com</dt><dd>Todas as gerências; avaliação externa a partir do mês 18</dd></dl></article>
+<article class="gc"><h3>Gerência de Missões</h3><p class="why">Para que existe: dar direção. Cada missão tem um gestor que responde por ela de ponta a ponta.</p><dl><dt>Faz</dt><dd>Desenha missões com problema, metas, prazo e teoria de mudança; divide o trabalho entre os eixos; acompanha a carteira</dd><dt>Entrega</dt><dd>Plano de cada missão e relatório da carteira</dd><dt>Trabalha com</dt><dd>Órgãos setoriais das missões e as outras três gerências</dd></dl></article>
+<article class="gc"><h3>Gerência de Inteligência e Dados</h3><p class="why">Para que existe: decidir com evidência sobre onde apostar.</p><dl><dt>Faz</dt><dd>Mapa de oportunidades; linha de base e indicadores; uso de dados e IA para a política</dd><dt>Entrega</dt><dd>Lista curta de áreas e painel de indicadores</dd><dt>Trabalha com</dt><dd>IJSN, Fapes, universidades e STD, que cuida da infraestrutura</dd></dl></article>
+<article class="gc"><h3>Gerência de Inovação no Governo</h3><p class="why">Para que existe: transformar problemas dos órgãos em demanda por inovação. É onde fica o LAB.ges.</p><dl><dt>Faz</dt><dd>Projetos de inovação na gestão; compras públicas de inovação (encomenda tecnológica e CPSI); living labs e sandbox; formação de servidores; Prêmio Inoves</dd><dt>Entrega</dt><dd>Demandas qualificadas e pilotos contratados</dd><dt>Trabalha com</dt><dd>Órgãos compradores, STD e Gerência de Ecossistema</dd></dl></article>
+<article class="gc"><h3>Gerência de Ecossistema e Desenvolvimento Tecnológico</h3><p class="why">Para que existe: preparar empresas, startups e universidades para responder às missões.</p><dl><dt>Faz</dt><dd>Empreendedorismo, mobilização do ecossistema e internacionalização, organizados por maturidade (TRL); oficinas de descoberta; atração de talentos</dd><dt>Entrega</dt><dd>Soluções candidatas e redes por missão</dd><dt>Trabalha com</dt><dd>Fapes, que executa o fomento; hubs, universidades e investidores</dd></dl></article>
+</div>
+</div></div>
+
+<div class="band" id="oc-gov"><div class="wrap">
+<h2>Quem decide, quem coordena, quem executa</h2>
+<div class="lvls">
+<div class="lv d"><div class="h">Decide</div><div class="row"><div class="ocb"><b>Concitec</b><span>Rumo da política de CT&amp;I do estado</span></div><div class="ocb"><b>Comitê de Missões</b><span>Secretário da Secti, Fapes e órgãos das missões. Escolhe e encerra missões, aprova orçamento e passagem de fase</span></div></div></div>
+<div class="lv"><div class="h">Coordena</div><div class="row"><div class="ocb"><b>Subsecretário e assessoria</b><span>Prepara as decisões e acompanha a carteira</span></div><div class="ocb"><b>Reunião de gerentes</b><span>Subsecretário e os quatro gerentes alinham o trabalho entre os eixos</span></div></div></div>
+<div class="lv"><div class="h">Executa</div><div class="row"><div class="ocb"><b>As quatro gerências</b><span>Cada uma lidera uma etapa do ciclo</span></div><div class="ocb"><b>Parceiros</b><span>Fapes (fomento), STD (infraestrutura) e órgãos compradores</span></div></div></div>
+</div>
+<div class="scroll" style="margin-top:18px"><table class="stack">
+<thead><tr><th>Decisão</th><th>Quem decide</th><th>Quem prepara</th></tr></thead>
+<tbody>
+<tr><td>Abrir ou encerrar uma missão</td><td>Comitê de Missões</td><td>Gerência de Missões, com nota da assessoria</td></tr>
+<tr><td>Orçamento e passagem de fase</td><td>Comitê de Missões</td><td>Gerência de Missões e Fapes</td></tr>
+<tr><td>Lançar edital de fomento</td><td>Fapes</td><td>Gerência de Ecossistema</td></tr>
+<tr><td>Contratar compra pública de inovação</td><td>Órgão comprador</td><td>Gerência de Inovação no Governo</td></tr>
+<tr><td>Avaliar resultados</td><td>Assessoria; depois, avaliação externa</td><td>Gerência de Inteligência e Dados fornece os dados</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:14px">Por que o Comitê e a gerência de ecossistema reúnem atores diferentes: em 118 regiões europeias, as instituições que mais pesaram para diversificar foram informais e de ponte, isto é, conexões entre atores diferentes, e não as formais<sup><a id="c-84-1" href="#ref-84">84</a></sup>. Um estudo de caso britânico concluiu que a política deveria passar de apoiar pontos isolados para apoiar as ligações entre redes<sup><a id="c-86-1" href="#ref-86">86</a></sup>. É evidência de outros países, e não prova que o desenho funcionará aqui.</p>
+<p class="note" style="margin-top:10px">Sugestão de ritmo: reunião de gerentes mensal e Comitê de Missões trimestral. A forma jurídica do Comitê (decreto ou resolução do Concitec) precisa ser definida com a área jurídica.</p>
+</div></div>
+
+<div class="band alt" id="oc-eq"><div class="wrap">
+<h2>Cargos e perfis: 7 pessoas agora, 17 até o mês 24 e cerca de 30 depois</h2>
+<p>Escolha uma fase. Cada cartão traz o cargo e o perfil a procurar. Os apagados entram depois; os destacados entram na fase escolhida.</p>
+<div class="phase">
+<div class="seg" role="group" aria-label="Fase">
+<button type="button" data-p="1" aria-pressed="true">Agora · meses 0–3</button>
+<button type="button" data-p="2" aria-pressed="false">Meses 3–24</button>
+<button type="button" data-p="3" aria-pressed="false">Após 24 meses</button>
+</div>
+<span class="total" id="total" aria-live="polite"></span>
+</div>
+<div class="legend"><span><i class="l1"></i>Entra agora</span><span><i class="l2"></i>Entra entre os meses 3 e 24</span><span><i class="l3"></i>Entra após 24 meses</span></div>
+<div id="org"></div>
+<p class="note" style="margin-top:14px">Os números contam só a equipe nova. A equipe atual do LAB.ges vem com a Gerência de Inovação no Governo e não está somada; o gerente pode vir da coordenação atual do laboratório. Até a assessoria estar completa, o apoio jurídico vem da assessoria jurídica da Secti, e a comunicação fica com a assessoria de comunicação da Secti. Os números são estimativas desta proposta, sem comparação com outros estados.</p>
+</div></div>
+
+<div class="band" id="oc-flu"><div class="wrap">
+<h2>Como uma missão passa pelas gerências</h2>
+<div class="flow2" role="group" aria-label="Fluxo de trabalho de uma missão">
+<div class="fs"><div><span class="n">1</span><span class="v">Entender</span></div><div><b>Inteligência e Dados</b> mapeia onde o ES tem base e conhecimento complementar e mede a linha de base.</div><div class="out"><span>Entrega</span>Mapa de oportunidades e lista curta</div></div>
+<div class="arr" aria-hidden="true">↓</div>
+<div class="fs"><div><span class="n">2</span><span class="v">Decidir</span></div><div><b>Comitê de Missões</b> escolhe as missões pelos critérios de entrada. A <b>assessoria</b> prepara a nota técnica.</div><div class="out"><span>Entrega</span>Missões aprovadas</div></div>
+<div class="arr" aria-hidden="true">↓</div>
+<div class="fs"><div><span class="n">3</span><span class="v">Desenhar</span></div><div><b>Missões</b> transforma a prioridade em missão com metas, prazo e teoria de mudança, e divide o trabalho entre os eixos.</div><div class="out"><span>Entrega</span>Plano da missão</div></div>
+<div class="arr" aria-hidden="true">↓</div>
+<div class="fork">
+<div class="fs"><div><span class="n">4a</span><span class="v">Agir para dentro</span></div><div><b>Inovação no Governo</b> identifica o problema no órgão, prepara o ambiente de teste e forma os servidores.</div><div class="out"><span>Entrega</span>Demanda pública qualificada</div></div>
+<div class="fs"><div><span class="n">4b</span><span class="v">Agir para fora</span></div><div><b>Ecossistema</b> mobiliza startups, universidades e hubs; a Fapes fomenta conforme o TRL.</div><div class="out"><span>Entrega</span>Soluções candidatas</div></div>
+</div>
+<div class="arr" aria-hidden="true">↓ ↓</div>
+<div class="fs join"><div><span class="n">5</span><span class="v">Testar e comprar</span></div><div><b>Compras públicas de inovação</b>, o elo entre os eixos: encomenda tecnológica ou CPSI transformam a demanda em piloto.</div><div class="out"><span>Entrega</span>Piloto em operação</div></div>
+<div class="arr" aria-hidden="true">↓</div>
+<div class="fs"><div><span class="n">6</span><span class="v">Avaliar</span></div><div><b>Assessoria</b> mede os resultados e recomenda escalar, ajustar ou encerrar. Depois, a avaliação formal passa a ser externa.</div><div class="out"><span>Entrega</span>Decisão do Comitê, que volta à etapa 2</div></div>
+</div>
+<h2 style="margin-top:34px">Por que este desenho</h2>
+<ul class="finds">
+<li><b>Missões juntam a solução de um problema público com a criação de novidades,</b> por isso atravessam os dois eixos.<sup><a id="c-15-1" href="#ref-15">15</a>, <a id="c-22-1" href="#ref-22">22</a></sup></li>
+<li><b>Compras públicas ligam os desafios do governo às capacidades das empresas e da pesquisa.</b><sup><a id="c-24-1" href="#ref-24">24</a></sup></li>
+<li><b>Orquestrar o ecossistema é trabalho permanente,</b> separado da formulação das missões, o que reduz o risco de captura.<sup><a id="c-16-1" href="#ref-16">16</a>, <a id="c-19-1" href="#ref-19">19</a></sup></li>
+<li><b>Governos estaduais contextualizam melhor os problemas do seu território.</b><sup><a id="c-25-1" href="#ref-25">25</a></sup></li>
+<li><b>As gerências cobrem as capacidades de um governo que inova:</b> dar sentido, conectar e moldar.<sup><a id="c-18-1" href="#ref-18">18</a></sup></li>
+<li><b>A avaliação começa na assessoria e depois sai da estrutura,</b> porque a OCDE aponta conflito de papéis quando quem coordena avalia os próprios resultados.<sup><a id="c-17-2" href="#ref-17">17</a></sup></li>
+</ul>
+<div class="next"><a href="#inicio">← Início</a><a href="#missoes">Missões →</a></div>
+</div></div>
+</section>
+
+
+<style>
+.mlist{display:grid;gap:14px}
+.mc{border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.mc.pilot{border:2px solid var(--slate)}
+.mc .hd{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:6px}
+.mc h3{margin:0;font-size:18px}
+.st1{background:var(--key);color:var(--keyink);border-color:var(--key)}.st2{background:var(--slate2)}.st3{border-style:dashed}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
+.duo div{background:var(--panel);border-radius:8px;padding:12px 14px;font-size:14.5px}.duo b{display:block}
+.duo ul{margin:4px 0 0;padding-left:18px}
+details{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}summary{cursor:pointer;font-weight:700;min-height:32px}
+.chk{list-style:none;padding:0;margin:0;display:grid;gap:8px}.chk li{display:flex;gap:10px;align-items:flex-start}.chk li::before{content:"✓";font-weight:800;color:var(--slate)}
+.trl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tr{border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column}
+.tr .lv{font-weight:800;font-size:20px}.tr .gate{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:13.5px;font-weight:700}
+.tr .gate::before{content:"◆ ";color:var(--slate)}
+@media(max-width:760px){.duo,.trl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-missoes" data-view="missoes">
+<style>
+.prin{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0 4px}
+.prin div{border-top:3px solid var(--slate);padding-top:8px;font-size:14.5px}.prin b{display:block;font-size:15.5px}
+.assets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:10px}
+.assets div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg);font-size:14.5px}.assets b{display:block;font-size:15.5px}
+.filt{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.filt button{font:inherit;font-weight:700;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--slate);color:var(--onslate);border-color:var(--slate)}
+.mc{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--bg)}
+.mc.pilot{border:2px solid var(--slate)}
+.mc.prio{border:2px solid var(--slate)}
+.mc .hd{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:8px}.mc h3{margin:0;font-size:19px}
+.enun{border-left:4px solid var(--key);padding:6px 0 6px 14px;margin:6px 0 12px;font-size:16.5px;font-weight:600}
+.enun span{display:block;font-size:12.5px;font-weight:700;color:var(--mute)}
+.has{margin:0 0 12px;padding-left:18px;font-size:15px}.has li{margin-bottom:4px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
+.duo div{background:var(--panel);border-radius:8px;padding:12px 14px;font-size:14.5px}.duo b{display:block}
+.ficha{display:grid;grid-template-columns:9em minmax(0,1fr);gap:6px 14px;font-size:14.5px;margin-top:10px}.ficha dt{font-weight:700;color:var(--mute)}.ficha dd{margin:0}
+.st1{background:var(--key);color:var(--keyink);border-color:var(--key)}.st2{background:var(--slate2)}.st3{border-style:dashed}
+.mlist{display:grid;gap:14px}
+.mc[hidden]{display:none}
+@media(max-width:900px){.prin{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.duo,.prin{grid-template-columns:minmax(0,1fr)}.ficha{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="band"><div class="wrap">
+<h1>Seis missões possíveis, desenhadas a partir do que o Espírito Santo já tem</h1>
+<p class="lead">A missão de IA começa agora, e logística portuária é a segunda frente, por ser uma das maiores apostas econômicas do governo. As outras são exemplos para discussão: cada uma traz um enunciado ilustrativo, os ativos que o estado já tem na área e o que precisa ser verdade para virar prioridade. Metas numéricas só depois da linha de base.</p>
+<h2 style="margin-top:22px">Como uma boa missão é desenhada</h2>
+<p>Os critérios abaixo vêm da literatura sobre políticas orientadas por missões e das orientações da OCDE para desenho e acompanhamento.<sup><a id="c-38-1" href="#ref-38">38</a>, <a id="c-22-2" href="#ref-22">22</a>, <a id="c-39-1" href="#ref-39">39</a></sup></p>
+<div class="prin">
+<div><b>Relevante</b>Responde a um problema que a sociedade reconhece</div>
+<div><b>Mensurável e com prazo</b>Metas claras, medidas a partir de uma linha de base</div>
+<div><b>Ambiciosa, mas realista</b>Exige pesquisa e inovação, sem depender de milagre</div>
+<div><b>Intersetorial</b>Envolve vários órgãos, setores e áreas do conhecimento</div>
+<div><b>Aberta a várias soluções</b>Não escolhe a tecnologia antes; testa alternativas</div>
+</div>
+</div></div>
+<div class="band alt"><div class="wrap">
+<h2>O que o estado já tem e serve a todas as missões</h2>
+<div class="assets">
+<div><b>Capital para startups</b>O Funses 1 recebeu R$ 250 milhões do Fundo Soberano, formado com royalties do petróleo.<sup><a id="c-58-1" href="#ref-58">58</a></sup> Até 2026, investiu R$ 84,2 milhões em 48 empresas.<sup><a id="c-57-1" href="#ref-57">57</a></sup></div>
+<div><b>Hubs e pesquisa aplicada</b>Findeslab, hub da Findes operado pelo Senai, e o Instituto Senai de Tecnologia.<sup><a id="c-59-1" href="#ref-59">59</a></sup> O Polo de Inovação do Ifes é unidade Embrapii.<sup><a id="c-61-1" href="#ref-61">61</a></sup></div>
+<div><b>Rede articulada</b>A Mobilização Capixaba pela Inovação existe desde 2018. Um levantamento de 2023 contou 108 habitats de inovação, 89 deles na Grande Vitória.<sup><a id="c-60-1" href="#ref-60">60</a></sup></div>
+<div><b>Fomento estadual</b>Fapes e o fundo estadual de CT&amp;I (Funcitec), que já financiam programas em várias das áreas abaixo.</div>
+</div>
+<p class="note" style="margin-top:10px">A concentração de habitats na Grande Vitória sugere que as missões precisam de frentes no interior.</p>
+</div></div>
+<div class="band"><div class="wrap">
+<h2>As missões</h2>
+<div class="filt" role="group" aria-label="Filtrar missões">
+<button type="button" data-f="all" aria-pressed="true">Todas</button><button type="button" data-f="p" aria-pressed="false">Piloto</button><button type="button" data-f="c" aria-pressed="false">Candidatas</button><button type="button" data-f="h" aria-pressed="false">Hipóteses</button>
+</div>
+<div class="mlist">
+
+<article class="mc pilot" data-s="p">
+<div class="hd"><h3>Inteligência artificial no governo e na economia</h3><span class="tag st1">Piloto</span><span class="tag">18 meses</span></div>
+<p class="enun"><span>Enunciado ilustrativo</span>Em 18 meses, o governo usa IA com governança em processos prioritários, e empresas capixabas desenvolvem e testam soluções tendo o próprio Estado como primeiro cliente.</p>
+<b>O que o ES já tem</b>
+<ul class="has">
+<li>O Prodest usa IA para classificar processos no protocolo eletrônico desde abril de 2024.<sup><a id="c-40-1" href="#ref-40">40</a></sup></li>
+<li>O programa ES Mais Inteligente, coordenado pela Secti com o Prodest, integra sistemas e serviços digitais.<sup><a id="c-41-1" href="#ref-41">41</a></sup></li>
+<li>Startups investidas e aceleradas pelo Funses 1.<sup><a id="c-57-2" href="#ref-57">57</a></sup></li>
+</ul>
+<div class="duo">
+<div><b>Para dentro (governo)</b>Triagem de processos com IA em órgãos-piloto; primeira compra de IA por encomenda tecnológica; política de dados e IA conforme a LGPD.</div>
+<div><b>Para fora (ecossistema)</b>Chamada de fomento em IA aplicada pela Fapes; pilotos com startups em TRL 4 a 6; ao menos um piloto em TRL 7.</div>
+</div>
+<details open><summary>Ficha da missão</summary><dl class="ficha">
+<dt>Problema</dt><dd>Faltam dados sobre a oferta local de soluções de IA e sobre a demanda pública, e não há política estadual consolidada de uso de IA.</dd>
+<dt>Instrumentos</dt><dd>Encomenda tecnológica e CPSI; living labs e sandbox; fomento da Fapes; formação de servidores em governança de IA</dd>
+<dt>Atores</dt><dd>Secti, Prodest, LAB.ges, órgãos-piloto, Fapes, Ufes, Ifes e startups</dd>
+<dt>Fora do escopo</dt><dd>Identificação biométrica e vigilância; decisões automatizadas sem supervisão humana; plataformas sem cláusula de auditoria</dd>
+<dt>Indicadores</dt><dd>Processos com triagem por IA; sistemas com avaliação de impacto; servidores formados; pilotos por faixa de TRL; empresas com projeto apoiado</dd>
+<dt>Encerramento</dt><dd>No mês 18, o Comitê decide entre escalar, ajustar ou encerrar, com base na avaliação</dd>
+</dl></details>
+</article>
+
+<article class="mc prio" data-s="c">
+<div class="hd"><h3>Logística portuária e comércio exterior</h3><span class="tag st2">Candidata prioritária</span></div>
+<p class="enun"><span>Enunciado ilustrativo</span>Fazer dos portos capixabas plataformas de tecnologia, com operações digitais e de baixo carbono e serviços de alto valor, como o descomissionamento de plataformas de petróleo.</p>
+<b>O que o ES já tem</b>
+<ul class="has">
+<li>A Vports, antiga Codesa, foi a primeira autoridade portuária privatizada do país.<sup><a id="c-52-1" href="#ref-52">52</a></sup></li>
+<li>O Porto Central, em obras em Presidente Kennedy, tem contratos para petróleo, grãos, contêineres, estaleiros e descomissionamento de plataformas.<sup><a id="c-53-1" href="#ref-53">53</a></sup></li>
+<li>A ferrovia EF-118 deve ligar a Grande Vitória ao Rio de Janeiro.<sup><a id="c-64-1" href="#ref-64">64</a></sup></li>
+<li>O Porto Central também tem memorando para produção de amônia verde, o que liga esta missão à de transição energética.<sup><a id="c-44-1" href="#ref-44">44</a></sup></li>
+</ul>
+<div class="duo">
+<div><b>Para dentro (governo)</b>Dados de cargas e de comércio exterior integrados; sandbox para novas operações e para o licenciamento; compras de soluções de monitoramento e fiscalização.</div>
+<div><b>Para fora (ecossistema)</b>Logtechs e engenharia naval; cadeia local de descomissionamento de plataformas; energia e combustíveis de baixo carbono nos portos.</div>
+</div>
+<details><summary>Ficha da missão</summary><dl class="ficha">
+<dt>Por que é prioridade</dt><dd>É uma das maiores frentes econômicas do governo, com grandes investimentos em curso. A missão busca que esses investimentos deixem tecnologia e emprego qualificado no estado, e não só movimento de carga.</dd>
+<dt>Problema</dt><dd>Base logística forte, mas com pouco conteúdo tecnológico local; risco de o estado ser só passagem de cargas</dd>
+<dt>Instrumentos</dt><dd>Desafios com operadores portuários, CPSI, fomento da Fapes, coinvestimento e qualificação técnica pelo Ifes e pelo Senai</dd>
+<dt>Atores</dt><dd>Secti, Secretaria de Desenvolvimento, Vports, Porto Central e demais terminais, Bandes, Findes, Ifes e Ufes</dd>
+<dt>Indicadores</dt><dd>Empresas de tecnologia logística no estado; projetos com operadores portuários; empregos qualificados na cadeia; pilotos por faixa de TRL</dd>
+<dt>Condições de entrada</dt><dd>Acordo com operadores portuários e acesso a dados de operação; diagnóstico confirmando proximidade com atividades mais complexas, como software logístico, automação e engenharia naval</dd>
+</dl></details>
+</article>
+
+<article class="mc" data-s="c">
+<div class="hd"><h3>Desenvolvimento sustentável e transição energética</h3><span class="tag st2">Candidata</span></div>
+<p class="enun"><span>Enunciado ilustrativo</span>Até 2035, a indústria capixaba reduz suas emissões e o litoral sul passa a abrigar uma cadeia de energia renovável e hidrogênio, com plantas-piloto em operação.</p>
+<b>O que o ES já tem</b>
+<ul class="has">
+<li>Ao menos cinco empresas têm projetos de eólica offshore para o litoral capixaba.<sup><a id="c-42-1" href="#ref-42">42</a></sup></li>
+<li>A infraestrutura de gás e dutos do estado pode servir ao hidrogênio, segundo a Petrobras.<sup><a id="c-43-1" href="#ref-43">43</a></sup></li>
+<li>Memorando para produzir amônia verde no Porto Central.<sup><a id="c-44-2" href="#ref-44">44</a></sup> Empresas estudam hidrogênio verde na produção de aço.<sup><a id="c-45-1" href="#ref-45">45</a></sup></li>
+<li>O Funses 1 abriu turma de aceleração para climatechs.<sup><a id="c-63-1" href="#ref-63">63</a></sup></li>
+</ul>
+<div class="duo">
+<div><b>Para dentro (governo)</b>Sandbox para licenciamento de projetos-piloto; compras de soluções de monitoramento climático e de recursos hídricos; dados ambientais abertos.</div>
+<div><b>Para fora (ecossistema)</b>P&amp;D com a indústria em descarbonização; plantas-piloto com coinvestimento privado; apoio a climatechs por faixa de TRL.</div>
+</div>
+<details><summary>Ficha da missão</summary><dl class="ficha">
+<dt>Base no PCTI-ES</dt><dd>Transição ecológica, resiliência climática e economia azul</dd>
+<dt>Problema</dt><dd>Siderurgia, mineração e celulose são intensivas em emissões; a transição pode atrair ou afastar indústria do estado</dd>
+<dt>Instrumentos</dt><dd>Encomenda tecnológica, editais da Fapes, plantas-piloto, coinvestimento</dd>
+<dt>Atores</dt><dd>Secti, área ambiental do estado, Secretaria de Desenvolvimento, Findes, Ufes, Ifes, empresas de energia e portos</dd>
+<dt>Indicadores</dt><dd>Emissões industriais; projetos de P&amp;D em descarbonização; pilotos por TRL; empregos em energia renovável</dd>
+<dt>Condições de entrada</dt><dd>Instrumento de fomento disponível, órgão responsável e dado de partida sobre recursos hídricos</dd>
+</dl></details>
+</article>
+
+<article class="mc" data-s="c">
+<div class="hd"><h3>Saúde com tecnologia</h3><span class="tag st2">Candidata</span></div>
+<p class="enun"><span>Enunciado ilustrativo</span>Reduzir o tempo de espera na rede pública com dados de atendimento integrados e soluções digitais testadas nos serviços do SUS capixaba.</p>
+<b>O que o ES já tem</b>
+<ul class="has">
+<li>O ICEPi, instituição de ciência e tecnologia ligada à Sesa desde 2019, tem entre seus objetivos fomentar o ecossistema de inovação em saúde.<sup><a id="c-46-1" href="#ref-46">46</a></sup></li>
+<li>A lei que criou o ICEPi prevê um programa de inovação em saúde, o iNova-Saúde.<sup><a id="c-47-1" href="#ref-47">47</a></sup></li>
+<li>O prontuário eletrônico integrado está no programa de governo eleito.<sup><a id="c-35-4" href="#ref-35">35</a></sup></li>
+</ul>
+<div class="duo">
+<div><b>Para dentro (governo)</b>Sesa como compradora; living labs em unidades de saúde e na regulação; regras claras para uso de dados de saúde.</div>
+<div><b>Para fora (ecossistema)</b>Healthtechs, universidades e indústria desenvolvem e testam soluções com a rede pública.</div>
+</div>
+<details><summary>Ficha da missão</summary><dl class="ficha">
+<dt>Problema</dt><dd>Dados de atendimento fragmentados e filas na rede pública</dd>
+<dt>Instrumentos</dt><dd>CPSI, encomenda tecnológica, living labs, fomento da Fapes em parceria com o ICEPi</dd>
+<dt>Atores</dt><dd>Sesa, ICEPi, municípios, Ufes, Fapes e healthtechs</dd>
+<dt>Indicadores</dt><dd>Tempo de espera em serviços priorizados; atendimentos com prontuário integrado; soluções testadas e adotadas</dd>
+<dt>Condições de entrada</dt><dd>Acordo com a Secretaria de Saúde e regras claras para dados de saúde</dd>
+</dl></details>
+</article>
+
+<article class="mc" data-s="c">
+<div class="hd"><h3>Cidades inteligentes e mobilidade</h3><span class="tag st2">Candidata</span></div>
+<p class="enun"><span>Enunciado ilustrativo</span>Levar soluções de mobilidade e de serviços urbanos, testadas com municípios, a todas as regiões do estado.</p>
+<b>O que o ES já tem</b>
+<ul class="has">
+<li>O ES Inteligente, programa do Bandes com o IPGC, tem adesão de 24 municípios.<sup><a id="c-48-1" href="#ref-48">48</a></sup> Venda Nova do Imigrante foi a primeira cidade inteligente do programa.<sup><a id="c-49-1" href="#ref-49">49</a></sup></li>
+<li>O Aquaviário opera integrado ao Transcol na Grande Vitória.<sup><a id="c-51-1" href="#ref-51">51</a></sup></li>
+<li>IJSN, Ufes e uma empresa capixaba pesquisam tecnologias para mobilidade urbana.<sup><a id="c-50-1" href="#ref-50">50</a></sup></li>
+</ul>
+<div class="duo">
+<div><b>Para dentro (governo)</b>Dados abertos de transporte; compras conjuntas com municípios; modelagem de parcerias pelo Bandes.</div>
+<div><b>Para fora (ecossistema)</b>Startups de mobilidade e govtechs testam soluções em municípios-piloto, inclusive no interior.</div>
+</div>
+<details><summary>Ficha da missão</summary><dl class="ficha">
+<dt>Base no PCTI-ES</dt><dd>Cidades inteligentes e inovação urbana</dd>
+<dt>Instrumentos</dt><dd>Desafios públicos, CPSI, living labs urbanos, parcerias público-privadas</dd>
+<dt>Atores</dt><dd>Municípios, Bandes, órgão estadual de transporte coletivo, IJSN, Ufes e startups</dd>
+<dt>Indicadores</dt><dd>Municípios com soluções em operação; tempo de deslocamento; bases de transporte abertas</dd>
+<dt>Condições de entrada</dt><dd>Acordo com os municípios e acesso a dados de transporte</dd>
+</dl></details>
+</article>
+
+
+<article class="mc" data-s="h">
+<div class="hd"><h3>Agregação de valor no agro</h3><span class="tag st3">Hipótese</span></div>
+<p class="enun"><span>Enunciado ilustrativo</span>Agregar valor ao café e às demais cadeias agrícolas capixabas com ciência aplicada, rastreabilidade e bioinsumos.</p>
+<b>O que o ES já tem</b>
+<ul class="has">
+<li>Maior produtor de café conilon do país, com 75% a 78% da produção nacional.<sup><a id="c-54-1" href="#ref-54">54</a></sup></li>
+<li>Unidade Mista de Pesquisa e Inovação da Embrapa na sede do Incaper, com Ufes e Ifes, criada em 2026.<sup><a id="c-55-1" href="#ref-55">55</a></sup></li>
+<li>A MCI aprovou em 2025 um programa para estruturar o ecossistema de inovação do agro.<sup><a id="c-56-1" href="#ref-56">56</a></sup> A Rede Inova Café tem financiamento da Fapes.<sup><a id="c-62-1" href="#ref-62">62</a></sup></li>
+</ul>
+<div class="duo">
+<div><b>O que testar no diagnóstico</b>Se a base agrícola está próxima da indústria de alimentos e bebidas e de áreas científicas fortes no estado, e se gera renda além dos mais qualificados.</div>
+<div><b>Possíveis frentes</b>Agricultura de precisão, bioinsumos, rastreabilidade, cafés especiais e indústria de alimentos de maior valor.</div>
+</div>
+</article>
+</div>
+</div></div>
+<div class="band alt"><div class="wrap">
+<h2>Toda missão nova precisa cumprir cinco critérios</h2>
+<ul class="chk">
+<li>Estar dentro de CT&amp;I, transformação digital ou inovação na gestão</li>
+<li>Ter instrumento disponível para executá-la</li>
+<li>Ter indicador com ponto de partida medido</li>
+<li>Ter órgão responsável com mandato escrito</li>
+<li>Ser aprovada pelo Comitê de Missões, com base no mapa de oportunidades</li>
+</ul>
+<h2 style="margin-top:30px">No eixo externo, a maturidade da solução define o instrumento</h2>
+<p>O TRL organiza o apoio: a solução avança de faixa quando cumpre o critério de passagem. A compra pública é o que leva do protótipo à operação.</p>
+<div class="trl">
+<div class="tr"><span class="lv">TRL 1 a 3</span><b>Ideia e prova de conceito</b><span class="note">Pré-incubação, desafios, hackathons e hubs regionais</span><div class="gate">Prova de conceito documentada</div></div>
+<div class="tr"><span class="lv">TRL 4 a 6</span><b>Protótipo validado</b><span class="note">Fomento da Fapes, aceleração e compra de piloto</span><div class="gate">Protótipo testado em ambiente controlado</div></div>
+<div class="tr"><span class="lv">TRL 7 a 9</span><b>Em operação</b><span class="note">Missões técnicas, parcerias internacionais e compra em escala</span><div class="gate">Solução usada por órgão comprador</div></div>
+</div>
+<div class="next"><a href="#organograma">← Organograma e equipe</a><a href="#plano">Plano →</a></div>
+</div></div>
+</section>
+
+
+<style>
+.track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.blk{border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column}
+.blk.last{border:2px solid var(--slate)}.blk h3{font-size:17px}.blk .d{color:var(--mute);font-size:14px;margin-bottom:8px}
+.blk ul{margin:0 0 12px;padding-left:18px;font-size:15px}
+.gate{margin-top:auto;font-size:13.5px;font-weight:700;border-top:1px dashed var(--line);padding-top:8px}.gate::before{content:"◆ ";color:var(--slate)}
+.tl .r{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line);max-width:920px}
+.tl .m{font-weight:800;font-size:18px;white-space:nowrap}
+@media(max-width:900px){.track{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.track{grid-template-columns:minmax(0,1fr)}.tl .r{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section class="view" id="v-plano" data-view="plano">
+<style>
+.gm{width:100%}.gm td:first-child{font-weight:700;width:12em}
+.dl2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.dl2 .box2{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--bg)}
+.ck{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
+.ck label{display:flex;gap:10px;align-items:flex-start;font-size:15px;min-height:36px;cursor:pointer}
+.ck input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--slate)}
+.ck input:checked+span{text-decoration:line-through;color:var(--mute)}
+.avoid{list-style:none;padding:0;margin:0;display:grid;gap:8px}.avoid li{display:flex;gap:10px}.avoid li::before{content:"✕";font-weight:800;color:#c0392b}
+@media(max-width:760px){.dl2{grid-template-columns:minmax(0,1fr)}.gm td:first-child{width:auto}}
+</style>
+<div class="band"><div class="wrap">
+<h1>No curto prazo, arrumar a casa; no médio prazo, decidir</h1>
+<p class="lead">Plano de gestão para quem assume a subsecretaria, em duas etapas: curto prazo, para organizar a base, e médio prazo, para tomar as primeiras decisões. Corre junto com o diagnóstico técnico, mais abaixo nesta página. Marque as entregas conforme forem cumpridas; as marcações ficam salvas só neste navegador.</p>
+<div class="scroll"><table class="gm stack">
+<thead><tr><th>Frente</th><th>Curto prazo</th><th>Médio prazo</th></tr></thead>
+<tbody>
+<tr><td>Estrutura e normas</td><td>Minuta do decreto da subsecretaria e do Comitê de Missões; termo de transferência do LAB.ges acertado com a SEGER</td><td>Decreto publicado; acordo com a STD sobre as três interfaces; modelos de CPSI e encomenda validados com a PGE</td></tr>
+<tr><td>Pessoas</td><td>Mapa de quem já atua nas áreas envolvidas e de suas competências; responsáveis por frente definidos a partir dessa equipe</td><td>Lacunas de perfil identificadas a partir das missões aprovadas, avaliando quando projetos com bolsa fazem sentido; plano de formação da equipe</td></tr>
+<tr><td>Orçamento</td><td>Mapa dos recursos disponíveis na Secti, na Fapes e em fundos, separando o que já está comprometido; conversa com a Fapes sobre os caminhos de financiamento possíveis</td><td>Missões inscritas como programas no PPA em elaboração e na proposta orçamentária; orçamento do piloto de IA por marco de execução</td></tr>
+<tr><td>Carteira</td><td>Inventário de programas, editais e convênios herdados, com decisão provisória de manter, ajustar ou encerrar</td><td>Carteira herdada revisada pelos critérios de entrada; missão de IA com gestor, escopo, órgãos-piloto e metas de processo</td></tr>
+<tr><td>Dados e diagnóstico</td><td>Consultas da RAIS rodadas; acordo de dados com o IJSN</td><td>Mapa de oportunidades, lista curta e linha de base</td></tr>
+<tr><td>Governança</td><td>Primeira reunião de gerentes; calendário do Comitê</td><td>Comitê instalado, critérios de entrada aprovados e primeira deliberação</td></tr>
+<tr><td>Parcerias e escuta</td><td>Agenda com Fapes, SEGER, STD, IJSN, universidades, federações e a Mobilização Capixaba pela Inovação</td><td>Banco de desafios dos órgãos, com os primeiros problemas para o piloto de IA; três oficinas-piloto</td></tr>
+<tr><td>Comunicação</td><td>Narrativa única e página pública da proposta</td><td>Primeira prestação de contas: lista curta, critérios e próximos passos</td></tr>
+</tbody></table></div>
+<div class="dl2">
+<div class="box2"><h3>Entregas de curto prazo</h3><ul class="ck" data-group="d30">
+<li><label><input type="checkbox" id="d30-1"><span>Minuta de estrutura e do Comitê pronta</span></label></li>
+<li><label><input type="checkbox" id="d30-2"><span>Responsáveis por frente definidos</span></label></li>
+<li><label><input type="checkbox" id="d30-3"><span>Inventário da carteira herdada</span></label></li>
+<li><label><input type="checkbox" id="d30-4"><span>Plano de médio prazo aprovado pelo Secretário</span></label></li>
+<li><label><input type="checkbox" id="d30-5"><span>Escopo preliminar da missão de IA</span></label></li>
+</ul></div>
+<div class="box2"><h3>Entregas de médio prazo</h3><ul class="ck" data-group="d90">
+<li><label><input type="checkbox" id="d90-1"><span>Decreto publicado e Comitê instalado</span></label></li>
+<li><label><input type="checkbox" id="d90-2"><span>Lista curta e linha de base</span></label></li>
+<li><label><input type="checkbox" id="d90-3"><span>Missão de IA aprovada pelo Comitê</span></label></li>
+<li><label><input type="checkbox" id="d90-4"><span>CPSI previstos para este ano mapeados e ligados às missões</span></label></li>
+<li><label><input type="checkbox" id="d90-5"><span>Missões no PPA e na proposta orçamentária</span></label></li>
+<li><label><input type="checkbox" id="d90-6"><span>Lacunas de perfil mapeadas a partir das missões</span></label></li>
+</ul></div>
+</div>
+<h3 style="margin-top:24px">O que evitar no início</h3>
+<ul class="avoid">
+<li>Começar pela contratação ou pela movimentação de pessoas antes de ter missões e critérios definidos</li>
+<li>Lançar editais novos antes de aprovar os critérios de entrada</li>
+<li>Criar instâncias paralelas ao Comitê de Missões</li>
+<li>Prometer metas numéricas antes da linha de base</li>
+<li>Mover a STD ou o LAB.ges sem acordo escrito sobre interfaces e equipes</li>
+</ul>
+<p class="note" style="margin-top:12px">O PPA do novo governo é elaborado no primeiro ano de mandato; vale conferir o calendário estadual, porque é a principal janela para dar orçamento às missões.</p>
+</div></div>
+<div class="band alt"><div class="wrap">
+<h2>Trilha técnica: o diagnóstico termina com o mapa de oportunidades e a lista curta</h2>
+<p class="lead">Cada marco depende do anterior: sem mandato formal, as etapas seguintes não avançam. O piloto de IA corre em paralelo.</p>
+<div class="track">
+<div class="blk"><h3>Arranque</h3><div class="d">Etapa 1 · curto prazo</div><ul><li>Mandato e Comitê de Missões formados</li><li>Inventário do que já existe: PCTI-ES, estudos da Ufes e do IJSN</li><li>Consultas da RAIS rodadas</li></ul><div class="gate">Marco: mandato assinado</div></div>
+<div class="blk"><h3>Dados</h3><div class="d">Etapa 2 · curto prazo</div><ul><li>RAIS do Brasil inteiro, OpenAlex e patentes do INPI</li><li>Projetos da Fapes, agregados por instituição</li><li>Linha de base inicial e mapa dos sistemas de IA em uso</li></ul><div class="gate">Marco: bases consolidadas</div></div>
+<div class="blk"><h3>Análise</h3><div class="d">Etapa 3 · médio prazo</div><ul><li>Matriz de viabilidade e retorno</li><li>Lista curta de 10 a 15 áreas</li><li>Convite às oficinas</li></ul><div class="gate">Marco: lista curta pronta</div></div>
+<div class="blk last"><h3>Validação e decisão</h3><div class="d">Etapa 4 · médio prazo</div><ul><li>Três oficinas-piloto</li><li>Nota técnica</li><li>Pauta no Comitê e no Concitec</li></ul><div class="gate">Marco: decisão do Comitê</div></div>
+</div>
+<p class="note" style="margin-top:12px">Só entram dados públicos e agregados. RAIS identificada e dados pessoais ficam de fora, conforme a LGPD.</p>
+</div></div>
+<div class="band"><div class="wrap">
+<h2>Em 24 meses, a carteira tem de 3 a 5 missões em execução</h2>
+<div class="tl">
+<div class="r"><div class="m">Meses 3–6</div><div><b>Validação ampliada.</b> Oficinas nas áreas candidatas e escolha das prioridades com critérios publicados antes.</div></div>
+<div class="r"><div class="m">Meses 6–9</div><div><b>Missões e instrumentos.</b> Cada prioridade vira missão com problema, metas, prazo e teoria de mudança revisada a cada seis meses.</div></div>
+<div class="r"><div class="m">Meses 9–18</div><div><b>Primeira onda de instrumentos.</b> Implantação escalonada, para comparar quem recebeu apoio com quem ainda não recebeu. Mês 18: decisão sobre o piloto de IA.</div></div>
+<div class="r"><div class="m">Meses 18–24</div><div><b>Primeira revisão da carteira.</b> Avaliação externa contratada para o piloto de IA e a carteira. Missões que não avançam saem; novas podem entrar.</div></div>
+</div>
+<p class="note" style="margin-top:14px">Em paralelo ao plano, de 3 a 4 CPSI estão previstos para assinatura neste ano (previsão, a confirmar): <a href="#financiamento">as cláusulas de propriedade intelectual desses contratos</a>.</p>
+<div class="next"><a href="#missoes">← Missões</a><a href="#financiamento">Financiamento →</a></div>
+</div></div>
+</section>
+
+<section class="view" id="v-financiamento" data-view="financiamento">
+<style>
+.fk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:12px;margin:18px 0 8px}
+.fk div{border-top:2px solid var(--ink);padding-top:8px}.fk b{display:block;font-size:clamp(24px,2.8vw,30px);font-weight:800;line-height:1.15}.fk span{color:var(--mute);font-size:14.5px}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20em),1fr));gap:12px;margin-top:14px}
+.door{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--bg);font-size:15px;display:flex;flex-direction:column;gap:6px}
+.door.main{border:2px solid var(--key)}
+.door .dk{font-size:13px;font-weight:800;color:var(--slate)}
+.door b{font-size:17px;line-height:1.25}
+.door ol,.door ul{margin:4px 0 0;padding-left:20px;display:grid;gap:4px}
+.door .pw{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
+.door .pw b{font-size:14px;color:var(--ink)}
+.doors.d3{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:900px){.doors.d3{grid-template-columns:minmax(0,1fr)}}
+.nitbox{border:2px solid var(--key);border-radius:12px;padding:16px 20px;background:var(--bg);margin-top:18px}
+.nitbox h3{margin:0 0 8px;font-size:17px}
+.nitbox ul{margin:0;padding-left:20px;display:grid;gap:5px}
+.door .ex2{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
+.lad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.lad > div{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg);font-size:14.5px}
+.lad .lv2{display:inline-block;font-size:12.5px;font-weight:800;background:var(--slate2);border-radius:999px;padding:2px 9px;margin-bottom:6px}
+.lad b{display:block;font-size:16px;margin-bottom:4px}
+.lad ul{margin:0;padding-left:18px;display:grid;gap:3px}
+.lad .cap{border-style:dashed}
+.yes{font-weight:700}.mix{font-weight:700;color:var(--slate)}
+@media(max-width:900px){.lad{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:700px){.g2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.lad{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="band"><div class="wrap">
+<h1>Financiamento: caminhos que já existem e pontos a considerar</h1>
+<p class="lead">Não há um desenho único de financiamento. Esta página reúne os caminhos que o estado já usa e as questões que ajudam a escolher entre eles conforme cada missão avançar. Um deles merece atenção: projetos aprovados com a Fapes, com bolsas, como faz o IJSN. No fim da página, uma pergunta para depois: como parte do retorno das compras públicas pode voltar ao estado.</p>
+<div class="fk">
+<div><b>R$ 300 mi+</b><span>anunciados para CT&amp;I e extensão a partir de 2026, do Funcitec e do Funcitec/MCI<sup><a id="c-69-1" href="#ref-69">69</a></sup></span></div>
+<div><b>R$ 192,9 mi</b><span>orçamento final do Funcitec em 2025, após suplementações<sup><a id="c-68-1" href="#ref-68">68</a></sup></span></div>
+<div><b>10 níveis</b><span>de bolsa em projetos de governo (BPIG), de R$ 300 a R$ 10 mil por mês<sup><a id="c-65-1" href="#ref-65">65</a></sup></span></div>
+</div>
+<p class="note">Valores públicos, citados como aparecem nas fontes. O relatório do Funcitec de 2025 tem números que não fecham entre si (empenhado, pago e executado), então vale confirmar com a Fapes antes de usar em documento oficial.</p>
+</div></div>
+
+<div class="band alt"><div class="wrap">
+<h2>Caminhos que já existem no estado</h2>
+<p>Os três são operados pela Fapes. Podem ser combinados, e a escolha depende do tipo de projeto, do prazo e de quem paga.</p>
+<div class="doors">
+<article class="door">
+<span class="dk">Projetos de governo com bolsas</span>
+<b>Como o IJSN trabalha</b>
+<span>Um órgão propõe à Fapes um projeto ligado a uma política pública, e a Fapes paga bolsas a quem trabalha nele. O órgão que pede o projeto entra com o recurso, do próprio orçamento ou de um projeto aprovado no Funcitec/MCI. Os bolsistas são escolhidos por edital público.<sup><a id="c-65-2" href="#ref-65">65</a></sup></span>
+<span class="ex2">O IJSN usa esse caminho para estudar e avaliar programas, como o Caminhos da Inovação, de 2026, e o Qualificar ES, este com a Secti.<sup><a id="c-70-1" href="#ref-70">70</a>, <a id="c-71-1" href="#ref-71">71</a></sup> Outros estados fazem o mesmo para suas secretarias.<sup><a id="c-75-1" href="#ref-75">75</a>, <a id="c-76-1" href="#ref-76">76</a></sup></span>
+</article>
+<article class="door">
+<span class="dk">Projetos no Funcitec/MCI</span>
+<b>Subconta ligada à Mobilização Capixaba pela Inovação</b>
+<span>Órgãos públicos podem propor projetos.<sup><a id="c-66-1" href="#ref-66">66</a></sup> A proposta recebe nota do Comitê Gestor da MCI, passa pela Fapes e é decidida pelo Comitê Diretivo, presidido pela Secti.</span>
+<span class="ex2">Pelo menos metade do dinheiro da subconta vai para subvenção a empresas.<sup><a id="c-67-1" href="#ref-67">67</a></sup></span>
+</article>
+<article class="door">
+<span class="dk">Editais da Fapes</span>
+<b>Fomento ao ecossistema</b>
+<span>O Funcitec, criado em 1993, financia bolsas, pesquisa, inovação e extensão por editais.<sup><a id="c-77-1" href="#ref-77">77</a>, <a id="c-68-2" href="#ref-68">68</a></sup> Uma possibilidade é parte das chamadas conversar com as missões, como IA aplicada ou logística.</span>
+<span class="ex2">Exemplo de escala: o edital Nova Economia Capixaba, do Funcitec/MCI, tem R$ 40 milhões para inovação em empresas.<sup><a id="c-78-1" href="#ref-78">78</a></sup></span>
+</article>
+</div>
+<h3 style="margin-top:22px">Em 2025, o Funcitec pagou mais em bolsas e inovação</h3>
+<div class="scroll"><table class="stack" style="max-width:640px">
+<thead><tr><th>Ação</th><th>Pago em 2025</th></tr></thead>
+<tbody>
+<tr><td data-l="Ação">Bolsas</td><td data-l="Pago">R$ 86,9 mi</td></tr>
+<tr><td data-l="Ação">Inovação</td><td data-l="Pago">R$ 72,5 mi</td></tr>
+<tr><td data-l="Ação">Pesquisa</td><td data-l="Pago">R$ 61,2 mi</td></tr>
+<tr><td data-l="Ação">Nossa Bolsa (ensino superior)</td><td data-l="Pago">R$ 43,3 mi</td></tr>
+<tr><td data-l="Ação">Extensão</td><td data-l="Pago">R$ 16,2 mi</td></tr>
+<tr><td data-l="Ação">Difusão</td><td data-l="Pago">R$ 9,7 mi</td></tr>
+<tr><td data-l="Ação">Administração</td><td data-l="Pago">R$ 3,4 mi</td></tr>
+</tbody></table></div>
+<p class="note">Fonte: relatório de gestão do Funcitec de 2025, tabela de valores pagos por ação.<sup><a id="c-68-3" href="#ref-68">68</a></sup> Arredondado.</p>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2>Bolsas ajudam a formar equipe, mas política pública não deve depender delas</h2>
+<p class="lead">Projetos com bolsas podem trazer gente qualificada para tarefas com começo, meio e fim, sem criar cargos. Mas a bolsa existe para pesquisa e formação, não para sustentar a operação de uma política. Algumas perguntas ajudam a ver quando ela faz sentido.</p>
+<div class="pgrid g2">
+<div class="pc"><b>Há um produto e um prazo?</b>Estudos, diagnósticos, avaliações e pilotos se encaixam melhor que rotinas contínuas.</div>
+<div class="pc"><b>A função decide ou assina?</b>Quem decide, assina atos ou responde pelo orçamento tende a ficar com servidores e cargos.</div>
+<div class="pc"><b>A função vai continuar depois do projeto?</b>Se sim, vale pensar desde o início em como o conhecimento passa para a equipe permanente.</div>
+<div class="pc"><b>Quem paga?</b>Bolsa em projeto de governo usa recurso do órgão que pede o projeto.<sup><a id="c-65-3" href="#ref-65">65</a></sup> Não é dinheiro novo; precisa estar no orçamento.</div>
+</div>
+<p class="note" style="margin-top:12px">Servidores podem receber esse tipo de bolsa com autorização da chefia, e nesse caso recebem 60% do valor do nível.<sup><a id="c-65-4" href="#ref-65">65</a></sup> O TCU já apontou casos em que bolsas pagas de forma contínua viravam, na prática, pagamento por serviço.<sup><a id="c-74-1" href="#ref-74">74</a></sup></p>
+</div></div>
+
+<div class="band alt"><div class="wrap">
+<h2>Fontes possíveis conforme a solução amadurece</h2>
+<p>Quadro ilustrativo, para orientar a conversa. Cada missão pode combinar fontes de um jeito diferente.</p>
+<div class="lad">
+<div class="cap"><span class="lv2">Capacidade</span><b>Equipe e diagnóstico</b><ul><li>Projetos de governo com bolsas</li><li>Projetos do Funcitec/MCI</li><li>Orçamento da Secti no PPA</li></ul></div>
+<div><span class="lv2">TRL 1 a 3</span><b>Ideia e prova de conceito</b><ul><li>Editais de pesquisa e bolsas da Fapes</li><li>Bolsas e chamadas federais (CNPq, Capes)</li></ul></div>
+<div><span class="lv2">TRL 4 a 6</span><b>Protótipo validado</b><ul><li>Subvenção Fapes e Finep, como o Tecnova III, com até R$ 400 mil por empresa<sup><a id="c-72-1" href="#ref-72">72</a></sup></li><li>Centelha, com recursos da Finep e da Fapes<sup><a id="c-73-1" href="#ref-73">73</a></sup></li><li>Editais do Funcitec/MCI</li></ul></div>
+<div><span class="lv2">TRL 7 a 9</span><b>Em operação e escala</b><ul><li>CPSI e encomenda tecnológica, pagas pelo órgão que compra</li><li>De 3 a 4 CPSI previstos para assinatura neste ano (previsão, a confirmar)</li><li>Capital do Funses 1<sup><a id="c-57-3" href="#ref-57">57</a></sup></li><li>Crédito Finep e BNDES; Lei do Bem para empresas que fazem P&amp;D</li></ul></div>
+</div>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2>Propriedade intelectual dos primeiros contratos</h2>
+<p class="lead">Estão previstos de 3 a 4 CPSI para assinatura neste ano (previsão, a confirmar). Cada contrato precisa dizer quem é titular da propriedade intelectual do que for criado. Royalties são uma possibilidade, não uma fonte garantida.</p>
+<h3 style="margin-top:20px">O que a lei já prevê</h3>
+<div class="pgrid g2">
+<div class="pc"><b>O contrato define a titularidade</b>No CPSI, a lei exige dizer quem é titular da propriedade intelectual.<sup><a id="c-81-1" href="#ref-81">81</a></sup> Na encomenda federal, se o contrato for omisso, ela fica com o contratante; também pode ser cedida à empresa, com compensação e reversão se a empresa não comercializar.<sup><a id="c-80-1" href="#ref-80">80</a></sup> É decreto federal: não vale por si para o estado.</div>
+<div class="pc"><b>A lei estadual tem regra própria</b>Pelo texto que consultei, a LC 642/2012 deixa com órgãos e entidades do estado a propriedade intelectual de contratos de encomenda (art. 23, § 5º).<sup><a id="c-82-1" href="#ref-82">82</a></sup> O estado também já tem um contrato de fomento para testar solução inovadora, a LC 929/2019.<sup><a id="c-83-1" href="#ref-83">83</a></sup> A revisão prevista da LC 642 é a hora de alinhar tudo com a PGE.</div>
+<div class="pc"><b>Licenciar pode gerar receita</b>Uma ICT pode licenciar o que criou. Licença exclusiva exige edital, e criação de relevante interesse público só pode ser licenciada sem exclusividade.<sup><a id="c-79-1" href="#ref-79">79</a>, <a id="c-82-2" href="#ref-82">82</a></sup> Os ganhos são royalties e outras receitas, já descontado o custo de proteger.<sup><a id="c-79-2" href="#ref-79">79</a></sup></div>
+<div class="pc"><b>A receita volta para a inovação</b>O dinheiro é receita própria da ICT e só pode ser usado em pesquisa, desenvolvimento e inovação. O criador tem direito a de 5% a um terço dos ganhos.<sup><a id="c-79-3" href="#ref-79">79</a>, <a id="c-82-3" href="#ref-82">82</a></sup></div>
+</div>
+<p class="note" style="margin-top:12px">A Lei 10.973 foi lida no texto original de 2004, e a LC 642 em portal de terceiros. Antes de qualquer decisão, conferir as versões atuais e ouvir a PGE.</p>
+<div class="nitbox">
+<h3>Cláusulas a combinar com a PGE nos primeiros CPSI</h3>
+<p style="margin:0 0 8px">Os contratos previstos para este ano já definem esse futuro. Uma minuta de cláusulas, feita com a PGE, poderia cobrir:</p>
+<ul>
+<li>quem é o titular da propriedade intelectual;</li>
+<li>licença de uso ao estado e direito de reuso por qualquer órgão estadual;</li>
+<li>relatório de propriedade intelectual a cada entrega;</li>
+<li>reversão dos direitos se o fornecedor não comercializar;</li>
+<li>tratamento de software, dados e modelos treinados.</li>
+</ul>
+</div>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2>Pontos a considerar</h2>
+<div class="pgrid g2">
+<div class="pc"><b>O MCI prioriza o setor produtivo</b>Metade ou mais da subconta vai para subvenção a empresas.<sup><a id="c-67-2" href="#ref-67">67</a></sup> Projetos de governo disputam o restante e tendem a precisar mostrar ganho para o ecossistema.</div>
+<div class="pc"><b>Papéis da Secti</b>A Secti preside o Comitê Diretivo do Funcitec/MCI.<sup><a id="c-67-3" href="#ref-67">67</a></sup> Se ela também propuser projetos, vale pensar em como tornar a decisão transparente.</div>
+<div class="pc"><b>Orçamento e PPA</b>Qualquer caminho depende de recurso previsto. O PPA do novo governo é a principal janela.</div>
+<div class="pc"><b>Dependência de uma fonte só</b>Concentrar tudo no Funcitec deixa a política exposta a cortes. Fontes federais e o orçamento dos órgãos compradores diversificam.</div>
+</div>
+</div></div>
+
+<div class="band alt"><div class="wrap">
+<h2>Perguntas em aberto para conversar com os parceiros</h2>
+<ul class="finds">
+<li><b>Com a Fapes:</b> quais projetos com bolsa já existem na Secti e no IJSN, e quando terminam? Faz sentido um projeto para o diagnóstico e a linha de base?</li>
+<li><b>Com a PGE e o controle interno:</b> até onde vai o uso de bolsas em projetos de governo sem caracterizar substituição de servidores?</li>
+<li><b>Com o Comitê Diretivo do Funcitec/MCI:</b> há espaço para projetos ligados às missões, como o piloto de IA?</li>
+<li><b>Com os órgãos compradores:</b> quem tem orçamento para comprar inovação nas áreas das missões?</li>
+<li><b>Com a PGE, sobre propriedade intelectual:</b> quem fica com a propriedade intelectual nos CPSI estaduais, entre a LC 642 e as regras federais, e qual minuta de cláusulas usar nos contratos deste ano?</li>
+</ul>
+<div class="next"><a href="#plano">← Plano</a><a href="#evidencias">Evidências →</a></div>
+</div></div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:20px 36px}
+.finds{margin:0;padding:0;list-style:none;display:grid;gap:14px}.finds li{border-left:3px solid var(--slate);padding-left:14px}.finds b{display:block}
+.mx{display:grid;grid-template-columns:2.2em minmax(0,1fr) minmax(0,1fr);gap:8px;max-width:820px}
+.mx .q{border:1px solid var(--line);border-radius:8px;padding:14px 16px;min-height:112px}.mx .q b{display:block;margin-bottom:4px}.mx .q span{font-size:14.5px;color:var(--mute)}
+.mx .q.best{background:var(--slate);border-color:var(--slate);color:var(--onslate)}.mx .q.best span{color:inherit;opacity:.85}
+.mx .ylab{grid-row:1/3;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:13.5px;font-weight:700;color:var(--mute)}
+.mx .xl{font-size:13.5px;font-weight:700;color:var(--mute);text-align:center}
+</style>
+<section class="view" id="v-evidencias" data-view="evidencias">
+<div class="band"><div class="wrap two">
+<div>
+<h1>Diversificar a partir do que o estado já sabe fazer</h1>
+<p>A economia capixaba cresceu com mineração, siderurgia, petróleo e gás, celulose e portos. Um pesquisador da Ufes que estudou essa trajetória avalia que o modelo dá sinais de esgotamento e defende uma política voltada a aumentar a complexidade econômica.<sup><a id="c-20-2" href="#ref-20">20</a>, <a id="c-23-2" href="#ref-23">23</a></sup></p>
+<p>Na reunificação alemã, regiões cujo conhecimento complementava o do Leste atraíram inventores de lá, patentearam mais e tiveram aumento de renda, sobretudo nas ocupações ligadas às áreas inovadoras.<sup><a id="c-1-2" href="#ref-1">1</a></sup> A pergunta para o ES é onde o estado tem base para combinar conhecimento de fora.</p>
+</div>
+<ul class="finds">
+<li><b>As regiões se diversificam em atividades próximas às que já têm,</b> inclusive no Brasil.<sup><a id="c-2-2" href="#ref-2">2</a>, <a id="c-5-3" href="#ref-5">5</a></sup></li>
+<li><b>Conhecimento externo rende mais quando é parecido com a base local,</b> e isso pesa mais onde a capacidade de inovar é menor.<sup><a id="c-3-2" href="#ref-3">3</a>, <a id="c-4-2" href="#ref-4">4</a></sup></li>
+<li><b>Pessoas que se mudam levam conhecimento.</b><sup><a id="c-8-1" href="#ref-8">8</a>, <a id="c-9-1" href="#ref-9">9</a></sup></li>
+<li><b>No Brasil, dados de emprego medem a base de conhecimento melhor que as exportações.</b><sup><a id="c-6-2" href="#ref-6">6</a></sup></li>
+<li><b>Os ganhos tendem a se concentrar nos mais qualificados.</b><sup><a id="c-10-2" href="#ref-10">10</a>, <a id="c-11-1" href="#ref-11">11</a></sup></li>
+</ul>
+</div></div>
+<div class="band alt"><div class="wrap two">
+<div>
+<h2>O mapa de oportunidades cruza viabilidade e retorno</h2>
+<p><b>Viabilidade</b> é a proximidade com o que o ES já faz; <b>retorno</b> é a complexidade da atividade.<sup><a id="c-13-1" href="#ref-13">13</a></sup> Áreas complexas e distantes só valem com redes externas; no Brasil, ligações entre regiões só ajudam a partir de certa intensidade.<sup><a id="c-7-1" href="#ref-7">7</a></sup></p>
+<p>Nenhuma área vira missão sem passar por oficinas com os atores, como fez Pernambuco.<sup><a id="c-14-1" href="#ref-14">14</a></sup></p>
+</div>
+<div class="mx" role="img" aria-label="Matriz de viabilidade e retorno">
+<div class="ylab">mais perto da base do ES ↑</div>
+<div class="q"><b>Consolidar</b><span>Baixo risco e baixo ganho.</span></div>
+<div class="q best"><b>Apostas prioritárias</b><span>Próximas da base e complexas. Viram missões.</span></div>
+<div class="q"><b>Evitar</b><span>Distantes e pouco complexas.</span></div>
+<div class="q"><b>Longo prazo</b><span>Exigem parcerias externas e talentos.</span></div>
+<div></div><div class="xl">menos complexas</div><div class="xl">mais complexas →</div>
+</div>
+</div>
+<div class="wrap"><div class="next"><a href="#financiamento">← Financiamento</a><a href="#riscos">Riscos e indicadores →</a></div></div></div>
+</section>
+
+<section class="view" id="v-riscos" data-view="riscos">
+<div class="band"><div class="wrap">
+<h1>O maior risco é a política virar apoio a quem já é forte</h1>
+<p class="lead">Agências próximas da indústria ganham informação, mas correm risco de captura.<sup><a id="c-21-1" href="#ref-21">21</a></sup> A OCDE também aponta conflito de papéis quando quem coordena avalia os próprios resultados.<sup><a id="c-17-3" href="#ref-17">17</a></sup></p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Risco</th><th>Como aparece</th><th>Salvaguarda</th></tr></thead>
+<tbody>
+<tr><td>Captura pelos setores dominantes</td><td>Prioridades viram subsídio a quem já é forte</td><td>Critérios publicados antes; parcela mínima da carteira para apostas complexas</td></tr>
+<tr><td>Captura nas oficinas</td><td>Só participam os atores de sempre</td><td>Convocação aberta, com pequenas empresas, startups e o interior</td></tr>
+<tr><td>Silos entre os eixos</td><td>Interno e externo voltam a operar separados</td><td>Missões e Comitê únicos; compras públicas como elo</td></tr>
+<tr><td>Apoio sem fim</td><td>Instrumentos continuam sem resultado</td><td>Metas, prazo de revisão e regra de saída; decisão em 18 meses no piloto</td></tr>
+<tr><td>Ciclo político</td><td>A troca de gestão interrompe o processo</td><td>Metas registradas no PCTI-ES e em orçamento aprovado; decisões formais do Concitec</td></tr>
+<tr><td>Equipe dependente de bolsas</td><td>Funções permanentes ficam com bolsistas e o conhecimento sai com eles</td><td>Bolsa ligada a projetos com produto e prazo; atenção à passagem de conhecimento quando a função for permanente</td></tr>
+<tr><td>Ganhos concentrados</td><td>Só os mais qualificados ganham</td><td>Qualificação para ocupações próximas; renda acompanhada por ocupação</td></tr>
+</tbody></table></div>
+</div></div>
+<div class="band alt"><div class="wrap">
+<h2>Os indicadores acompanham a trajetória até 2035</h2>
+<p>Metas numéricas só depois da linha de base. A RAIS teve quebra de série na passagem para o eSocial. Efeitos sobre emprego podem ser passageiros.<sup><a id="c-12-1" href="#ref-12">12</a></sup></p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Indicador</th><th>Eixo</th><th>Fonte</th></tr></thead>
+<tbody>
+<tr><td>Complexidade econômica das regiões do ES</td><td>Comum</td><td>RAIS</td></tr>
+<tr><td>Renda por ocupação nas áreas das missões</td><td>Comum</td><td>RAIS</td></tr>
+<tr><td>Posição no ranking ABEP-TIC (12º em 2025)</td><td>Comum</td><td>ABEP-TIC</td></tr>
+<tr><td>Processos com triagem por IA e sistemas com avaliação de impacto</td><td>Interno</td><td>Secti</td></tr>
+<tr><td>Servidores formados em governança de IA</td><td>Interno</td><td>Secti</td></tr>
+<tr><td>Pilotos por faixa de TRL e empresas com projeto apoiado</td><td>Externo</td><td>Secti e Fapes</td></tr>
+<tr><td>Intensidade das colaborações externas</td><td>Externo</td><td>OpenAlex, INPI</td></tr>
+</tbody></table></div>
+<div class="next"><a href="#evidencias">← Evidências</a><a href="#referencias">Referências →</a></div>
+</div></div>
+</section>
+
+<style>
+.refs{font-size:14.5px;padding-left:24px;columns:2 26em;column-gap:40px}.refs li{margin-bottom:8px;break-inside:avoid}
+.lim{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:26px;max-width:920px}
+</style>
+<section class="view" id="v-referencias" data-view="referencias">
+<div class="band"><div class="wrap">
+<div class="lim"><h3>Limites desta proposta</h3><p style="margin:0">Prazos, papéis institucionais e tamanhos de equipe são sugestões, não validadas com os órgãos citados. A evidência brasileira sobre proximidade e complexidade é correlacional, e não há estudo causal que ligue complementaridade de conhecimento a renda no Brasil. Partir do que o estado já sabe fazer é o caminho mais provável, mas há indício de que conexões entre atores diferentes ajudam sobretudo a entrar em atividades não relacionadas às existentes<sup><a id="c-85-1" href="#ref-85">85</a></sup>; esse indício vem de províncias italianas e de regiões europeias, não do Brasil. Parte das referências foi lida apenas pelo resumo.</p></div>
+<style>
+.cflash{animation:cflash 2.4s ease-out}
+@keyframes cflash{0%,30%{background:color-mix(in srgb,var(--key) 55%,transparent)}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){.cflash{animation:none;outline:3px solid var(--key)}}
+.rmap{--artigo:light-dark(#2f5f8a,#7fb0dc);--relatorio:light-dark(#1d7a6c,#5cc4b2);--norma:light-dark(#a3620a,#e3a44a);--noticia:light-dark(#7a6a8c,#b3a3c6);margin:0 0 34px}
+.rmap h2{margin:0 0 6px}
+.rmap .lead{margin:0 0 14px;max-width:820px}
+.rmap .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.rmap .bar button{font:inherit;font-size:14px;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.rmap .bar button[aria-pressed="false"]{opacity:.45}
+.rmap .bar button:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.rmap .bar .rst{margin-left:auto}
+.rmap .sw{width:11px;height:11px;display:inline-block}
+.rmap .stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+@media(max-width:900px){.rmap .stage{grid-template-columns:1fr}}
+.rmap svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:var(--panel);touch-action:manipulation}
+.rmap .ed{stroke:var(--mute);stroke-opacity:.28;stroke-width:1}
+.rmap .ed.hi{stroke:var(--ink);stroke-opacity:.8;stroke-width:1.6}
+.rmap .nd{cursor:pointer}
+.rmap .nd:focus{outline:none}
+.rmap .nd:focus-visible .sh{stroke:var(--ink);stroke-width:3}
+.rmap .ab .sh{fill:var(--slate);stroke:var(--bg);stroke-width:2}
+.rmap .ab text{pointer-events:none;fill:var(--ink);font-size:13px;font-weight:700;paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.rmap .rf .sh{stroke:var(--bg);stroke-width:1.2}
+.rmap .rf text{fill:var(--ink);font-size:11px;paint-order:stroke;stroke:var(--panel);stroke-width:3px;display:none;pointer-events:none}
+.rmap .rf.lab text{display:block}
+.rmap .dim{opacity:.12}
+.rmap .off{display:none}
+.rmap .info{border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14.5px;background:var(--bg);min-height:120px}
+.rmap .info h3{margin:0 0 8px;font-size:16px}
+.rmap .info .k{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:12px 0 4px}
+.rmap .info ul{margin:0;padding-left:18px}
+.rmap .info li{margin-bottom:4px}
+.rmap .tip{font-size:13px;color:var(--mute);margin-top:8px}
+</style>
+<div class="rmap" id="refmap">
+<h2>Mapa das referências</h2>
+<p class="lead">Cada círculo escuro é uma aba do site; os pontos coloridos são as referências que ela cita. Referências ligadas a várias abas sustentam mais de uma parte do argumento. Clique numa aba ou numa referência para ver as ligações e ir ao trecho em que é usada.</p>
+<div class="bar" role="group" aria-label="Filtrar por tipo de fonte">
+<button type="button" data-t="artigo" aria-pressed="true"><span class="sw" style="background:var(--artigo);border-radius:50%"></span>Artigo ou estudo</button>
+<button type="button" data-t="relatorio" aria-pressed="true"><span class="sw" style="background:var(--relatorio);transform:rotate(45deg)"></span>Relatório ou documento oficial</button>
+<button type="button" data-t="norma" aria-pressed="true"><span class="sw" style="background:var(--norma)"></span>Lei ou norma</button>
+<button type="button" data-t="noticia" aria-pressed="true"><span class="sw" style="background:var(--noticia);clip-path:polygon(50% 0,100% 100%,0 100%)"></span>Notícia ou página de governo</button>
+<button type="button" class="rst">Limpar seleção</button>
+</div>
+<div class="stage">
+<svg id="rmsvg" viewBox="0 0 900 640" role="img" aria-label="Mapa de ligações entre as abas do site e as referências citadas. A lista completa está abaixo."></svg>
+<div class="info" id="rminfo" aria-live="polite"><h3>Nada selecionado</h3><p style="margin:0">Passe o mouse ou clique num ponto. A lista completa continua abaixo do mapa.</p><p class="tip" id="rmsum"></p></div>
+</div>
+</div>
+
+<h1>Referências</h1>
+<ol class="refs">
+<li id="ref-1" data-t="artigo">Önder, A. S.; Schweitzer, S.; Tcaci, O. (2024). <i>Innovation and Regional Development: The Impact of Patenting on Labor Market Outcomes</i>. Portsmouth Business School, Working Paper 2024-07.</li>
+<li id="ref-2" data-t="artigo">Boschma, R. (2017). <a href="https://doi.org/10.1080/00343404.2016.1254767">Relatedness as driver of regional diversification</a>. <i>Regional Studies</i>.</li>
+<li id="ref-3" data-t="artigo">Miguélez, E.; Moreno, R. (2018). <a href="https://doi.org/10.1080/00343404.2017.1360478">Relatedness, external linkages and regional innovation in Europe</a>. <i>Regional Studies</i>.</li>
+<li id="ref-4" data-t="artigo">Xiao, J.; Boschma, R.; Andersson, M. (2018). <a href="https://doi.org/10.1080/00130095.2018.1444989">Industrial diversification in Europe: the differentiated role of relatedness</a>. <i>Economic Geography</i>.</li>
+<li id="ref-5" data-t="artigo">Françoso, M. S.; Boschma, R.; Vonortas, N. S. (2023). <a href="https://doi.org/10.1111/grow.12702">Regional diversification in Brazil: the role of relatedness and complexity</a>. <i>Growth and Change</i>.</li>
+<li id="ref-6" data-t="artigo">Cardoso, B. F. et al. (2024). <a href="https://doi.org/10.1371/journal.pone.0313945">Did industrial and export complexity drive regional economic growth in Brazil?</a> <i>PLoS ONE</i>.</li>
+<li id="ref-7" data-t="artigo">Françoso, M. S.; De Lima Avanci, V.; Vonortas, N. S. (2025). <a href="https://doi.org/10.1080/13662716.2025.2518190">Regional capabilities and co-invention networks for technological diversification</a>. <i>Industry and Innovation</i>.</li>
+<li id="ref-8" data-t="artigo">Bahar, D. et al. (2024). <a href="https://doi.org/10.1016/j.jdeveco.2024.103357">Global mobile inventors</a>. <i>Journal of Development Economics</i>.</li>
+<li id="ref-9" data-t="artigo">Breschi, S.; Lissoni, F. (2009). <a href="https://doi.org/10.1093/jeg/lbp008">Mobility of skilled workers and co-invention networks</a>. <i>Journal of Economic Geography</i>.</li>
+<li id="ref-10" data-t="artigo">Oliveira, B. V. et al. (2024). <a href="https://consensus.app/papers/details/w:708d355e-b577-4a22-b0c5-df3e569c75a1/">Innovation and wage inequalities: evidence from Brazilian regions</a>. <i>Growth and Change</i>.</li>
+<li id="ref-11" data-t="artigo">Lee, N.; Rodríguez-Pose, A. (2012). <a href="https://consensus.app/papers/details/w:f72c7319-50a9-4c8d-909a-1f8182a807d3/">Innovation and spatial inequality in Europe and USA</a>. <i>Journal of Economic Geography</i>.</li>
+<li id="ref-12" data-t="artigo">Ioramashvili, C. (2024). <a href="https://doi.org/10.1016/j.respol.2024.105021">Technological invention and local labour markets</a>. <i>Research Policy</i>.</li>
+<li id="ref-13" data-t="artigo">Balland, P.-A. et al. (2019). <a href="https://doi.org/10.1080/00343404.2018.1437900">Smart specialization policy in the European Union</a>. <i>Regional Studies</i>.</li>
+<li id="ref-14" data-t="artigo">Pinto, H. et al. (2019). <a href="https://www.redalyc.org/journal/6417/641769693004/641769693004.pdf">Especialização inteligente e a descoberta empreendedora em Pernambuco</a>. <i>Revista Brasileira de Inovação</i>.</li>
+<li id="ref-15" data-t="artigo">Janssen, M. J. et al. (2021). <a href="https://consensus.app/papers/details/w:6db0ace3-3380-4308-abfa-cded480c63b1/">The promises and premises of mission-oriented innovation policy</a>. <i>Science and Public Policy</i>.</li>
+<li id="ref-16" data-t="artigo">Wesseling, J. H. et al. (2023). <a href="https://consensus.app/papers/details/w:f08b7e5a-68d7-474c-aa63-3d3c29556304/">Towards a Mission-oriented Innovation Systems approach</a>. <i>PLOS Sustainability and Transformation</i>.</li>
+<li id="ref-17" data-t="relatorio">OCDE (2024). <a href="https://doi.org/10.1787/898bca89-en">Designing effective governance to enable mission success</a>. OECD STI Policy Papers, n. 168.</li>
+<li id="ref-18" data-t="relatorio">Kattel, R. (2022). <a href="https://consensus.app/papers/details/w:6522939f-0453-4646-8558-9005aab9ecb1/">Dynamic capabilities of the public sector</a>. Ipea, Discussion Paper 267.</li>
+<li id="ref-19" data-t="artigo">Ng, H. Y. et al. (2022). <a href="https://consensus.app/papers/details/w:2b6f1f86-b7f5-4c0a-92f3-5e6731f4d991/">The role of intermediaries in nurturing innovation ecosystems</a>. <i>Science and Public Policy</i>.</li>
+<li id="ref-20" data-t="artigo">Caçador, S. B. (2024). <a href="https://repositorio.ufes.br/server/api/core/bitstreams/6d8a1e54-3003-4400-8978-052d46b7b8c8/content">Instituições, economia do conhecimento e crescimento econômico: uma análise da evolução recente da economia do Espírito Santo</a>. Tese, Ufes.</li>
+<li id="ref-21" data-t="artigo">Breznitz, D.; Ornston, D.; Samford, S. (2018). <a href="https://consensus.app/papers/details/w:b9214128-0612-4046-b86d-d8affd0d06d7/">Mission critical: the ends, means, and design of innovation agencies</a>. <i>Industrial and Corporate Change</i>.</li>
+<li id="ref-22" data-t="relatorio">Larrue, P. (2021). <a href="https://doi.org/10.1787/3f6c76a4-en">The design and implementation of mission-oriented innovation policies</a>. OECD STI Policy Papers, n. 100.</li>
+<li id="ref-23" data-t="noticia">Caçador, S. B. <a href="https://www.agazeta.com.br/colunas/savio-bertochi-cacador/como-turbinar-o-crescimento-economico-do-espirito-santo-0623">Como turbinar o crescimento econômico do Espírito Santo?</a> Coluna em <i>A Gazeta</i>.</li>
+<li id="ref-24" data-t="artigo">Uyarra, E. et al. (2020). <a href="https://doi.org/10.1016/j.respol.2019.103844">Public procurement, innovation and industrial policy</a>. <i>Research Policy</i>.</li>
+<li id="ref-25" data-t="artigo">Wanzenböck, I.; Frenken, K. (2020). <a href="https://doi.org/10.1016/j.glt.2020.02.002">The subsidiarity principle in innovation policy for societal challenges</a>. <i>Global Transitions</i>.</li>
+<li id="ref-26" data-t="artigo">Rodrik, D. (2004). <a href="https://consensus.app/papers/details/w:31225a80-83ca-43d6-9ece-b5f3c071fdf3/">Industrial policy for the twenty-first century</a>. SSRN.</li>
+<li id="ref-27" data-t="artigo">Juhász, R.; Lane, N.; Rodrik, D. (2023). <a href="https://consensus.app/papers/details/w:862504ec-0b74-4c0c-86de-aa23c01098d2/">The new economics of industrial policy</a>. SSRN.</li>
+<li id="ref-28" data-t="artigo">Castelnovo, P. et al. (2022). <a href="https://consensus.app/papers/details/w:6eec2aa7-c322-4578-a14e-272196f79b55/">A quasi-experimental design to assess the innovative impact of public procurement</a>. <i>Technovation</i>.</li>
+<li id="ref-29" data-t="artigo">Crespi, G. et al. (2022). <a href="https://consensus.app/papers/details/w:e64e00e4-a203-40ef-a159-0b5eca9ed000/">Supply-side versus demand-side innovation policies in Peru</a>.</li>
+<li id="ref-30" data-t="artigo">Caravella, S. et al. (2020). <a href="https://consensus.app/papers/details/w:bb1f490b-fc72-49f1-931b-c3728d1cf04b/">The role of public procurement as innovation lever: evidence from Italian manufacturing firms</a>. <i>Economics of Innovation and New Technology</i>.</li>
+<li id="ref-31" data-t="artigo">Radičić, D. (2019). <a href="https://consensus.app/papers/details/w:d5877d9e-2a3f-4613-8161-2e829300a695/">Effectiveness of public procurement of innovation versus supply-side innovation measures</a>. <i>Science and Public Policy</i>.</li>
+<li id="ref-32" data-t="artigo">Dai, X. et al. (2020). <a href="https://consensus.app/papers/details/w:c598e1e2-e781-42e1-8ffd-ef62c6185778/">Direct demand-pull and indirect certification effects of public procurement for innovation</a>. <i>Technovation</i>.</li>
+<li id="ref-33" data-t="artigo">Mohammadi, M. et al. (2026). <a href="https://consensus.app/papers/details/w:67dd52dc-a7bf-4d1d-8219-2c0afabcb5a8/">Intellectual contours of industrial policy research in development studies</a>. <i>Journal of Economic Policy Reform</i>.</li>
+<li id="ref-34" data-t="artigo">Breznitz, D. et al. (2025). <a href="https://consensus.app/papers/details/w:c176546b-1a58-482e-9d4c-02d307e6a8ff/">Industrial policy revisited</a>. <i>Annual Review of Political Science</i>.</li>
+<li id="ref-35" data-t="relatorio">Proposta de modelo integrado de CT&amp;I e transformação digital orientado por missões para a Secti (documento de trabalho, 2026), com base nos rankings CLP e ABEP-TIC de 2025.</li>
+<li id="ref-36" data-t="artigo">Di Giulio, M.; Vecchi, G. (2021). <a href="https://doi.org/10.1177/09520767211023283">Implementing digitalization in the public sector: technologies, agency, and governance</a>. <i>Public Policy and Administration</i>.</li>
+<li id="ref-37" data-t="relatorio">OCDE (2025). <i>Governance of ecosystem-driven missions: the case of Impact Innovation Programme in Sweden</i>. Documento técnico, citado no documento de proposta.</li>
+<li id="ref-38" data-t="artigo">Mazzucato, M. (2018). <a href="https://consensus.app/papers/details/w:e03ba308-1437-47b9-9ce1-71309c3a6170/">Mission-oriented innovation policies: challenges and opportunities</a>. <i>Industrial and Corporate Change</i>.</li>
+<li id="ref-39" data-t="relatorio">Larrue, P.; Tõnurist, P.; Jonason, D. (2024). <a href="https://doi.org/10.1787/5e4c3204-en">Monitoring and evaluation of mission-oriented innovation policies: from theory to practice</a>. OECD STI Working Papers, n. 2024/09.</li>
+<li id="ref-40" data-t="noticia">Governo do ES (2024). <a href="https://www.es.gov.br/Noticia/artigo-sobre-projeto-de-inteligencia-artificial-do-governo-do-estado-conquista-premio-nacional">Artigo sobre projeto de inteligência artificial do Governo do Estado conquista prêmio nacional</a>.</li>
+<li id="ref-41" data-t="noticia">Governo do ES (2025). <a href="https://www.es.gov.br/Noticia/governo-lanca-o-programa-espirito-santo-mais-inteligente-para-modernizar-servicos-publicos">Governo lança o programa Espírito Santo Mais Inteligente</a>.</li>
+<li id="ref-42" data-t="noticia">A Gazeta. <a href="https://www.agazeta.com.br/colunas/abdo-filho/gigante-global-quer-construir-parque-eolico-no-mar-de-presidente-kennedy-0323">Gigante global quer construir parque eólico no mar de Presidente Kennedy</a>.</li>
+<li id="ref-43" data-t="noticia">A Gazeta. <a href="https://www.agazeta.com.br/colunas/abdo-filho/petrobras-infraestrutura-de-gas-do-es-servira-de-base-para-o-hidrogenio-0923">Petrobras: infraestrutura de gás do ES servirá de base para o hidrogênio</a>.</li>
+<li id="ref-44" data-t="noticia">eixos. <a href="https://eixos.com.br/hidrogenio/canadense-ammpower-produzira-amonia-verde-no-espirito-santo/">Canadense AmmPower produzirá amônia verde no Espírito Santo</a>.</li>
+<li id="ref-45" data-t="noticia">A Gazeta. <a href="https://www.agazeta.com.br/es/economia/empresas-vao-estudar-uso-de-hidrogenio-verde-na-producao-de-aco-no-es-1023">Empresas vão estudar uso de hidrogênio verde na produção de aço no ES</a>.</li>
+<li id="ref-46" data-t="noticia">Sesa. <a href="https://app.wiki.saude.es.gov.br/pt-br/icepi">ICEPi: Instituto Capixaba de Ensino, Pesquisa e Inovação em Saúde</a>.</li>
+<li id="ref-47" data-t="relatorio">ICEPi. <a href="https://conass.org.br/redecoesp/wp-content/uploads/2021/11/Regimento-do-ICEPi.pdf">Regimento do ICEPi</a>.</li>
+<li id="ref-48" data-t="noticia">Governo do ES (2024). <a href="https://www.es.gov.br/Noticia/mais-municipios-capixabas-estao-a-caminho-de-se-tornarem-cidades-inteligentes">Mais municípios capixabas estão a caminho de se tornarem cidades inteligentes</a>.</li>
+<li id="ref-49" data-t="noticia">Governo do ES. <a href="https://www.es.gov.br/Noticia/venda-nova-do-imigrante-e-oficialmente-a-primeira-cidade-inteligente-do-programa-es-inteligente">Venda Nova do Imigrante é a primeira cidade inteligente do programa ES Inteligente</a>.</li>
+<li id="ref-50" data-t="noticia">Governo do ES (2025). <a href="https://www.es.gov.br/Noticia/ijsn-ufes-e-setor-privado-se-unem-em-pesquisa-para-cidades-inteligentes">IJSN, Ufes e setor privado se unem em pesquisa para cidades inteligentes</a>.</li>
+<li id="ref-51" data-t="noticia">Governo do ES. <a href="https://www.es.gov.br/Noticia/aquaviario-comemora-um-ano-de-atividade-com-marca-de-500-mil-passageiros">Aquaviário comemora um ano de atividade</a>.</li>
+<li id="ref-52" data-t="noticia">Folha Vitória. <a href="https://www.folhavitoria.com.br/economia/vports-anuncia-mudanca-no-comando/">Vports anuncia mudança no comando</a>.</li>
+<li id="ref-53" data-t="noticia">A Gazeta. <a href="https://www.agazeta.com.br/es/economia/porto-central-inicia-nova-obra-para-receber-primeiro-navio-em-2028-1024">Porto Central inicia nova obra para receber primeiro navio em 2028</a>.</li>
+<li id="ref-54" data-t="noticia">Governo do ES. <a href="https://www.es.gov.br/Noticia/incaper-realiza-encontro-de-produtores-de-cafe-conilon-em-marilandia">Incaper realiza encontro de produtores de café conilon</a>.</li>
+<li id="ref-55" data-t="noticia">Governo do ES (2026). <a href="https://www.es.gov.br/Noticia/espirito-santo-ganha-unidade-mista-de-pesquisa-e-inovacao-da-embrapa">Espírito Santo ganha Unidade Mista de Pesquisa e Inovação da Embrapa</a>.</li>
+<li id="ref-56" data-t="noticia">Governo do ES (2025). <a href="https://www.es.gov.br/Noticia/espirito-santo-aprova-programa-para-impulsionar-inovacao-no-agro-capixaba">Espírito Santo aprova programa para impulsionar inovação no agro capixaba</a>.</li>
+<li id="ref-57" data-t="noticia">Folha Vitória (2026). <a href="https://www.folhavitoria.com.br/folha-business/fundo-soberano-do-espirito-santo-startups-investidas-dobraram-faturamento-na-media/">Fundo Soberano do ES: startups investidas dobraram faturamento</a>.</li>
+<li id="ref-58" data-t="noticia">Governo do ES (2024). <a href="https://www.es.gov.br/Noticia/fundo-soberano-ultima-semana-de-inscricoes-para-nova-rodada-de-aceleracao-de-startups-do-funses1">Fundo Soberano: nova rodada de aceleração de startups do Funses 1</a>.</li>
+<li id="ref-59" data-t="noticia">Startupi. <a href="https://startupi.com.br/?p=191883">Findeslab, hub de inovação da Findes e do Senai</a>; A Gazeta, <a href="https://www.agazeta.com.br/artigos/a-industria-avanca-quando-a-inovacao-vira-cultura-1126">A indústria avança quando a inovação vira cultura</a>.</li>
+<li id="ref-60" data-t="noticia">A Gazeta (2023). <a href="https://www.agazeta.com.br/anuario/criatividade-impulsiona-negocios-e-torna-es-berco-de-startups-1223">Criatividade impulsiona negócios e torna ES berço de startups</a>.</li>
+<li id="ref-61" data-t="noticia">Sebrae. <a href="https://www.sebrae.com.br/Sebrae/Portal%20Sebrae/Anexos/Unidades%20Embrapii.pdf">Unidades Embrapii</a>.</li>
+<li id="ref-62" data-t="noticia">Governo do ES (2021). <a href="https://www.es.gov.br/Noticia/rede-inova-cafe-desenvolve-pesquisas-para-maior-qualidade-e-producao-no-estado">Rede Inova Café desenvolve pesquisas</a>.</li>
+<li id="ref-63" data-t="noticia">Governo do ES. <a href="https://www.es.gov.br/Noticia/oportunidade-para-climatechs-de-todo-o-brasil-inscricoes-abertas-para-aceleracao-digital-do-funses-1">Inscrições abertas para aceleração de climatechs do Funses 1</a>.</li>
+<li id="ref-64" data-t="noticia">A Gazeta (2024). <a href="https://www.agazeta.com.br/editorial/porto-central-apos-mais-de-uma-decada-obras-precisam-contar-nova-historia-1124">Porto Central: após mais de uma década, obras precisam contar nova história</a>.</li>
+<li id="ref-65" data-t="norma">Fapes (2023, alterada em 2024). <a href="https://fapes.es.gov.br/Media/fapes/Resolu/Resolu%C3%A7%C3%A3o%20CCAF%20n%C2%BA%20323.2023%20-%20Bolsas%20a%20Projetos%20Institucionais%20de%20Governo%20-%20Alterada%20pela%20Resolu%C3%A7%C3%A3o%20CCAF%20N%C2%BA%20339.2024.pdf">Resolução CCAF nº 323/2023: Bolsas em Projetos Institucionais de Governo (BPIG)</a>.</li>
+<li id="ref-66" data-t="norma">Comitê Diretivo do Funcitec/MCI (2023). <a href="https://secti.es.gov.br/Media/Secti/MCI/Norma_de_Procedimento_Fluxo_MCI-1_VF_ASSINADO.pdf">Norma de Procedimento nº 001: fluxograma de projetos do Funcitec/MCI</a>.</li>
+<li id="ref-67" data-t="norma">Espírito Santo (2025). <a href="https://www.normasbrasil.com.br/norma/decreto-6022-2025-es_477000.html">Decreto nº 6022-R, de 16 de abril de 2025</a>, sobre o Funcitec/MCI e seu Comitê Diretivo.</li>
+<li id="ref-68" data-t="relatorio">Fapes (2026). <a href="https://fapes.es.gov.br/Media/fapes/Relatorio%20Ordenador%20de%20Despesas/RELGES%20FUNCITEC_2025.pdf">Relatório de gestão da UG Funcitec, exercício 2025</a>.</li>
+<li id="ref-69" data-t="noticia">Governo do ES (2026). <a href="https://www.es.gov.br/Noticia/governo-do-estado-anuncia-investimento-recorde-em-ct-i-e-extensao-para-2026">Governo do Estado anuncia investimento recorde em CT&amp;I e extensão para 2026</a>.</li>
+<li id="ref-70" data-t="relatorio">IJSN (2026). <a href="https://ijsn.es.gov.br/Media/IJSN/ProcessosSeletivos/Edital%20N%C2%BA%2005-2026%20-%20IJSN.pdf">Edital nº 05/2026: bolsistas para o projeto Caminhos da Inovação, em parceria com a Fapes</a>.</li>
+<li id="ref-71" data-t="relatorio">Governo do ES (2025). <a href="https://www.es.gov.br/Noticia/ijsn-abre-edital-para-selecao-de-bolsistas-pesquisadores">IJSN abre edital para seleção de bolsistas pesquisadores (Qualificar ES)</a>.</li>
+<li id="ref-72" data-t="noticia">Governo do ES. <a href="https://www.es.gov.br/Noticia/governo-abre-novo-edital-para-desenvolvimento-de-produtos-ou-servicos-inovadores">Governo abre edital do Tecnova III para produtos ou serviços inovadores</a>.</li>
+<li id="ref-73" data-t="noticia">Governo do ES. <a href="https://www.es.gov.br/Noticia/centelha-3-resultado-final-e-divulgado-e-75-ideias-sao-selecionadas">Centelha 3: resultado final divulgado</a>.</li>
+<li id="ref-74" data-t="norma">TCU (2008). <a href="https://proad.ufpa.br/documentos/dcc/AC-2008-002731-AC-PL.pdf">Acórdão nº 2731/2008, Plenário</a>, sobre fundações de apoio e bolsas em projetos.</li>
+<li id="ref-75" data-t="relatorio">Fapesc (2024). <a href="https://fapesc.sc.gov.br/wp-content/uploads/2024/06/edital-24.2024_versao-final-assinado.pdf">Edital nº 24/2024: bolsistas para a Secretaria de Estado da Administração de Santa Catarina</a>.</li>
+<li id="ref-76" data-t="relatorio">Fapeg (2024). <a href="https://goias.gov.br/fapeg/wp-content/uploads/sites/5/2024/02/3__retificacao___02_2024___SGG.pdf">Chamada nº 02/2024: bolsistas para a Secretaria-Geral de Governo de Goiás</a>.</li>
+<li id="ref-77" data-t="norma">Espírito Santo (1993). <a href="https://fapes.es.gov.br/Media/fapes/Importacao/lei-4778-1993-ales.pdf">Lei nº 4.778/1993</a>, que cria o Funcitec.</li>
+<li id="ref-78" data-t="noticia">Governo do ES. <a href="https://www.es.gov.br/Noticia/governo-do-estado-abre-nova-edicao-do-nova-economia-capixaba-edital-da-fapes-que-investe-r-40-milhoes-para-inovacao-de-empresas">Nova edição do Nova Economia Capixaba, edital de R$ 40 milhões</a>.</li>
+<li id="ref-79" data-t="norma">Brasil (2004). <a href="https://legis.senado.leg.br/norma/552849/publicacao/15757584">Lei nº 10.973/2004 (Lei de Inovação)</a>, texto original de 2004. A versão atual, com as mudanças da Lei 13.243/2016, precisa ser conferida.</li>
+<li id="ref-80" data-t="norma">Brasil (2018). <a href="https://www.planalto.gov.br/CCIVIL_03/_Ato2015-2018/2018/Decreto/D9283.htm">Decreto nº 9.283/2018</a>, arts. 27 a 32 (encomenda tecnológica). Decreto federal.</li>
+<li id="ref-81" data-t="norma">Brasil (2021). <a href="https://www.legjur.com/legislacao/art/lec_00001822021-14">Lei Complementar nº 182/2021, art. 14</a>, sobre o CPSI.</li>
+<li id="ref-82" data-t="norma">Espírito Santo (2012). <a href="https://www.normasbrasil.com.br/norma/lei-complementar-642-2012-es_262972.html">Lei Complementar nº 642/2012</a>, em portal de terceiros; alterada pelas LCs 726/2013 e 806/2015. Conferir no Diário Oficial.</li>
+<li id="ref-83" data-t="norma">Espírito Santo (2019). <a href="https://icepi.es.gov.br/Media/ICEPi/Arquivos-ICEPi/Leis/Lei%20Complementar%20nº%20929_2019.pdf">Lei Complementar nº 929/2019</a>, contrato de fomento para teste de solução inovadora.</li>
+<li id="ref-84" data-t="artigo">Cortinovis, N.; Xiao, J.; Boschma, R.; van Oort, F. (2017). <a href="https://doi.org/10.1093/jeg/lbx001">Quality of government and social capital as drivers of regional diversification in Europe</a>. <i>Journal of Economic Geography</i>, 17(6), 1179-1208. Lido pelo resumo.</li>
+<li id="ref-85" data-t="artigo">Antonietti, R.; Boschma, R. (2021). <a href="https://doi.org/10.1093/icc/dtaa052">Social capital, resilience, and regional diversification in Italy</a>. <i>Industrial and Corporate Change</i>, 30(3), 762-777. Lido pelo resumo.</li>
+<li id="ref-86" data-t="artigo">Glückler, J. (2020). <a href="https://doi.org/10.1111/grow.12362">Institutional context and place-based policy: the case of Coventry &amp; Warwickshire</a>. <i>Growth and Change</i>, 51(1), 234-255. Lido pelo resumo.</li>
+</ol>
+<p class="note">Também foram usados como base o documento de proposta do modelo integrado orientado por missões para a Secti, o PCTI-ES (CGEE/OCTI, 2026) e o programa de governo eleito.</p>
+<div class="next"><a href="#riscos">← Riscos e indicadores</a><a href="#inicio">Início →</a></div>
+</div></div>
+</section>
+</main>
+<style>
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;text-decoration:underline dotted var(--slate);text-decoration-thickness:2px;text-underline-offset:3px}
+.term:hover{color:var(--slate)}.term:focus-visible{outline:3px solid var(--key);outline-offset:2px;border-radius:3px}
+#pop{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,#101418 45%,transparent);display:flex;align-items:center;justify-content:center;padding:16px}
+#pop[hidden]{display:none}
+.pbox{background:var(--bg);color:var(--ink);border-radius:14px;max-width:520px;width:100%;padding:20px 22px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.pbox h2{font-size:22px;margin-bottom:8px}.pbox p{margin:0 0 10px}.pbox .ex{color:var(--mute);font-size:15px}
+.pact{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
+.pact a,.pact button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:8px 14px;border-radius:8px;display:inline-flex;align-items:center}
+.pact a{text-decoration:none;color:var(--slate)}.pact button{border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+</style>
+<div id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="pop-t"><div class="pbox"><h2 id="pop-t"></h2><p id="pop-d"></p><p class="ex" id="pop-e"></p><div class="pact"><a href="#proposta" id="pop-all">Ver todos os conceitos</a><button type="button" id="pop-x">Fechar</button></div></div></div>
+
+<script>
+{
+const top={name:'Subsecretário e assessoria',roles:[['Subsecretário',1,1,'Liderança em política de inovação, com trânsito no governo, na academia e nas empresas'],['Analista de políticas públicas e secretaria do Comitê',1,1,'Gestão pública ou economia; escrita de notas técnicas; apoio a colegiados'],['Especialista em monitoramento e avaliação',2,1,'Métodos quantitativos, avaliação de impacto e teoria de mudança'],['Especialista jurídico em CT&I',2,1,'Lei de Inovação, Marco Legal das Startups, Lei 14.133 e convênios'],['Articulador institucional',3,1,'Experiência entre secretarias e negociação de agendas de governo']]};
+const units=[
+ {name:'Gerência de Missões',roles:[['Gerente de Missões',1,1,'Gestão de carteira de projetos estratégicos; conhecimento de políticas orientadas por missão'],['Gestor da missão de IA',2,1,'Projetos complexos com vários órgãos; conhecimento de IA no setor público'],['Gestor da segunda missão',2,1,'Projetos complexos com vários órgãos; conhecimento do setor da missão'],['Gestores das missões 3 a 5',3,3,'Mesmo perfil, com conhecimento do setor de cada missão'],['Analista de planejamento e metas',3,1,'Indicadores, orçamento e PPA']]},
+ {name:'Gerência de Inteligência e Dados',roles:[['Gerente de Inteligência e Dados',1,1,'Economista com experiência em economia regional, complexidade e dados administrativos como a RAIS'],['Cientista de dados',1,1,'Python ou R, SQL, grandes bases públicas e visualização'],['Engenheiro de dados e LGPD',2,1,'Integração de bases, catálogo de dados e proteção de dados pessoais'],['Especialista em IA aplicada',3,1,'Aprendizado de máquina e avaliação de risco algorítmico'],['Analista de indicadores',3,1,'Estatística, painéis e linha de base']]},
+ {name:'Gerência de Inovação no Governo',roles:[['Gerente de Inovação no Governo',1,1,'Coordenação de laboratório de inovação pública; pode vir do LAB.ges'],['Especialista em compras públicas de inovação',2,1,'CPSI, encomenda tecnológica, diálogo competitivo e Lei 14.133'],['Designer de serviço',2,1,'Pesquisa com usuários, prototipagem e serviços públicos'],['Especialista em governança de IA e formação',2,1,'Ética e governança algorítmica; desenho de trilhas de formação de servidores'],['Especialista em living labs e sandbox',3,1,'Experimentação regulatória e parceria com órgãos reguladores'],['Gestor de pilotos e escala',3,1,'Gestão de projetos-piloto e transição para a operação']]},
+ {name:'Gerência de Ecossistema e Desenvolvimento Tecnológico',roles:[['Gerente de Ecossistema',1,1,'Articulação de ecossistemas, hubs e aceleração, com rede no estado'],['Especialista em empreendedorismo e startups',2,1,'Aceleração, incubação e apoio a startups'],['Especialista em internacionalização e talentos',2,1,'Cooperação internacional, programas de mobilidade e inglês fluente'],['Articulador regional de hubs',3,1,'Atuação no interior e em hubs regionais'],['Especialista em maturidade tecnológica (TRL)',3,1,'Avaliação de maturidade tecnológica; engenharia ou gestão de P&D'],['Analista de parcerias e coinvestimento',3,1,'Captação, investimento privado e fundos']]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const G=[
+ ['A proposta',[
+  ['missao','Missão','Objetivo amplo, mensurável e com prazo, voltado a um desafio público, que mobiliza vários órgãos e setores e combina instrumentos diferentes.','Exemplo: adotar e desenvolver IA no governo e nas empresas capixabas, com metas comuns, em 18 meses.',/miss(?:ão|ões)/i],
+  ['moip','Política orientada por missões','Política que organiza órgãos e instrumentos em torno de missões, em vez de distribuir apoio por setor ou por edital isolado.','Em inglês, mission-oriented innovation policy (MOIP). A OCDE distingue três modalidades; esta proposta é a de programa ecossistêmico.',/orientad[ao]s? por miss(?:ão|ões)/i],
+  ['orquestrador','Orquestrador','Órgão público que coordena outros atores em torno de uma missão sem executar tudo sozinho.','Aqui, a Secti orquestra; órgãos compradores, Fapes, empresas e universidades executam partes.',/orquestr(?:a|ador|adora|ar)/i],
+  ['eixos','Dois eixos','O eixo interno cuida da inovação dentro do governo (gestão, serviços, compras). O eixo externo cuida da inovação na economia (empresas, startups, universidades).','As missões atravessam os dois; as compras públicas ligam um ao outro.',/dois eixos|eixo (?:interno|externo)/i],
+  ['carteira','Carteira','Conjunto de missões e instrumentos acompanhados juntos, com decisões formais de entrada, revisão e saída.','Evita que cada programa siga sozinho, sem comparação com os demais.',/carteira/i],
+  ['comite','Comitê de Missões','Instância presidida pelo dirigente da Secti, com a Fapes e os órgãos das missões, que decide prioridades, orçamento e passagem de fase. Reporta-se ao Concitec.','',/Comitê de Missões/],
+  ['teoria','Teoria de mudança','Explicação, passo a passo, de como as ações levam aos resultados esperados, com as premissas que precisam ser verdade.','É revisada periodicamente: no programa sueco, a cada seis meses.',/teoria de mudança/i],
+  ['linha','Linha de base','Medição dos indicadores antes de a política começar. Sem ela, não dá para fixar metas nem saber se houve melhora.','',/linha de base/i]
+ ]],
+ ['Instrumentos',[
+  ['compras','Compras públicas de inovação','Uso do poder de compra do Estado para adquirir ou encomendar soluções novas, criando demanda para empresas e centros de pesquisa.','É o elo entre os dois eixos: o problema do governo vira mercado para o ecossistema.',/compras? públicas? de inovação|compra pública/i],
+  ['cpsi','CPSI','Contrato Público para Solução Inovadora, previsto no Marco Legal das Startups (Lei Complementar 182/2021). O governo contrata o teste de soluções que ainda não existem prontas no mercado e pode depois contratá-las em escala.','',/CPSI/],
+  ['encomenda','Encomenda tecnológica','Contratação de pesquisa e desenvolvimento para resolver um problema técnico específico, com risco tecnológico, prevista no art. 20 da Lei de Inovação (Lei 10.973/2004).','',/encomendas? tecnológicas?/i],
+  ['dialogo','Diálogo competitivo','Modalidade de licitação da Lei 14.133/2021 em que a administração conversa com os interessados para desenvolver alternativas antes de pedir as propostas finais.','',/diálogo competitivo/i],
+  ['living','Living lab','Ambiente real, como um serviço ou um órgão, onde soluções são testadas com os usuários antes de serem adotadas.','',/living labs?/i],
+  ['sandbox','Sandbox regulatório','Regime temporário e supervisionado em que algumas regras são flexibilizadas para testar uma inovação.','',/sandbox(?: regulatório)?/i],
+  ['trl','TRL (maturidade tecnológica)','Escala de 1 a 9 que mede o quanto uma tecnologia está pronta: de 1 a 3, ideia e prova de conceito; de 4 a 6, protótipo validado; de 7 a 9, em operação.','No eixo externo, define qual instrumento apoia cada solução e quando ela passa de fase.',/TRL/],
+  ['avaliacao','Avaliação externa','Avaliação feita por quem não executa a política, para evitar conflito de papéis. Aqui é o segundo passo, depois da avaliação interna da assessoria.','',/avaliação externa/i]
+ ]],
+ ['Diagnóstico',[
+  ['complementaridade','Complementaridade','Quando o conhecimento de uma região se combina com conhecimento de fora para gerar algo que nenhum dos dois faria sozinho.','É a ideia central do estudo sobre a reunificação alemã que inspirou o diagnóstico.',/complementaridades?|conhecimento complementar/i],
+  ['proximidade','Proximidade com a base','Quanto uma atividade nova usa capacidades parecidas com as que a região já tem. Quanto mais próxima, mais viável.','Na literatura, aparece como relatedness.',/proximidade/i],
+  ['complexidade','Complexidade econômica','Medida de quanto conhecimento diverso e raro uma atividade ou região reúne. Regiões mais complexas tendem a crescer mais e pagar melhor.','No Brasil, a complexidade medida com dados de emprego prevê melhor o crescimento que a medida com exportações.',/complexidade(?: econômica)?/i],
+  ['mapa','Mapa de oportunidades','Cruzamento, para cada área, de proximidade com a base (viabilidade) e complexidade (retorno). Indica onde apostar.','',/mapa de oportunidades/i],
+  ['descoberta','Oficinas de descoberta','Encontros em que governo, empresas e pesquisa validam as hipóteses do diagnóstico e apontam os obstáculos reais.','Inspiradas na descoberta empreendedora da especialização inteligente europeia.',/oficinas?(?:-piloto| de descoberta)?|descoberta empreendedora/i]
+ ]],
+ ['Instituições e instrumentos de gestão',[
+  ['concitec','Concitec','Conselho estadual de ciência, tecnologia e inovação, instância deliberativa da política de CT&I.','',/Concitec/],
+  ['pcti','PCTI-ES','Plano Estadual de Ciência, Tecnologia e Inovação do Espírito Santo (CGEE/OCTI, 2026), com horizonte em 2035.','',/PCTI-ES/],
+  ['ppa','PPA','Plano Plurianual: planejamento orçamentário de quatro anos. Programas que não estão nele dificilmente recebem recursos.','',/PPA/],
+  ['labges','LAB.ges','Laboratório de inovação na gestão do governo estadual, hoje na SEGER. Na proposta, vira a base da Gerência de Inovação no Governo.','',/LAB\.ges/],
+  ['funcitec','Funcitec','Fundo Estadual de Ciência e Tecnologia, gerido pela Fapes. Financia bolsas, pesquisa, inovação e extensão no Espírito Santo.','Em 2025, o orçamento final foi de R$ 192,9 milhões.',/Funcitec(?!\/MCI)/],
+  ['mci','Funcitec/MCI','Subconta do Funcitec ligada à Mobilização Capixaba pela Inovação. Um Comitê Diretivo presidido pela Secti aprova os projetos, e pelo menos metade do dinheiro vai para subvenção a empresas.','',/Funcitec\/MCI/],
+  ['bpig','Bolsa em projeto de governo (BPIG)','Bolsa paga pela Fapes a quem trabalha em projeto pedido por um órgão estadual e ligado a uma política pública. O órgão que pede o projeto paga as bolsas. Não cria vínculo de emprego.','É o modelo que o IJSN usa para estudos e avaliações de programas.',/BPIG|bolsas? em projetos? (?:institucionais? )?de governo/i],
+  ['subvencao','Subvenção econômica','Dinheiro público dado a empresas, sem devolução, para projetos de inovação com risco tecnológico.','Exemplo: o Tecnova III, da Fapes com a Finep.',/subvenção(?: econômica)?/i],
+  ['nit','NIT','Núcleo de Inovação Tecnológica. Estrutura que cuida da propriedade intelectual de uma instituição científica e tecnológica (ICT): protege criações, licencia e acompanha pedidos e contratos.','A lei estadual manda a ICT do estado ter um NIT, próprio ou em cooperação com outros.',/NITs?/],
+  ['ict','ICT e ICTES','Instituição científica, tecnológica e de inovação. A lei estadual chama de ICTES o órgão ou entidade do estado cuja missão inclui pesquisa e inovação.','',/ICTES|ICTs?/],
+  ['royalties','Royalties','Pagamento periódico de quem usa, com licença, uma criação protegida, como patente ou software.','Na lei, entram nos ganhos econômicos da ICT.',/royalt(?:y|ies)/i],
+  ['std','STD','Subsecretaria de Transformação Digital. Na proposta, fica como parceira, cuidando de infraestrutura, serviços digitais e inclusão digital.','',/STD/]
+ ]]
+];
+const GD={};G.forEach(g=>g[1].forEach(t=>GD[t[0]]=t));
+Object.values(GD).forEach(t=>{t[4]=new RegExp('(?<![\\p{L}\\d])(?:'+t[4].source+')(?![\\p{L}\\d])',(t[4].flags.includes('i')?'i':'')+'u')});
+const glo=document.getElementById('glo');
+if(glo)glo.innerHTML=G.map(g=>`<h2 class="gsec">${esc(g[0])}</h2><div class="glo">`+g[1].map(t=>`<article id="g-${t[0]}"><h3>${esc(t[1])}</h3><div>${esc(t[2])}</div>${t[3]?`<div class="ex">${esc(t[3])}</div>`:''}</article>`).join('')+'</div>').join('');
+const order=Object.values(GD);
+const skip='H1,H2,H3,A,BUTTON,SUMMARY,TH,NAV,.tag,#glo,.psr,.mods,.unit header,.k,.kpi2,.fk';
+document.querySelectorAll('.view').forEach(v=>{
+ if(v.dataset.view==='proposta'||v.dataset.view==='referencias')return;
+ const used=new Set();
+ const tw=document.createTreeWalker(v,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest(skip)||p.closest('#org'))return NodeFilter.FILTER_REJECT;return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+ const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+ nodes.forEach(node=>{
+  let cur=node;
+  while(cur&&used.size<order.length){
+   const txt=cur.nodeValue;let best=null;
+   for(const t of order){if(used.has(t[0]))continue;const m=t[4].exec(txt);if(m&&(!best||m.index<best.i||(m.index===best.i&&m[0].length>best.l)))best={i:m.index,l:m[0].length,t}}
+   if(!best)break;
+   const before=txt.slice(0,best.i),word=txt.slice(best.i,best.i+best.l),after=txt.slice(best.i+best.l);
+   const b=document.createElement('button');b.type='button';b.className='term';b.dataset.g=best.t[0];b.textContent=word;
+   const rest=document.createTextNode(after);
+   cur.nodeValue=before;cur.parentNode.insertBefore(b,cur.nextSibling);b.after(rest);
+   used.add(best.t[0]);cur=rest;
+  }
+ });
+});
+const pop=document.getElementById('pop'),pt=document.getElementById('pop-t'),pd=document.getElementById('pop-d'),pe=document.getElementById('pop-e'),pc=document.getElementById('pop-x');
+let lastBtn=null;
+const openPop=k=>{const t=GD[k];if(!t)return;pt.textContent=t[1];pd.textContent=t[2];pe.textContent=t[3]||'';pe.hidden=!t[3];pop.hidden=false;pc.focus()};
+const closePop=()=>{pop.hidden=true;if(lastBtn)lastBtn.focus()};
+document.addEventListener('click',e=>{const b=e.target.closest('.term');if(b){lastBtn=b;openPop(b.dataset.g)}});
+pc.addEventListener('click',closePop);
+pop.addEventListener('click',e=>{if(e.target===pop)closePop()});
+document.getElementById('pop-all').addEventListener('click',()=>{pop.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden)closePop()});
+
+const lbl=['','agora','meses 3–24','após 24 meses'];
+const role=(r,p)=>`<div class="role p${r[1]}${r[1]>p?' off':''}${r[1]===p?' new':''}"><span class="dot" aria-hidden="true"></span><span class="nm">${esc(r[0])}${r[2]>1?' ('+r[2]+')':''}</span><span class="ph">${lbl[r[1]]}</span><span class="pf">Procurar: ${esc(r[3])}</span></div>`;
+const count=(rs,p)=>rs.reduce((a,r)=>a+(r[1]<=p?r[2]:0),0);
+const org=document.getElementById('org'),tot=document.getElementById('total');
+const card=(u,p,wide)=>{const n=count(u.roles,p);return `<section class="unit" aria-label="${esc(u.name)}"><header><h3>${esc(u.name)}</h3><span class="cnt">${n} ${n===1?'pessoa':'pessoas'}</span></header>${wide?'<div class="grid2">':''}${u.roles.map(r=>role(r,p)).join('')}${wide?'</div>':''}</section>`};
+const render=p=>{
+ const all=count(top.roles,p)+units.reduce((a,u)=>a+count(u.roles,p),0);
+ tot.textContent=all+' pessoas nesta fase';
+ org.innerHTML=card(top,p,true)+'<div class="grid4">'+units.map(u=>card(u,p,false)).join('')+'</div>';
+ document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.p===p)));
+};
+let phase=1;
+try{const s=localStorage.getItem('es-fase');if(s&&[1,2,3].includes(+s))phase=+s}catch(e){}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{phase=+b.dataset.p;render(phase);try{localStorage.setItem('es-fase',String(phase))}catch(e){}}));
+render(phase);
+const views=['inicio','problema','proposta','porque','organograma','missoes','plano','financiamento','evidencias','riscos','referencias'];
+const route=()=>{
+ const pp=document.getElementById('pop');if(pp)pp.hidden=true;
+ let h=location.hash.slice(1);
+ let target=views.includes(h)?h:null;
+ if(!target&&h.startsWith('ref-')){target='referencias'}
+ if(!target&&h.startsWith('oc-')){target='organograma'}
+ let cel=null;if(!target&&h.startsWith('c-')){cel=document.getElementById(h);const v=cel&&cel.closest('.view');if(v)target=v.dataset.view}
+ if(!target)target='inicio';
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.dataset.view===target));
+ document.querySelectorAll('.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+target)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(cel){cel.scrollIntoView({block:'center'});const b=cel.closest('p,li,td,dd,div')||cel;b.classList.remove('cflash');void b.offsetWidth;b.classList.add('cflash')}else if(h.startsWith('ref-')||h.startsWith('oc-')){const el=document.getElementById(h);if(el)el.scrollIntoView()}else window.scrollTo(0,0);
+};
+document.querySelectorAll('.ck input').forEach(c=>{try{c.checked=localStorage.getItem('es-ck-'+c.id)==='1'}catch(e){}c.addEventListener('change',()=>{try{localStorage.setItem('es-ck-'+c.id,c.checked?'1':'0')}catch(e){}})});
+document.querySelectorAll('.filt button').forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.f;document.querySelectorAll('.filt button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('.mc[data-s]').forEach(m=>{m.hidden=!(f==='all'||m.dataset.s===f)})}));
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+<script>
+(()=>{
+const svg=document.getElementById('rmsvg');if(!svg)return;
+const NS='http://www.w3.org/2000/svg',W=900,H=640;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const views=['inicio','problema','proposta','porque','organograma','missoes','plano','financiamento','evidencias','riscos','referencias'];const tabName={};document.querySelectorAll('.tabs a').forEach(a=>{tabName[a.getAttribute('href').slice(1)]=a.textContent.trim()});
+const tipoNome={artigo:'Artigo ou estudo',relatorio:'Relatório ou documento oficial',norma:'Lei ou norma',noticia:'Notícia ou página de governo'};
+// referências
+const refs={};
+document.querySelectorAll('ol.refs > li[id^="ref-"]').forEach(li=>{
+ const n=li.id.slice(4),txt=li.textContent.replace(/\s+/g,' ').trim();
+ const m=txt.match(/^(.+?)\s*\((\d{4})/);
+ let lab;if(m&&m[1].length<90){let a=m[1].split(/[;,]/)[0].replace(/\bet al\.?/,'').trim();if(/et al|;|,.*,/.test(m[1])&&!/^(Governo|Fapes|Brasil|Espírito|OCDE|IJSN|TCU|A Gazeta|Folha)/.test(a))a+=' et al.';lab=a+' '+m[2]}else lab=txt.split(/[.,]/)[0].slice(0,30);
+ if(lab.length>34)lab=lab.slice(0,32)+'…';
+ refs[n]={id:'r'+n,n,kind:'ref',t:li.dataset.t||'artigo',lab,html:li.innerHTML,uses:{}};
+});
+// abas e citações
+const abas={},edges=[];
+document.querySelectorAll('.view').forEach(v=>{
+ const vid=v.dataset.view;
+ v.querySelectorAll('a[id^="c-"][href^="#ref-"]').forEach(a=>{
+  const n=a.getAttribute('href').slice(5),r=refs[n];if(!r)return;
+  const key=vid==='referencias'?'limites':vid;
+  if(!abas[key])abas[key]={id:'a'+key,key,kind:'aba',lab:key==='limites'?'Limites':(tabName[vid]||vid),view:vid,refs:new Set(),first:a.id};
+  abas[key].refs.add(n);
+  if(!r.uses[key])r.uses[key]={n:0,first:a.id};
+  r.uses[key].n++;
+ });
+});
+Object.values(abas).forEach(a=>a.refs.forEach(n=>edges.push([a,refs[n]])));
+const rn=Object.values(refs).filter(r=>Object.keys(r.uses).length);
+const an=Object.values(abas);
+const nodes=[...an,...rn];
+// tamanhos
+an.forEach(a=>a.r=10+Math.sqrt(a.refs.size)*3.2);
+rn.forEach(r=>{r.deg=Object.keys(r.uses).length;r.r=r.deg>1?6.5+r.deg*1.2:5});
+// layout determinístico: abas numa elipse, referências exclusivas em leque ao redor da aba, compartilhadas entre as abas
+const cx=W/2,cy=H/2+8;
+an.sort((x,y)=>views.indexOf(x.view)-views.indexOf(y.view));
+an.forEach((a,i)=>{const t=-Math.PI/2+i/an.length*Math.PI*2;a.x=cx+Math.cos(t)*292;a.y=cy+Math.sin(t)*212});
+an.forEach(a=>{
+ const own=[...a.refs].map(n=>refs[n]).filter(r=>r.deg===1).sort((x,y)=>(x.t>y.t)-(x.t<y.t)||x.n-y.n);
+ const th=Math.atan2(a.y-cy,a.x-cx);let i=0,ring=0;
+ while(i<own.length){const R=a.r+22+ring*19,span=Math.PI*1.25,cap=Math.max(1,Math.floor(span*R/15)),k=Math.min(cap,own.length-i);
+  for(let j=0;j<k;j++){const ang=th+(k===1?0:(j/(k-1)-.5)*span);const r=own[i++];r.x=a.x+Math.cos(ang)*R;r.y=a.y+Math.sin(ang)*R}
+  ring++}
+});
+rn.filter(r=>r.deg>1).forEach(r=>{const ks=Object.keys(r.uses).map(k=>abas[k]);const mx=ks.reduce((s,a)=>s+a.x,0)/ks.length,my=ks.reduce((s,a)=>s+a.y,0)/ks.length;const jj=(+r.n%7-3)*9,kk=(+r.n%5-2)*9;r.x=cx+(mx-cx)*.55+jj;r.y=cy+(my-cy)*.55+kk;r.fixed=false});
+rn.forEach(r=>{if(r.deg===1)r.fixed=true});
+for(let it=0;it<120;it++){const mv=rn.filter(r=>!r.fixed);mv.forEach(p=>{nodes.forEach(q=>{if(p===q)return;let dx=p.x-q.x,dy=p.y-q.y,d=Math.hypot(dx,dy)||.01,min=p.r+q.r+(q.kind==='aba'?30:14);if(d<min){const f=(min-d)/d*.5;p.x+=dx*f;p.y+=dy*f}})})}
+nodes.forEach(n=>{n.x=Math.max(n.r+8,Math.min(W-n.r-8,n.x));n.y=Math.max(n.r+22,Math.min(H-n.r-8,n.y))});
+// desenho
+const el=(t,at,par)=>{const e=document.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e};
+const gE=el('g',{},svg),gN=el('g',{},svg);
+edges.forEach(e=>{e.el=el('line',{class:'ed',x1:e[0].x,y1:e[0].y,x2:e[1].x,y2:e[1].y},gE)});
+const shape=(r,g)=>{const s=r.r;const fill=`var(--${r.t})`;
+ if(r.t==='norma')return el('rect',{class:'sh',x:-s*.9,y:-s*.9,width:s*1.8,height:s*1.8,fill},g);
+ if(r.t==='relatorio')return el('rect',{class:'sh',x:-s*.85,y:-s*.85,width:s*1.7,height:s*1.7,fill,transform:'rotate(45)'},g);
+ if(r.t==='noticia'){const a=s*1.15;return el('path',{class:'sh',d:`M0 ${-a} L${a*.95} ${a*.7} L${-a*.95} ${a*.7}Z`,fill},g)}
+ return el('circle',{class:'sh',r:s,fill},g)};
+rn.forEach(r=>{const g=el('g',{class:'nd rf',transform:`translate(${r.x},${r.y})`,tabindex:'0',role:'button','aria-label':`Referência ${r.n}: ${r.lab}`},gN);r.g=g;shape(r,g);const t=el('text',{x:r.r+4,y:4},g);t.textContent=r.lab;el('title',{},g).textContent=`${r.n}. ${r.lab}`});
+an.forEach(a=>{const g=el('g',{class:'nd ab',transform:`translate(${a.x},${a.y})`,tabindex:'0',role:'button','aria-label':`Aba ${a.lab}: ${a.refs.size} referências`},gN);a.g=g;el('circle',{class:'sh',r:a.r},g);const ux=cx-a.x,uy=cy-a.y,ul=Math.hypot(ux,uy)||1,vx=ux/ul,vy=uy/ul;const t=el('text',{'text-anchor':vx>.45?'start':vx<-.45?'end':'middle',x:vx*(a.r+8),y:vy*(a.r+10)+(vy>.45?10:vy<-.45?-2:4)},g);t.textContent=`${a.lab} (${a.refs.size})`});
+// estado
+const info=document.getElementById('rminfo');
+const sum=document.getElementById('rmsum');
+const nMulti=rn.filter(r=>r.deg>1).length;
+const sumTxt=`${rn.length} referências, ${an.length} partes do site, ${edges.length} ligações. ${nMulti} referências aparecem em mais de uma aba.`;
+if(sum)sum.textContent=sumTxt;
+const idle=info.innerHTML;
+const hidden=new Set();
+let sel=null;
+const visible=r=>!hidden.has(r.t);
+const apply=(focus)=>{
+ const f=focus||sel;
+ rn.forEach(r=>r.g.classList.toggle('off',!visible(r)));
+ edges.forEach(e=>e.el.classList.toggle('off',!visible(e[1])));
+ if(!f){nodes.forEach(n=>{n.g.classList.remove('dim');n.g.classList.remove('lab')});edges.forEach(e=>{e.el.classList.remove('dim','hi')});return}
+ const nb=new Set([f]);edges.forEach(([a,r])=>{if(a===f||r===f){nb.add(a);nb.add(r)}});
+ nodes.forEach(n=>{n.g.classList.toggle('dim',!nb.has(n));if(n.kind==='ref')n.g.classList.toggle('lab',nb.has(n)&&(f.kind==='ref'||n.deg>1))});
+ edges.forEach(e=>{const on=e[0]===f||e[1]===f;e.el.classList.toggle('hi',on);e.el.classList.toggle('dim',!on)});
+};
+const show=n=>{
+ if(n.kind==='ref'){
+  const us=Object.entries(n.uses).map(([k,u])=>`<li><a href="#${u.first}">${esc(abas[k].lab)}</a>${u.n>1?` (${u.n} vezes)`:''}</li>`).join('');
+  info.innerHTML=`<h3>Referência ${n.n}</h3><div>${n.html}</div><div class="k">Tipo</div><div>${tipoNome[n.t]}</div><div class="k">Usada em</div><ul>${us}</ul><p class="tip"><a href="#ref-${n.n}">Ver na lista</a></p>`;
+ }else{
+  const list=[...n.refs].map(x=>refs[x]).filter(visible).sort((a,b)=>b.deg-a.deg||a.n-b.n);
+  const by={};list.forEach(r=>by[r.t]=(by[r.t]||0)+1);
+  info.innerHTML=`<h3>${esc(n.lab)}</h3><div>${n.refs.size} referências citadas</div><div class="k">Por tipo</div><ul>${Object.entries(by).map(([t,c])=>`<li>${tipoNome[t]}: ${c}</li>`).join('')}</ul><div class="k">Também usadas em outras abas</div><ul>${list.filter(r=>r.deg>1).map(r=>`<li>${esc(r.lab)}</li>`).join('')||'<li>Nenhuma</li>'}</ul><p class="tip"><a href="#${n.view==='referencias'?'ref-1':n.view}">Abrir a aba</a></p>`;
+ }
+};
+nodes.forEach(n=>{
+ n.g.addEventListener('mouseenter',()=>{if(!sel)apply(n)});
+ n.g.addEventListener('mouseleave',()=>{if(!sel)apply(null)});
+ const pick=()=>{sel=sel===n?null:n;apply();if(sel)show(sel);else info.innerHTML=idle,sum&&(document.getElementById('rmsum').textContent=sumTxt)};
+ n.g.addEventListener('click',pick);
+ n.g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}});
+});
+document.querySelectorAll('#refmap .bar button[data-t]').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.t;if(hidden.has(t))hidden.delete(t);else hidden.add(t);b.setAttribute('aria-pressed',String(!hidden.has(t)));apply();if(sel)show(sel)}));
+document.querySelector('#refmap .rst').addEventListener('click',()=>{sel=null;apply();info.innerHTML=idle;const s=document.getElementById('rmsum');if(s)s.textContent=sumTxt});
+apply();
+})();
+
+</script>
+</body>
+</html>
