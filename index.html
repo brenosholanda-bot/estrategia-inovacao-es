@@ -49,7 +49,7 @@ p{margin:0 0 12px;max-width:72ch}a{color:var(--slate)}sup a{text-decoration:none
 .next a{font-weight:700;text-decoration:none}
 </style>
 <header class="top"><div class="in">
-<span class="brand">Inovação ES <span class="bsub">proposta</span></span>
+<span class="brand">Inovação ES <span class="bsub">caso para discussão</span></span>
 <nav class="tabs" aria-label="Páginas">
 <a href="#inicio">Início</a><a href="#problema">Problema</a><a href="#proposta">Proposta</a><a href="#porque">Por que funciona</a><a href="#organograma">Organograma</a><a href="#missoes">Missões</a><a href="#plano">Plano</a><a href="#financiamento">Financiamento</a><a href="#evidencias">Evidências</a><a href="#riscos">Riscos</a><a href="#referencias">Referências</a>
 </nav></div></header>
@@ -83,7 +83,8 @@ p{margin:0 0 12px;max-width:72ch}a{color:var(--slate)}sup a{text-decoration:none
 <main>
 <section class="view" id="v-inicio" data-view="inicio">
 <header class="vhero home"><div class="wrap"><div><h1>Uma Secti que coordena a inovação dentro e fora do governo, por missões</h1>
-<p class="lead">Segue o modelo de política de inovação orientada por missões da OCDE (<i lang="en">mission-oriented innovation policy</i>), já aplicado, por exemplo, na Suécia.<sup><a id="c-22-3" href="#ref-22">22</a>, <a id="c-37-2" href="#ref-37">37</a></sup></p></div><svg class="vnet" viewBox="0 0 700 340" role="img" aria-label="A sociedade apresenta uma demanda; órgãos públicos, empresas e startups, universidades e fomento se ligam em torno de uma missão; a sociedade recebe o resultado.">
+<p class="lead">Segue o modelo de política de inovação orientada por missões da OCDE (<i lang="en">mission-oriented innovation policy</i>), já aplicado, por exemplo, na Suécia.<sup><a id="c-22-3" href="#ref-22">22</a>, <a id="c-37-2" href="#ref-37">37</a></sup></p>
+<p class="status">Um caso para discussão: uma forma de organizar e conduzir a gestão da inovação no governo. Nada aqui é oficial nem decidido.</p></div><svg class="vnet" viewBox="0 0 700 340" role="img" aria-label="A sociedade apresenta uma demanda; órgãos públicos, empresas e startups, universidades e fomento se ligam em torno de uma missão; a sociedade recebe o resultado.">
 <defs><marker id="vah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8ea4ff"/></marker></defs>
 <text class="soc" x="0" y="164">Sociedade</text><text class="soc" x="0" y="186">demanda</text>
 <rect class="sq" x="102" y="170" width="9" height="9"/><path class="e io" pathLength="1" d="M111 174.5 H168" marker-end="url(#vah)"/>
@@ -114,21 +115,94 @@ p{margin:0 0 12px;max-width:72ch}a{color:var(--slate)}sup a{text-decoration:none
 <div class="k"><b>1 piloto</b><span>missão de IA, avaliada antes de crescer</span></div>
 <div class="k"><b>6 missões</b><span>possíveis, entre piloto, candidatas e hipóteses</span></div>
 </div>
-<h2>Como a arquitetura funciona</h2>
-<div class="arch" role="group" aria-label="Arquitetura do modelo">
-<div class="gov">
-<div class="ab dash"><b>Comitê de Missões</b><span>Presidido pelo dirigente da Secti, com a Fapes. Decide prioridades, orçamento e passagem de fase. Reporta-se ao Concitec.</span></div>
-<div class="ab dash"><b>Avaliação separada</b><span>Fica na assessoria do Subsecretário, separada de quem executa, como recomenda a OCDE.</span></div>
+</div></div>
+<div class="band alt" id="fluxo"><div class="wrap">
+<style>
+#fluxo .fl-head{max-width:720px;margin-bottom:8px}
+#fluxo .fl-head p{color:var(--mute);margin:6px 0 0}
+.fl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:start}
+.fl-steps{list-style:none;margin:0;padding:0}
+.fl-steps li{min-height:62vh;display:flex;align-items:center}
+.fl-steps li:first-child{min-height:40vh}
+.fl-steps li:last-child{min-height:48vh}
+.fl-card{border-left:3px solid var(--line);padding:6px 0 6px 20px;transition:border-color .3s,opacity .3s;opacity:.45;max-width:46ch}
+.fl-steps li.cur .fl-card{border-left-color:var(--key);opacity:1}
+.fl-n{display:block;font-family:var(--hfont);font-weight:600;font-size:14px;color:var(--slate);margin-bottom:4px}
+.fl-card h3{font-size:21px;margin:0 0 8px}
+.fl-card p{margin:0;font-size:16.5px}
+.fl-fig{position:sticky;top:calc(var(--toph,64px) + 24px);height:calc(100vh - var(--toph,64px) - 48px);max-height:760px;display:flex;align-items:center;justify-content:center}
+.fl-fig svg{width:100%;height:100%;max-width:460px}
+.fl-fig .bx{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.fl-fig .t{fill:var(--ink);font:600 15px var(--hfont)}
+.fl-fig .s{fill:var(--mute);font:500 12.5px "Public Sans",sans-serif}
+.fl-fig .ed{stroke:var(--mute);stroke-width:1.6;fill:none}
+.fl-fig .lp{stroke:var(--key);stroke-width:1.8;fill:none;stroke-dasharray:5 5}
+.fl-fig .pill{fill:var(--night)}
+.fl-fig .pill+.t,.fl-fig .pt{fill:#fff}
+.fl-fig .mis{fill:var(--key)}
+.fl-fig .rail{fill:var(--slate2);stroke:none}
+.fl-fig .rt{fill:var(--slate);font:600 13px var(--hfont)}
+.fl-fig .cmp{fill:var(--slate)}
+.fl-fig .cmp~.t,.fl-fig .ct{fill:#fff}
+.fl-fig .cs{fill:#dfe6ff;font:500 12.5px "Public Sans",sans-serif}
+.fl-fig [data-s]{transition:opacity .45s ease,transform .45s ease}
+.fl.js .fl-fig [data-s]{opacity:.1}
+.fl.js .fl-fig [data-s].on{opacity:1}
+.fl-fig [data-s].cur .bx{stroke:var(--key);stroke-width:2.6}
+.fl-fig [data-s].cur .rail{fill:color-mix(in srgb,var(--key) 22%,var(--slate2))}
+.fl-more{margin-top:8px}
+@media (max-width:900px){
+ .fl{grid-template-columns:minmax(0,1fr)}
+ .fl-fig{order:-1;top:var(--toph,96px);height:42vh;z-index:2;background:var(--panel);margin:0 -18px;padding:8px 0;border-bottom:1px solid var(--line)}
+ .fl-steps li{min-height:58vh;align-items:flex-start;padding-top:16px}
+ .fl-steps li:first-child{min-height:44vh}
+ .fl-card{opacity:1;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--line);border-radius:10px;padding:14px 16px}
+}
+@media (prefers-reduced-motion:reduce){.fl-fig [data-s],.fl-card{transition:none}}
+</style>
+<div class="fl-head">
+<h2>Como funciona, passo a passo</h2>
+<p>Role a página: o desenho se monta à medida que você avança.</p>
 </div>
-<div class="ab mis"><b>Missões</b><span>Objetivos com metas e prazo que atravessam os dois eixos. Começa com IA.</span></div>
-<div class="axes">
-<div class="ab"><b>Eixo interno: para dentro do governo</b><span>Inovação na gestão e compras públicas de inovação. Traz o LAB.ges; a STD segue como parceira, numa subsecretaria de TIC e gestão ou no órgão atual.</span><ul><li>Encomenda tecnológica e CPSI</li><li>Living labs e sandbox regulatório</li><li>Formação de servidores</li></ul></div>
-<div class="link"><b>Compras públicas de inovação</b>A demanda do governo vira oferta para o ecossistema</div>
-<div class="ab"><b>Eixo externo: para fora, no ecossistema</b><span>Desenvolvimento tecnológico, organizado pela maturidade da solução (TRL 1 a 9). A Fapes executa o fomento.</span><ul><li>Empreendedorismo e desenvolvimento</li><li>Ecossistema e mobilização</li><li>Internacionalização</li></ul></div>
+<div class="fl">
+<div class="fl-fig" aria-hidden="true">
+<svg viewBox="0 0 380 640" preserveAspectRatio="xMidYMid meet">
+<defs><marker id="fah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<g data-s="2"><rect class="rail" x="4" y="104" width="34" height="456" rx="10"/><text class="rt" transform="translate(26 332) rotate(-90)" text-anchor="middle">Dados e mapa de oportunidades</text></g>
+<g data-s="1"><rect class="pill" x="110" y="14" width="180" height="40" rx="20"/><text class="pt t" x="200" y="39" text-anchor="middle">Sociedade demanda</text></g>
+<g data-s="3"><path class="ed" d="M200 54 V100" marker-end="url(#fah)" style="color:var(--mute)"/><rect class="bx" x="80" y="104" width="240" height="58" rx="12"/><text class="t" x="200" y="129" text-anchor="middle">Comitê de Missões</text><text class="s" x="200" y="149" text-anchor="middle">Secti e Fapes escolhem prioridades</text></g>
+<g data-s="4"><path class="ed" d="M200 162 V188" marker-end="url(#fah)" style="color:var(--mute)"/><circle class="mis" cx="200" cy="222" r="32"/><text class="pt t" x="200" y="227" text-anchor="middle">Missão</text></g>
+<g data-s="5"><path class="ed" d="M180 248 C160 270 130 280 124 296" marker-end="url(#fah)" style="color:var(--mute)"/><path class="ed" d="M220 248 C240 270 270 280 276 296" marker-end="url(#fah)" style="color:var(--mute)"/>
+<rect class="bx" x="52" y="300" width="146" height="72" rx="12"/><text class="t" x="125" y="327" text-anchor="middle">Dentro do governo</text><text class="s" x="125" y="346" text-anchor="middle">órgãos com o problema</text><text class="s" x="125" y="362" text-anchor="middle">e o LAB.ges</text>
+<rect class="bx" x="206" y="300" width="164" height="72" rx="12"/><text class="t" x="288" y="327" text-anchor="middle">No ecossistema</text><text class="s" x="288" y="346" text-anchor="middle">empresas, universidades</text><text class="s" x="288" y="362" text-anchor="middle">e fomento da Fapes</text></g>
+<g data-s="6"><path class="ed" d="M125 372 V402" marker-end="url(#fah)" style="color:var(--mute)"/><path class="ed" d="M288 372 V402" marker-end="url(#fah)" style="color:var(--mute)"/><rect class="cmp" x="80" y="406" width="240" height="58" rx="12"/><text class="ct t" x="200" y="431" text-anchor="middle">Compra pública de inovação</text><text class="cs" x="200" y="451" text-anchor="middle">teste da solução: CPSI ou encomenda</text></g>
+<g data-s="7"><path class="ed" d="M200 464 V490" marker-end="url(#fah)" style="color:var(--mute)"/><rect class="bx" x="80" y="494" width="240" height="58" rx="12"/><text class="t" x="200" y="519" text-anchor="middle">Avaliação</text><text class="s" x="200" y="539" text-anchor="middle">escalar, ajustar ou encerrar</text>
+<path class="lp" d="M320 523 C372 523 372 133 324 133" marker-end="url(#fah)" style="color:var(--key)"/><text class="s" x="374" y="96" text-anchor="end">o ciclo recomeça</text></g>
+<g data-s="8"><path class="ed" d="M200 552 V580" marker-end="url(#fah)" style="color:var(--mute)"/><rect class="pill" x="110" y="584" width="180" height="40" rx="20"/><text class="pt t" x="200" y="609" text-anchor="middle">Sociedade recebe</text></g>
+</svg>
 </div>
-<div class="ab"><b>Plataforma de dados e IA, com inteligência estratégica</b><span>Atende aos dois eixos e produz o mapa de oportunidades que indica onde o ES tem base para apostar.</span></div>
+<ol class="fl-steps">
+<li data-s="1"><div class="fl-card"><span class="fl-n">1 de 8</span><h3>Começa por um problema real</h3><p>Algo que a sociedade reconhece: filas, serviços lentos, uma economia que precisa de novas fontes de renda.</p></div></li>
+<li data-s="2"><div class="fl-card"><span class="fl-n">2 de 8</span><h3>Olha os dados antes de escolher</h3><p>O mapa de oportunidades mostra onde o estado já tem base para apostar. Os dados acompanham todo o caminho.</p></div></li>
+<li data-s="3"><div class="fl-card"><span class="fl-n">3 de 8</span><h3>Um comitê decide as prioridades</h3><p>O Comitê de Missões, com a Secti e a Fapes, escolhe o que priorizar e com quanto, por critérios publicados antes.</p></div></li>
+<li data-s="4"><div class="fl-card"><span class="fl-n">4 de 8</span><h3>A prioridade vira missão</h3><p>Um objetivo com metas e prazo, que junta governo, empresas e universidades. A primeira seria de inteligência artificial.</p></div></li>
+<li data-s="5"><div class="fl-card"><span class="fl-n">5 de 8</span><h3>A missão anda em duas frentes</h3><p>Dentro do governo, o LAB.ges transforma o problema dos órgãos em demanda para o mercado: desafios, sandbox e compras. No ecossistema, com empresas, startups e universidades, e fomento da Fapes conforme a maturidade da solução.</p></div></li>
+<li data-s="6"><div class="fl-card"><span class="fl-n">6 de 8</span><h3>As frentes se encontram na compra pública</h3><p>O governo contrata o teste de uma solução nova para o próprio problema, por CPSI ou encomenda tecnológica.</p></div></li>
+<li data-s="7"><div class="fl-card"><span class="fl-n">7 de 8</span><h3>Avalia e decide</h3><p>A assessoria avalia o piloto, separada de quem executa. O Comitê decide escalar, ajustar ou encerrar, e o ciclo recomeça.</p></div></li>
+<li data-s="8"><div class="fl-card"><span class="fl-n">8 de 8</span><h3>A sociedade recebe</h3><p>O que funciona vira serviço público ou produto. <a href="#organograma">Ver quem faz cada parte no Organograma</a>.</p></div></li>
+</ol>
 </div>
 </div></div>
+<script>
+(()=>{const fl=document.querySelector('#fluxo .fl');if(!fl)return;
+const steps=[...fl.querySelectorAll('.fl-steps li')],parts=[...fl.querySelectorAll('.fl-fig [data-s]')];
+const setTop=()=>{const t=document.querySelector('.top');if(t)document.documentElement.style.setProperty('--toph',t.offsetHeight+'px')};setTop();addEventListener('resize',setTop);
+const show=n=>{parts.forEach(p=>{const s=+p.dataset.s;p.classList.toggle('on',s<=n);p.classList.toggle('cur',s===n)});steps.forEach(li=>li.classList.toggle('cur',+li.dataset.s===n))};
+fl.classList.add('js');show(1);
+let tk=false;const upd=()=>{tk=false;const lim=innerHeight*(matchMedia('(max-width:900px)').matches?.86:.62);let n=1;steps.forEach(li=>{const c=li.querySelector('.fl-card');if(c.getBoundingClientRect().top<lim)n=+li.dataset.s});show(n)};
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('hashchange',()=>setTimeout(upd,50));upd();
+})();
+</script>
 </section>
 
 <style>
@@ -240,7 +314,7 @@ p{margin:0 0 12px;max-width:72ch}a{color:var(--slate)}sup a{text-decoration:none
 <div class="toc5" role="group" aria-label="Teoria de mudança">
 <div class="c"><h3>Estrutura</h3><ul><li>Uma subsecretaria</li><li>Um Comitê de Missões</li><li>Uma carteira</li><li>Avaliação separada</li></ul></div>
 <div class="c"><h3>Capacidades</h3><ul><li>Entender com dados</li><li>Decidir com critérios</li><li>Conectar o ecossistema</li><li>Comprar inovação</li><li>Aprender com avaliação</li></ul></div>
-<div class="c"><h3>Instrumentos</h3><ul><li>Missões com metas</li><li>Fomento por TRL</li><li>CPSI e encomenda</li><li>Living labs e sandbox</li><li>Formação de servidores</li></ul></div>
+<div class="c"><h3>Instrumentos</h3><ul><li>Missões com metas</li><li>Fomento por TRL</li><li>CPSI e encomenda</li><li>Living labs e sandbox</li><li>Formação para testar e comprar soluções</li></ul></div>
 <div class="c"><h3>Resultados no médio prazo</h3><ul><li>Pilotos contratados</li><li>Soluções que avançam de TRL</li><li>Serviços públicos melhores</li><li>Menos sobreposição</li></ul></div>
 <div class="c last"><h3>Impactos até 2035</h3><ul><li>Economia mais complexa</li><li>Renda nas ocupações das missões</li><li>Melhora nos rankings de inovação e serviços digitais</li></ul></div>
 </div>
@@ -269,7 +343,7 @@ p{margin:0 0 12px;max-width:72ch}a{color:var(--slate)}sup a{text-decoration:none
 <h2 style="margin-top:30px">Como saber cedo se está funcionando</h2>
 <div class="early">
 <div><b>Curto prazo</b><ul><li>Comitê decidindo com regularidade</li><li>Carteira herdada revisada</li><li>Lista curta aprovada</li></ul></div>
-<div><b>Médio prazo</b><ul><li>Compras públicas de inovação em execução</li><li>Primeira turma de servidores formada</li><li>Chamada de IA aplicada publicada</li></ul></div>
+<div><b>Médio prazo</b><ul><li>Compras públicas de inovação em execução</li><li>Primeiros desafios públicos lançados</li><li>Chamada de IA aplicada publicada</li></ul></div>
 <div><b>Ponto de decisão</b><ul><li>Decisão sobre o piloto de IA</li><li>Pilotos em TRL 4 a 6</li><li>Avaliação da assessoria concluída</li></ul></div>
 </div>
 </div></div>
@@ -357,9 +431,9 @@ p{margin:0 0 12px;max-width:72ch}a{color:var(--slate)}sup a{text-decoration:none
 <div class="ocb ours"><b>Subsecretaria de Missões e Inovação</b><span>Esta proposta. Coordena os dois eixos: inovação para dentro do governo e para fora, no ecossistema.</span>
 <div class="ass"><div class="ocb"><b>Assessoria do Subsecretário</b><span>Planejamento, avaliação, jurídico e articulação</span></div><div class="hint">Apoia o Subsecretário diretamente e não comanda as gerências.</div></div>
 <div class="gers">
-<div class="ocb"><b>Gerência de Missões</b><span>Transforma prioridades em missões e acompanha a carteira</span><span class="who">Atravessa os dois eixos</span></div>
+<div class="ocb"><b>Gerência de Missões</b><span>Transforma prioridades em missões e gere o portfólio</span><span class="who">Atravessa os dois eixos</span></div>
 <div class="ocb"><b>Gerência de Inteligência e Dados</b><span>Mostra onde o ES tem base e mede os resultados</span><span class="who">Serve aos dois eixos</span></div>
-<div class="ocb"><b>Gerência de Inovação no Governo</b><span>LAB.ges, compras públicas de inovação e testes nos órgãos</span><span class="who">Eixo interno</span></div>
+<div class="ocb"><b>Gerência de Inovação no Governo</b><span>LAB.ges: desafios, sandbox e compras que geram demanda para o mercado</span><span class="who">Eixo interno</span></div>
 <div class="ocb"><b>Gerência de Ecossistema e Desenvolvimento Tecnológico</b><span>Startups, hubs, universidades e internacionalização</span><span class="who">Eixo externo</span></div>
 </div>
 </div>
@@ -372,9 +446,9 @@ p{margin:0 0 12px;max-width:72ch}a{color:var(--slate)}sup a{text-decoration:none
 <h2>O que cada gerência faz</h2>
 <div class="gcards">
 <article class="gc"><h3>Assessoria do Subsecretário</h3><p class="why">Para que existe: preparar as decisões e verificar se as missões funcionam, sem executar instrumentos.</p><dl><dt>Faz</dt><dd>Notas técnicas para o Comitê; monitoramento e avaliação; apoio jurídico; articulação com outras secretarias</dd><dt>Entrega</dt><dd>Pautas do Comitê e relatórios de avaliação</dd><dt>Trabalha com</dt><dd>Todas as gerências</dd></dl></article>
-<article class="gc"><h3>Gerência de Missões</h3><p class="why">Para que existe: dar direção. Cada missão tem um gestor que responde por ela de ponta a ponta.</p><dl><dt>Faz</dt><dd>Desenha missões com problema, metas, prazo e teoria de mudança; divide o trabalho entre os eixos; acompanha a carteira</dd><dt>Entrega</dt><dd>Plano de cada missão e relatório da carteira</dd><dt>Trabalha com</dt><dd>Órgãos setoriais das missões e as outras três gerências</dd></dl></article>
+<article class="gc"><h3>Gerência de Missões</h3><p class="why">Para que existe: dar direção e gerir o portfólio de missões. Cada missão tem um líder que articula os atores. Não é escritório de projetos: o gerenciamento de projetos continua com quem já faz isso no estado.</p><dl><dt>Faz</dt><dd>Desenha missões com problema, metas, prazo e teoria de mudança; divide o trabalho entre os eixos; gere o portfólio de missões</dd><dt>Entrega</dt><dd>Plano de cada missão e relatório do portfólio</dd><dt>Trabalha com</dt><dd>Órgãos setoriais das missões e as outras três gerências</dd></dl></article>
 <article class="gc"><h3>Gerência de Inteligência e Dados</h3><p class="why">Para que existe: decidir com evidência sobre onde apostar.</p><dl><dt>Faz</dt><dd>Mapa de oportunidades; linha de base e indicadores; uso de dados e IA para a política</dd><dt>Entrega</dt><dd>Lista curta de áreas e painel de indicadores</dd><dt>Trabalha com</dt><dd>IJSN, Fapes, universidades e STD, que cuida da infraestrutura</dd></dl></article>
-<article class="gc"><h3>Gerência de Inovação no Governo</h3><p class="why">Para que existe: transformar problemas dos órgãos em demanda por inovação. É onde fica o LAB.ges.</p><dl><dt>Faz</dt><dd>Projetos de inovação na gestão; compras públicas de inovação (encomenda tecnológica e CPSI); living labs e sandbox; formação de servidores; Prêmio Inoves</dd><dt>Entrega</dt><dd>Demandas qualificadas e pilotos contratados</dd><dt>Trabalha com</dt><dd>Órgãos compradores, STD e Gerência de Ecossistema</dd></dl></article>
+<article class="gc"><h3>Gerência de Inovação no Governo</h3><p class="why">Para que existe: transformar problemas dos órgãos em demanda para o mercado. É onde fica o LAB.ges, dedicado à inovação para dentro do governo que gera compra de soluções.</p><dl><dt>Faz</dt><dd>Desafios públicos a partir dos problemas dos órgãos; compras públicas de inovação (CPSI e encomenda tecnológica); sandbox regulatório e living labs; formação ligada ao desenvolvimento de soluções, como preparar órgãos para testar e comprar inovação</dd><dt>Fica fora</dt><dd>Prêmio Inoves e formação continuada de servidores, que podem ficar na SEGER ou ir para a Esesp</dd><dt>Entrega</dt><dd>Demandas qualificadas e pilotos contratados</dd><dt>Trabalha com</dt><dd>Órgãos compradores, STD e Gerência de Ecossistema</dd></dl></article>
 <article class="gc"><h3>Gerência de Ecossistema e Desenvolvimento Tecnológico</h3><p class="why">Para que existe: preparar empresas, startups e universidades para responder às missões.</p><dl><dt>Faz</dt><dd>Empreendedorismo, mobilização do ecossistema e internacionalização, organizados por maturidade (TRL); oficinas de descoberta; atração de talentos</dd><dt>Entrega</dt><dd>Soluções candidatas e redes por missão</dd><dt>Trabalha com</dt><dd>Fapes, que executa o fomento; hubs, universidades e investidores</dd></dl></article>
 </div>
 </div></div>
@@ -544,10 +618,10 @@ details{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}summary
 </div>
 <details open><summary>Ficha da missão</summary><dl class="ficha">
 <dt>Problema</dt><dd>Faltam dados sobre a oferta local de soluções de IA e sobre a demanda pública, e não há política estadual consolidada de uso de IA.</dd>
-<dt>Instrumentos</dt><dd>Encomenda tecnológica e CPSI; living labs e sandbox; fomento da Fapes; formação de servidores em governança de IA</dd>
+<dt>Instrumentos</dt><dd>Encomenda tecnológica e CPSI; living labs e sandbox; fomento da Fapes; preparação dos órgãos-piloto para testar e contratar IA</dd>
 <dt>Atores</dt><dd>Secti, Prodest, LAB.ges, órgãos-piloto, Fapes, Ufes, Ifes e startups</dd>
 <dt>Fora do escopo</dt><dd>Identificação biométrica e vigilância; decisões automatizadas sem supervisão humana; plataformas sem cláusula de auditoria</dd>
-<dt>Indicadores</dt><dd>Processos com triagem por IA; sistemas com avaliação de impacto; servidores formados; pilotos por faixa de TRL; empresas com projeto apoiado</dd>
+<dt>Indicadores</dt><dd>Processos com triagem por IA; sistemas com avaliação de impacto; órgãos-piloto preparados; pilotos por faixa de TRL; empresas com projeto apoiado</dd>
 <dt>Encerramento</dt><dd>No ponto de decisão, o Comitê decide entre escalar, ajustar ou encerrar, com base na avaliação</dd>
 </dl></details>
 </article>
@@ -706,7 +780,7 @@ details{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}summary
 <tr><td>Estrutura e normas</td><td>Minuta do decreto da subsecretaria e do Comitê de Missões; termo de transferência do LAB.ges acertado com a SEGER</td><td>Decreto publicado; acordo com a STD sobre as três interfaces; modelos de CPSI e encomenda validados com a PGE</td></tr>
 <tr><td>Pessoas</td><td>Mapa de quem já atua nas áreas envolvidas e de suas competências; responsáveis por frente definidos a partir dessa equipe</td><td>Lacunas de perfil identificadas a partir das missões aprovadas, avaliando quando projetos com bolsa fazem sentido; plano de formação da equipe</td></tr>
 <tr><td>Orçamento</td><td>Mapa dos recursos disponíveis na Secti, na Fapes e em fundos, separando o que já está comprometido; conversa com a Fapes sobre os caminhos de financiamento possíveis</td><td>Missões inscritas como programas no PPA em elaboração e na proposta orçamentária; orçamento do piloto de IA por marco de execução</td></tr>
-<tr><td>Carteira</td><td>Inventário de programas, editais e convênios herdados, com decisão provisória de manter, ajustar ou encerrar</td><td>Carteira herdada revisada pelos critérios de entrada; missão de IA com gestor, escopo, órgãos-piloto e metas de processo</td></tr>
+<tr><td>Carteira</td><td>Inventário de programas, editais e convênios herdados, com decisão provisória de manter, ajustar ou encerrar</td><td>Carteira herdada revisada pelos critérios de entrada; missão de IA com líder, escopo, órgãos-piloto e metas de processo</td></tr>
 <tr><td>Dados e diagnóstico</td><td>Consultas da RAIS rodadas; acordo de dados com o IJSN</td><td>Mapa de oportunidades, lista curta e linha de base</td></tr>
 <tr><td>Governança</td><td>Primeira reunião de gerentes; calendário do Comitê</td><td>Comitê instalado, critérios de entrada aprovados e primeira deliberação</td></tr>
 <tr><td>Parcerias e escuta</td><td>Agenda com Fapes, SEGER, STD, IJSN, universidades, federações e a Mobilização Capixaba pela Inovação</td><td>Banco de desafios dos órgãos, com os primeiros problemas para o piloto de IA; três oficinas-piloto</td></tr>
@@ -989,7 +1063,7 @@ details{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}summary
 <tr><td>Renda por ocupação nas áreas das missões</td><td>Comum</td><td>RAIS</td></tr>
 <tr><td>Posição no ranking ABEP-TIC (12º em 2025)</td><td>Comum</td><td>ABEP-TIC</td></tr>
 <tr><td>Processos com triagem por IA e sistemas com avaliação de impacto</td><td>Interno</td><td>Secti</td></tr>
-<tr><td>Servidores formados em governança de IA</td><td>Interno</td><td>Secti</td></tr>
+<tr><td>Desafios públicos lançados e soluções contratadas</td><td>Interno</td><td>Secti</td></tr>
 <tr><td>Pilotos por faixa de TRL e empresas com projeto apoiado</td><td>Externo</td><td>Secti e Fapes</td></tr>
 <tr><td>Intensidade das colaborações externas</td><td>Externo</td><td>OpenAlex, INPI</td></tr>
 </tbody></table></div>
@@ -1168,9 +1242,9 @@ details{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}summary
 {
 const top={name:'Subsecretário e assessoria',roles:[['Subsecretário',1,1,'Liderança em política de inovação, com trânsito no governo, na academia e nas empresas'],['Analista de políticas públicas e secretaria do Comitê',1,1,'Gestão pública ou economia; escrita de notas técnicas; apoio a colegiados'],['Especialista em monitoramento e avaliação',2,1,'Métodos quantitativos, avaliação de impacto e teoria de mudança'],['Especialista jurídico em CT&I',2,1,'Lei de Inovação, Marco Legal das Startups, Lei 14.133 e convênios'],['Articulador institucional',3,1,'Experiência entre secretarias e negociação de agendas de governo']]};
 const units=[
- {name:'Gerência de Missões',roles:[['Gerente de Missões',1,1,'Gestão de carteira de projetos estratégicos; conhecimento de políticas orientadas por missão'],['Gestor da missão de IA',2,1,'Projetos complexos com vários órgãos; conhecimento de IA no setor público'],['Gestor da segunda missão',2,1,'Projetos complexos com vários órgãos; conhecimento do setor da missão'],['Gestores das missões 3 a 5',3,3,'Mesmo perfil, com conhecimento do setor de cada missão'],['Analista de planejamento e metas',3,1,'Indicadores, orçamento e PPA']]},
+ {name:'Gerência de Missões',roles:[['Gerente de portfólio de missões',1,1,'Gestão de portfólio: priorização, metas e orçamento das missões; conhecimento de políticas orientadas por missão'],['Líder da missão de IA',2,1,'Articulação de vários órgãos e atores em torno de metas; conhecimento de IA no setor público'],['Líder da segunda missão',2,1,'Articulação de vários órgãos e atores em torno de metas; conhecimento do setor da missão'],['Líderes das missões 3 a 5',3,3,'Mesmo perfil, com conhecimento do setor de cada missão'],['Analista de planejamento e metas',3,1,'Indicadores, orçamento e PPA']]},
  {name:'Gerência de Inteligência e Dados',roles:[['Gerente de Inteligência e Dados',1,1,'Economista com experiência em economia regional, complexidade e dados administrativos como a RAIS'],['Cientista de dados',1,1,'Python ou R, SQL, grandes bases públicas e visualização'],['Engenheiro de dados e LGPD',2,1,'Integração de bases, catálogo de dados e proteção de dados pessoais'],['Especialista em IA aplicada',3,1,'Aprendizado de máquina e avaliação de risco algorítmico'],['Analista de indicadores',3,1,'Estatística, painéis e linha de base']]},
- {name:'Gerência de Inovação no Governo',roles:[['Gerente de Inovação no Governo',1,1,'Coordenação de laboratório de inovação pública; pode vir do LAB.ges'],['Especialista em compras públicas de inovação',2,1,'CPSI, encomenda tecnológica, diálogo competitivo e Lei 14.133'],['Designer de serviço',2,1,'Pesquisa com usuários, prototipagem e serviços públicos'],['Especialista em governança de IA e formação',2,1,'Ética e governança algorítmica; desenho de trilhas de formação de servidores'],['Especialista em living labs e sandbox',3,1,'Experimentação regulatória e parceria com órgãos reguladores'],['Gestor de pilotos e escala',3,1,'Gestão de projetos-piloto e transição para a operação']]},
+ {name:'Gerência de Inovação no Governo',roles:[['Gerente de Inovação no Governo',1,1,'Coordenação de laboratório de inovação pública; pode vir do LAB.ges'],['Especialista em compras públicas de inovação',2,1,'CPSI, encomenda tecnológica, diálogo competitivo e Lei 14.133'],['Designer de serviço',2,1,'Pesquisa com usuários, prototipagem e serviços públicos'],['Especialista em governança de IA',2,1,'Ética e governança algorítmica; preparação dos órgãos para testar e contratar IA'],['Especialista em living labs e sandbox',3,1,'Experimentação regulatória e parceria com órgãos reguladores'],['Gestor de pilotos e escala',3,1,'Gestão de projetos-piloto e transição para a operação']]},
  {name:'Gerência de Ecossistema e Desenvolvimento Tecnológico',roles:[['Gerente de Ecossistema',1,1,'Articulação de ecossistemas, hubs e aceleração, com rede no estado'],['Especialista em empreendedorismo e startups',2,1,'Aceleração, incubação e apoio a startups'],['Especialista em internacionalização e talentos',2,1,'Cooperação internacional, programas de mobilidade e inglês fluente'],['Articulador regional de hubs',3,1,'Atuação no interior e em hubs regionais'],['Especialista em maturidade tecnológica (TRL)',3,1,'Avaliação de maturidade tecnológica; engenharia ou gestão de P&D'],['Analista de parcerias e coinvestimento',3,1,'Captação, investimento privado e fundos']]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1180,7 +1254,7 @@ const G=[
   ['moip','Política orientada por missões','Política que organiza órgãos e instrumentos em torno de missões, em vez de distribuir apoio por setor ou por edital isolado.','Em inglês, mission-oriented innovation policy (MOIP). A OCDE distingue três modalidades; esta proposta é a de programa ecossistêmico.',/orientad[ao]s? por miss(?:ão|ões)/i],
   ['orquestrador','Orquestrador','Órgão público que coordena outros atores em torno de uma missão sem executar tudo sozinho.','Aqui, a Secti orquestra; órgãos compradores, Fapes, empresas e universidades executam partes.',/orquestr(?:a|ador|adora|ar)/i],
   ['eixos','Dois eixos','O eixo interno cuida da inovação dentro do governo (gestão, serviços, compras). O eixo externo cuida da inovação na economia (empresas, startups, universidades).','As missões atravessam os dois; as compras públicas ligam um ao outro.',/dois eixos|eixo (?:interno|externo)/i],
-  ['carteira','Carteira','Conjunto de missões e instrumentos acompanhados juntos, com decisões formais de entrada, revisão e saída.','Evita que cada programa siga sozinho, sem comparação com os demais.',/carteira/i],
+  ['carteira','Carteira (portfólio)','Conjunto de missões e instrumentos acompanhados juntos, com decisões formais de entrada, revisão e saída.','Evita que cada programa siga sozinho, sem comparação com os demais.',/carteira/i],
   ['comite','Comitê de Missões','Instância presidida pelo dirigente da Secti, com a Fapes e os órgãos das missões, que decide prioridades, orçamento e passagem de fase. Reporta-se ao Concitec.','',/Comitê de Missões/],
   ['teoria','Teoria de mudança','Explicação, passo a passo, de como as ações levam aos resultados esperados, com as premissas que precisam ser verdade.','É revisada periodicamente: no programa sueco, a cada seis meses.',/teoria de mudança/i],
   ['linha','Linha de base','Medição dos indicadores antes de a política começar. Sem ela, não dá para fixar metas nem saber se houve melhora.','',/linha de base/i]
@@ -1206,7 +1280,7 @@ const G=[
   ['concitec','Concitec','Conselho estadual de ciência, tecnologia e inovação, instância deliberativa da política de CT&I.','',/Concitec/],
   ['pcti','PCTI-ES','Plano Estadual de Ciência, Tecnologia e Inovação do Espírito Santo (CGEE/OCTI, 2026), com horizonte em 2035.','',/PCTI-ES/],
   ['ppa','PPA','Plano Plurianual: planejamento orçamentário de quatro anos. Programas que não estão nele dificilmente recebem recursos.','',/PPA/],
-  ['labges','LAB.ges','Laboratório de inovação na gestão do governo estadual, hoje na SEGER. Na proposta, vira a base da Gerência de Inovação no Governo.','',/LAB\.ges/],
+  ['labges','LAB.ges','Laboratório de inovação do governo estadual, hoje na SEGER. Na proposta, vira a base da Gerência de Inovação no Governo, focado no que gera demanda para o mercado: desafios, sandbox e compras públicas de inovação. Prêmio Inoves e formação continuada ficam fora.','',/LAB\.ges/],
   ['funcitec','Funcitec','Fundo Estadual de Ciência e Tecnologia, gerido pela Fapes. Financia bolsas, pesquisa, inovação e extensão no Espírito Santo.','Em 2025, o orçamento final foi de R$ 192,9 milhões.',/Funcitec(?!\/MCI)/],
   ['mci','Funcitec/MCI','Subconta do Funcitec ligada à Mobilização Capixaba pela Inovação. Um Comitê Diretivo presidido pela Secti aprova os projetos, e pelo menos metade do dinheiro vai para subvenção a empresas.','',/Funcitec\/MCI/],
   ['bpig','Bolsa em projeto de governo (BPIG)','Bolsa paga pela Fapes a quem trabalha em projeto pedido por um órgão estadual e ligado a uma política pública. O órgão que pede o projeto paga as bolsas. Não cria vínculo de emprego.','É o modelo que o IJSN usa para estudos e avaliações de programas.',/BPIG|bolsas? em projetos? (?:institucionais? )?de governo/i],
@@ -1515,6 +1589,7 @@ th{background:var(--panel);font-family:var(--hfont);font-weight:600;font-size:14
 @media(max-width:900px){.vhero.home .wrap{grid-template-columns:minmax(0,1fr)}.vnet{display:block;max-width:520px;justify-self:start;margin-top:4px}}
 .vnet text{font-size:15px}
 
+.vhero p.status{margin-top:18px;font-size:15px;color:#cfe9e3;border-left:3px solid #38d4ba;padding:2px 0 2px 12px;max-width:62ch}
 </style>
 </body>
 </html>
